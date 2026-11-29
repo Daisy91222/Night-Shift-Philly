@@ -1,8 +1,8 @@
-# 网站
+# Website
 
-待定：Quarto 还是 Vite。
+To be decided: Quarto or Vite.
 
-- 课程评分标准的“写作”一项写的是 *Multi-page Quarto site*。如果改用 Vite，先和老师确认是否接受。
-- 两者都从同一处取材：图和数字来自 `notebooks/` 的输出，交互地图的数据来自 `data/web/`。
-- Quarto：可以直接把 `notebooks/*.ipynb` 渲染成页面（数据收集、分析、可视化、结果各一页）。
-- Vite：notebook 负责导出 `data/web/` 下的 GeoJSON / JSON，前端只读这些文件。
+- The course rubric's writing item asks for a *Multi-page Quarto site*. If we switch to Vite, confirm with the instructor first.
+- Both draw on the same sources: figures and numbers come from the outputs of `notebooks/`, and interactive map data comes from `data/web/`.
+- Quarto: can render `notebooks/*.ipynb` directly into pages (one page each for data collection, analysis, visualization and results).
+- Vite: the notebooks export GeoJSON / JSON to `data/web/`, and the front end only reads those files.

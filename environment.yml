@@ -15,6 +15,9 @@ dependencies:
   - python-dotenv
   - matplotlib
   - mapclassify
+  - statsmodels
+  - esda
+  - libpysal
   - panel
   - hvplot
   - geoviews

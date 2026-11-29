@@ -1,8 +1,8 @@
-"""Panel 仪表盘：选择情景和 Owl 站点，显示服务范围、走廊和变化。
+"""Panel dashboard: pick a scenario and an Owl stop; show the service area, corridors and changes.
 
-只读 data/processed/ 和 data/web/，不做计算。
-本地运行：panel serve dashboard/app.py --show
-部署方式待定：panel convert（Pyodide，放 GitHub Pages）或 Hugging Face Spaces，尽早测试。
+Reads only data/processed/ and data/web/; does no computation.
+Run locally: panel serve dashboard/app.py --show
+Deployment to be decided: panel convert (Pyodide, on GitHub Pages) or Hugging Face Spaces; test early.
 """
 import sys
 from pathlib import Path
@@ -14,13 +14,13 @@ import config  # noqa: E402
 
 pn.extension()
 
-scenario = pn.widgets.Select(name="情景", options=list(config.SCENARIOS))
-stop = pn.widgets.Select(name="Owl 站点", options=[])  # TODO：从 03_owl_stops 读入
+scenario = pn.widgets.Select(name="Scenario", options=list(config.SCENARIOS))
+stop = pn.widgets.Select(name="Owl stop", options=[])  # TODO: load from 03_owl_stops
 
-# TODO：
-# 1. 地图：所选站点的服务范围（选择该站的节点）与通勤走廊
-# 2. 指标卡：现状 vs 情景的可达时间、照明不足步行距离
-# 3. 脆弱性：无车通勤比例与情景变化并列
+# TODO:
+# 1. Map: service area of the selected stop (nodes that choose it) and commute corridors
+# 2. Metric cards: baseline vs scenario access time and poorly lit walking distance
+# 3. Vulnerability: car-free commuter share next to the scenario change
 
 pn.template.FastListTemplate(
     title="Who Keeps Philadelphia Running After Dark?",

@@ -1,7 +1,9 @@
-"""第 4 步：可达性。写成“输入站点 × 线路表 → 输出每个节点的选择”，供第 6 步重复调用。
+"""Step 4: access. Written as "stop × route table in → each node's choice out" so step 6 can call it repeatedly.
 
-效率 = 步行时间 + 时刻表损失（0.5 × 单线发车间隔）。
+Efficiency = walk time + schedule delay (0.5 × single-route headway).
 """
+import geopandas as gpd
+import numpy as np
 import pandas as pd
 
 import config
@@ -12,44 +14,72 @@ def walk_minutes(distance_m):
 
 
 def schedule_delay(headway_min):
-    """时刻表损失：为配合时刻表平均损失的时间，不是站台等车时间。"""
+    """Schedule delay: average time lost to fitting the timetable, not time spent waiting at the stop."""
     return config.SCHEDULE_DELAY_FACTOR * headway_min
 
 
-def nearest_stops(net, demand_nodes: pd.Index, stops: pd.DataFrame,
-                  n: int = config.N_CANDIDATE_STOPS,
-                  max_dist_m: float = config.SEARCH_RADIUS_M) -> pd.DataFrame:
-    """pandana nearest_pois：每个需求节点最近的 n 个站（不是站点 × 线路组合）。
+def nearest_stops(net, nodes: pd.Index, stops: gpd.GeoDataFrame, n: int = config.N_CANDIDATE_STOPS,
+                  max_dist_m: float = config.SEARCH_RADIUS_M, category: str = "stops") -> pd.DataFrame:
+    """pandana nearest_pois: the n nearest stops (not stop × route pairs) to each node within max_dist_m of network distance.
 
-    返回长表：node_id, rank, stop_id, walk_m。
+    Returns a long table: node_id, rank, stop_id, walk_m. Nodes with no stop in range have no rows.
     """
-    raise NotImplementedError
+    s = stops.reset_index(drop=True)
+    net.set_pois(category, max_dist_m, n, s.geometry.x, s.geometry.y)
+    r = net.nearest_pois(max_dist_m, category, num_pois=n, include_poi_ids=True).loc[nodes]
+    long = pd.concat([pd.DataFrame({"node_id": r.index, "rank": k, "poi": r[f"poi{k}"].to_numpy(), "walk_m": r[k].to_numpy()})
+                      for k in range(1, n + 1)], ignore_index=True).dropna(subset=["poi"])
+    long["stop_id"] = s.stop_id.to_numpy()[long.poi.astype(int)]
+    return long.drop(columns="poi")
 
 
 def choose_stop_route(candidates: pd.DataFrame, stop_routes: pd.DataFrame) -> pd.DataFrame:
-    """把候选站展开到各站经过的全部线路，选 walk + schedule_delay 最小的组合。
+    """Expand candidate stops to every route serving them and mark the pair with the smallest walk + schedule delay.
 
-    返回：node_id, stop_id, route_id, walk_m, walk_min, delay_min, access_min
-    最近 3 个站内都没有 Owl 线路的节点 access_min 为 NaN（覆盖缺口）。
+    Returns every candidate: node_id, stop_id, route_id, route_short_name, direction_id, walk_m, walk_min, delay_min,
+    access_min, is_chosen.
     """
-    raise NotImplementedError
+    c = candidates.merge(stop_routes[["stop_id", "route_id", "route_short_name", "direction_id", "headway_min"]], on="stop_id")
+    c["walk_min"] = walk_minutes(c.walk_m)
+    c["delay_min"] = schedule_delay(c.headway_min)
+    c["access_min"] = c.walk_min + c.delay_min
+    c["is_chosen"] = c.index.isin(c.groupby("node_id").access_min.idxmin())
+    return c.drop(columns=["rank", "headway_min"])
 
 
-def run_access(net, demand: pd.DataFrame, stop_routes: pd.DataFrame,
-               stop_nodes: pd.Series) -> pd.DataFrame:
-    """第 4 步完整流程（第 6 步每个情景调用一次）：nearest_stops → choose_stop_route。
+def run_access(net, nodes: pd.Index, stop_routes: pd.DataFrame, stops: gpd.GeoDataFrame,
+               candidates: pd.DataFrame | None = None):
+    """Full step 4 pipeline (called once per scenario in step 6): nearest_stops → choose_stop_route.
 
-    demand：节点需求表（index 为 node_id）；stop_nodes：stop_id → 网络节点。
+    Without `candidates`, the 3 nearest stops that still have a route in stop_routes are searched (step 4).
+    With `candidates` (the baseline nearest_stops table: node_id, rank, stop_id, walk_m), each node keeps its baseline candidate
+    stops and only re-chooses among the routes still serving them; nodes whose candidate stops have all lost service search the
+    nearest live stops again (flagged `fallback`). Step 6 uses this so that removing a route can only make a node slower, never let a farther, more
+    frequent stop into its candidate set. Returns (chosen, candidates); chosen has one row per node, and nodes with no stop
+    within the search radius get no_service = True and NaN access.
     """
-    raise NotImplementedError
+    live = stops[stops.stop_id.isin(stop_routes.stop_id)]
+    if candidates is None:
+        cand = choose_stop_route(nearest_stops(net, nodes, live), stop_routes)
+    else:
+        cand = choose_stop_route(candidates[candidates.node_id.isin(nodes)], stop_routes)
+        lost = nodes[~nodes.isin(cand.node_id)]
+        if len(lost):
+            cand = pd.concat([cand, choose_stop_route(nearest_stops(net, lost, live, category="fallback"), stop_routes)],
+                             ignore_index=True)
+    chosen = cand[cand.is_chosen].drop(columns="is_chosen").set_index("node_id").reindex(nodes)
+    chosen["no_service"] = chosen.stop_id.isna()
+    chosen["fallback"] = chosen.index.isin(lost) if candidates is not None else False
+    return chosen.rename_axis("node_id").reset_index(), cand
 
 
-def coverage(net, demand: pd.DataFrame, stop_nodes: pd.Series,
-             radius_m: float = config.COVERAGE_RADIUS_M) -> float:
-    """radius_m 步行范围内有站点的需求占比（白天站点和 Owl 站点各算一次）。"""
-    raise NotImplementedError
+def coverage(net, nodes: pd.Index, stops: gpd.GeoDataFrame, radius_m: float = config.COVERAGE_RADIUS_M,
+             category: str = "coverage") -> pd.Series:
+    """Whether each node has a stop within radius_m of network distance (boolean, indexed by node_id)."""
+    return nearest_stops(net, nodes, stops, n=1, max_dist_m=radius_m, category=category).set_index("node_id") \
+        .walk_m.le(radius_m).reindex(nodes, fill_value=False)
 
 
 def detour_ratio(network_m: pd.Series, euclid_m: pd.Series) -> pd.Series:
-    """绕行系数 = 网络距离 ÷ 直线距离。"""
-    return network_m / euclid_m
+    """Detour ratio = network distance ÷ straight-line distance; NaN when the straight line is under DETOUR_MIN_EUCLID_M."""
+    return (network_m / euclid_m).where(euclid_m >= config.DETOUR_MIN_EUCLID_M)

@@ -1,58 +1,60 @@
 # Who Keeps Philadelphia Running After Dark?
 
-费城夜班通勤者的公交可达性与脆弱性，以及 Owl 班次减少对效率和安全的影响。MUSA 5500 期末项目。
+Transit access and vulnerability of Philadelphia's night-shift commuters, and how cuts to Owl service affect efficiency and safety. MUSA 5500 final project.
 
-设计细节和决策见项目里的《夜班通勤项目 · 工程记录》。本 README 只说明代码怎么组织、按什么顺序运行。
+Design details and decisions are in the project's engineering log. This README only explains how the code is organized and the order to run it in.
 
-## 运行顺序
+## Run order
 
-| Notebook | 步骤 | 读入 | 写出（`data/processed/`） |
+| Notebook | Step | Reads | Writes (`data/processed/`) |
 | --- | --- | --- | --- |
-| `00_network` | 步行网络、边界、普查区 → PUMA | OSM | `00_*` |
-| `01_profile` | PUMS 群体画像与全市参数 | PUMS | `01_*`（含 `01_pums_params.json`） |
-| `02_place_on_network` | 居住端与工作端落到节点 | ACS、街区人口、LODES、`00_*`、`01_pums_params.json` | `02_*` |
-| `03_night_service` | 夜间站点 × 线路表 | GTFS | `03_*` |
-| `04_access` | 选站选线、覆盖率、绕行 | `00_*`、`02_*`、`03_*` | `04_*` |
-| `05a_lighting` | 有效路灯密度 | 路灯、311、`00_*`、`03_*` | `05a_*` |
-| `05b_corridors` | 通勤走廊与安全指标 | `00_*`、`02_*`、`04_*`、`05a_*` | `05b_*` |
-| `06_scenarios` | 四个情景对比 | 以上全部 | `06_*`、`data/web/` |
+| `00_network` | Walk network, boundary, tract → PUMA | OSM | `00_*` |
+| `01_profile` | PUMS commuter profile and citywide parameters | PUMS | `01_*` (incl. `01_pums_params.json`) |
+| `02_place_on_network` | Place home and work ends on network nodes | ACS, block population, LODES, `00_*`, `01_pums_params.json` | `02_*` |
+| `03_night_service` | Night stop × route table | GTFS | `03_*` |
+| `04_access` | Stop and route choice, coverage, detour | `00_*`, `02_*`, `03_*` | `04_*` |
+| `04b_od_connectivity` | OD connectivity check: direct, one transfer or not connected | LODES OD, `01_*`, `02_*`, `03_*`, `04_*` | `04b_*` |
+| `05a_lighting` | Effective streetlight density | Streetlights, 311, `00_*`, `03_*` | `05a_*` |
+| `05b_corridors` | Commute corridors and safety metrics | `00_*`, `02_*`, `04_*`, `05a_*` | `05b_*` |
+| `06_scenarios` | Compare service scenarios: cuts, improvements, cost-saving cuts and reallocation | All of the above | `06_*` |
+| `06b_regression` | Who bears the change: car-free, poverty, race, income (tract models and income deciles) | `06_*`, ACS | `06b_*` |
 
-`00`、`01`、`03` 互不依赖，可以并行；`05a` 只需要网络和站点，可以早于 `04` 做。
+`00`, `01` and `03` do not depend on each other and can run in parallel; `05a` only needs the network and stops, so it can run before `04`.
 
-## 目录
+## Layout
 
 ```
-config.py        全部参数和输出文件路径（调参只改这里）
-src/             可重复调用的计算函数
-  fetch.py       下载原始数据
-  pums.py        PUMS 加权统计
-  network.py     步行网络；普查区 → 街区 → 节点
-  gtfs.py        夜间站点 × 线路表
-  access.py      第 4 步：选站选线（第 6 步复用）
-  lighting.py    第 5a 步：有效路灯密度
-  corridors.py   第 5b 步：最短路径与走廊（第 6 步复用）
-  scenarios.py   第 6 步：修改站点 × 线路表并重跑
-notebooks/       每步一个 notebook：讲清楚做了什么、出图
-data/raw/        原始下载，只读不改，不进 git
-data/processed/  每步的输出，步骤之间唯一的交接点
-data/web/        导出给网站和仪表盘的轻量文件
-dashboard/       Panel 仪表盘
-site/            网站（Quarto 或 Vite，待定）
+config.py        All parameters and output paths (tune parameters here only)
+src/             Reusable computation functions
+  fetch.py       Download raw data
+  pums.py        Weighted PUMS statistics
+  network.py     Walk network; tract → block → node
+  gtfs.py        Night stop × route table
+  access.py      Step 4: stop and route choice (reused in step 6)
+  lighting.py    Step 5a: effective streetlight density
+  corridors.py   Step 5b: shortest paths and corridors (reused in step 6)
+  scenarios.py   Step 6: modify the stop × route table and re-run
+notebooks/       One notebook per step: explains what was done and makes the figures
+data/raw/        Raw downloads, read-only; files over 50 MB are not in git
+data/processed/  Outputs of each step, the only hand-off point between steps
+data/web/        Lightweight files exported for the website and dashboard
+dashboard/       Panel dashboard
+site/            Website (Quarto or Vite, to be decided)
 ```
 
-## 三条约定
+## Three conventions
 
-1. **每个 notebook 只读 `data/processed/` 里的文件**，不依赖其他 notebook 内存中的变量。任何一步都可以单独重跑。
-2. **第 4 步和第 5b 步的计算写在 `src/` 里**，签名是“输入站点 × 线路表 → 输出结果”，第 6 步的每个情景都调用同一个函数。
-3. **单位**：`EPSG:2272` 的单位是英尺。几何缓冲和空间连接先用 `config.m_to_ft()` 换算；网络距离一律用米。
+1. **Each notebook reads only files in `data/processed/`** and never relies on variables in another notebook's memory. Any step can be re-run on its own.
+2. **The computations for steps 4 and 5b live in `src/`** with the signature "stop × route table in → results out", so every scenario in step 6 calls the same function.
+3. **Units:** `EPSG:2272` is in feet. Convert with `config.m_to_ft()` before geometric buffers and spatial joins; network distances are always in metres.
 
-## 环境
+## Environment
 
 ```bash
 conda env create -f environment.yml
 conda activate night-shift
-cp .env.example .env   # 填入 Census API key
+cp .env.example .env   # add your Census API key
 jupyter lab
 ```
 
-pandana 用 conda-forge 安装最稳，pip 安装常在编译时失败。
+Install pandana from conda-forge; pip installs often fail at compile time.

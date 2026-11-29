@@ -1,129 +1,169 @@
-"""项目参数与文件路径。
+"""Project parameters and file paths.
 
-所有 notebook 和 src 模块都从这里读取参数，调参只改这一处。
-数值来自工程记录“时间口径与参数”一节，均为初始值。
+Every notebook and src module reads its parameters from here; tune parameters in this file only.
+Values come from the "Time definitions and parameters" section of the engineering log and are initial values.
 
-单位约定（重要）：
-- EPSG:2272 的单位是美国测量英尺，不是米。几何操作（缓冲、空间连接）在
-  2272 下进行时，必须先用 m_to_ft() 把米换成英尺。
-- 网络距离一律用米：OSMnx 的边长 `length` 是米，pandana 也按米计算。
+Unit conventions (important):
+- EPSG:2272 is in US survey feet, not metres. Geometric operations in 2272 (buffers, spatial joins)
+  must first convert metres to feet with m_to_ft().
+- Network distances are always in metres: the OSMnx edge `length` is in metres, and pandana works in metres.
 """
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# 路径
+# Paths
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-RAW = DATA / "raw"              # 原始下载，只读不改
-PROCESSED = DATA / "processed"  # 每一步的输出，也是步骤之间唯一的交接点
-WEB = DATA / "web"              # 导出给网站和仪表盘的轻量文件（GeoJSON / JSON / CSV）
+RAW = DATA / "raw"              # Raw downloads, read-only
+PROCESSED = DATA / "processed"  # Outputs of each step, the only hand-off point between steps
+WEB = DATA / "web"              # Lightweight files exported for the website and dashboard (GeoJSON / JSON / CSV)
 
 # ---------------------------------------------------------------------------
-# 地理与单位
+# Geography and units
 # ---------------------------------------------------------------------------
 CRS = "EPSG:2272"   # NAD83 / Pennsylvania South (ftUS)
 CRS_WGS84 = "EPSG:4326"
 STATE_FIPS = "42"
-COUNTY_FIPS = "101"  # 费城县 = 费城市
+COUNTY_FIPS = "101"  # Philadelphia County = City of Philadelphia
 PLACE_NAME = "Philadelphia, Pennsylvania, USA"
-PHL_POWPUMA = "03200"  # PUMS 在费城工作 = POWSP 042 且 POWPUMA 03200（全市 11 个 PUMA 合一，来源 IPUMS 对照表）
+PLACE_GEOID = "4260000"  # TIGER place: City of Philadelphia
+PHL_POWPUMA = "03200"  # PUMS works in Philadelphia = POWSP 042 and POWPUMA 03200 (all 11 city PUMAs combined; source: IPUMS crosswalk)
 
-FT_PER_M = 3.280833333  # 美国测量英尺
+FT_PER_M = 3.280833333  # US survey feet
 
 
 def m_to_ft(meters: float) -> float:
-    """米 → EPSG:2272 的单位（美国测量英尺）。"""
+    """Metres → EPSG:2272 units (US survey feet)."""
     return meters * FT_PER_M
 
 
 # ---------------------------------------------------------------------------
-# 时间口径
+# Time definitions
 # ---------------------------------------------------------------------------
 NIGHT_START_S = 0             # 00:00
-NIGHT_END_S = 5 * 3600        # 05:00（不含）
-NIGHT_WINDOW_MIN = 300        # 发车间隔的分子
-EVENING_DEPART = ("16:00", "21:00")  # 小夜班出发时段，回程大致落在午夜到 5 点
+NIGHT_END_S = 5 * 3600        # 05:00 (exclusive)
+NIGHT_WINDOW_MIN = 300        # Numerator of the headway
+EVENING_DEPART = ("16:00", "21:00")  # Evening-shift departure window; the return trip falls roughly between midnight and 5 a.m.
 
 # ---------------------------------------------------------------------------
-# 数据版本（待确认的先填 None，取数前补上）
+# Data versions
 # ---------------------------------------------------------------------------
-ACS_YEAR = 2024        # ACS 5 年版 2020–2024
-PUMS_YEAR = 2024       # PUMS 5 年版 2020–2024
-BLOCK_POP_YEAR = 2020  # 2020 年人口普查 PL 94-171
-LODES_YEAR = 2024      # LODES8 宾州最新年份（2026-10 发布），WAC 与 OD 同年
-OD_JOB_TYPE = "JT00"   # OD 与 WAC 一致，用全部工作
-PUMS_STATES = ["pa"]   # 只用宾州居民；按 LODES，宾州居民占费城岗位的 86.6%，其余主要是 NJ/DE 通勤者
-GTFS_SERVICE_DATE = "20261118"  # 代表性工作日（周三）：feed 有效期 20261101–20270220，避开感恩节和年底节假日
+ACS_YEAR = 2024        # ACS 5-year 2020–2024
+PUMS_YEAR = 2024       # PUMS 5-year 2020–2024
+BLOCK_POP_YEAR = 2020  # 2020 Census PL 94-171
+LODES_YEAR = 2024      # Latest LODES8 year for Pennsylvania (released 2026-10); WAC and OD use the same year
+OD_JOB_TYPE = "JT00"   # OD matches WAC: all jobs
+PUMS_STATES = ["pa"]   # Pennsylvania residents only; per LODES they hold 86.6% of Philadelphia jobs, the rest are mostly NJ/DE commuters
+GTFS_SERVICE_DATE = "20261118"  # Representative weekday (Wednesday): feed valid 20261101–20270220, avoiding Thanksgiving and year-end holidays
 
-# ACS 汇总表变量（取数前对照 Census API 变量列表核对）
+# ACS summary-table variables (checked against the Census API variable list)
 ACS_VARS = {
-    "B08302_001E": "workers_total",       # 出发时间：总数
-    "B08302_002E": "depart_0000_0459",    # 12:00–4:59 a.m.（大夜班）
-    "B08302_015E": "depart_1600_2359",    # 4:00–11:59 p.m.（小夜班的上级档）
-    "B08141_001E": "commuters_total",     # 按可用车辆数：总数
-    "B08141_002E": "commuters_no_vehicle",  # 无车
-    # 第 6b 步补充模型
-    "B17001_001E": "pov_universe",        # 贫困状况：总数
-    "B17001_002E": "pov_below",           # 低于贫困线
-    "B03002_001E": "pop_total",           # 种族与西语裔：总数
-    "B03002_004E": "pop_nh_black",        # 非西语裔黑人
-    "B03002_012E": "pop_hispanic",        # 西语裔
+    "B08302_001E": "workers_total",       # Time leaving home: total
+    "B08302_002E": "depart_0000_0459",    # 12:00–4:59 a.m. (overnight shift)
+    "B08302_015E": "depart_1600_2359",    # 4:00–11:59 p.m. (parent band of the evening shift)
+    "B08141_001E": "commuters_total",     # By vehicles available: total
+    "B08141_002E": "commuters_no_vehicle",  # No vehicle available
+    # Supplementary models in step 6b
+    "B17001_001E": "pov_universe",        # Poverty status: total
+    "B17001_002E": "pov_below",           # Below poverty level
+    "B03002_001E": "pop_total",           # Hispanic or Latino origin by race: total
+    "B03002_004E": "pop_nh_black",        # Non-Hispanic Black
+    "B03002_012E": "pop_hispanic",        # Hispanic or Latino
+    "B19013_001E": "median_income",       # Median household income (dollars; negative codes = not available)
 }
 
 # ---------------------------------------------------------------------------
-# 第 2 步：落到路网
+# Step 0: walk network
+# ---------------------------------------------------------------------------
+NETWORK_BUFFER_M = 1600  # Buffer the city boundary by 1.6 km when pulling OSM so nodes near the edge can reach stops outside the city
+
+# ---------------------------------------------------------------------------
+# Step 1: profile
+# ---------------------------------------------------------------------------
+SHRINK_M = 30  # Shrink work-end industry night shares toward the citywide share: p̃ₖ = (nₖ·pₖ + m·p_all) / (nₖ + m)
+
+# ---------------------------------------------------------------------------
+# Step 2: placing commuters on the network
 # ---------------------------------------------------------------------------
 BLOCK_NODE_BUFFER_M = 15
 
-# LODES WAC 20 个行业全部进入工作端：街区值 = Σₖ CNSk 岗位数 × p̃ₖ（p̃ₖ 来自第 1 步 01_pums_params.json）
+# All 20 LODES WAC industries enter the work end: block value = Σₖ CNSk jobs × p̃ₖ (p̃ₖ from step 1, 01_industry_night_share.csv)
 WORK_SECTORS = [f"CNS{i:02d}" for i in range(1, 21)]
-WORK_VERSIONS = {  # 第 6c 步敏感性检验用的工作端算法
-    "pums": "PUMS 全行业加权（主结果）",
-    "atus": "ATUS 全国比例加权（data/raw/atus/atus_night_share.csv）",
-    "three_sector": "原来的 3 个行业 CNS08/16/18，不加权",
-    "pums_no_cns16": "PUMS 加权，去掉医疗 CNS16",
+WORK_VERSIONS = {  # Work-end methods compared in the step 6c sensitivity analysis
+    "pums": "PUMS-weighted, all industries (main result)",
+    "atus": "Weighted by national ATUS shares (data/raw/atus/atus_night_share.csv)",
+    "three_sector": "Original 3 sectors CNS08/16/18, unweighted",
+    "pums_no_cns16": "PUMS-weighted, excluding healthcare CNS16",
 }
 
 # ---------------------------------------------------------------------------
-# 第 3 步：夜间服务
+# Step 3: night service
 # ---------------------------------------------------------------------------
-OWL_MIN_TRIPS = 3  # 站点 × 线路在工作日 00:00–05:00 至少 3 班才算 Owl（平均间隔不超过 100 分钟）
-# 发车间隔按“站点 × 线路”独立计算：NIGHT_WINDOW_MIN ÷ 该线在时间窗内的班次
+OWL_MIN_TRIPS = 3  # A stop × route × direction counts as Owl only with at least 3 weekday trips in 00:00–05:00 (average headway ≤ 100 min)
+DEEP_START_S, DEEP_END_S = 1 * 3600, 4 * 3600  # Deep night 01:00–04:00 (exclusive)
+OWL_MIN_DEEP_TRIPS = 2  # ...and at least 2 of those trips in the deep night, so a last run just after midnight plus early runs after 4 a.m. do not count
+# Headways are computed per stop × route × direction: NIGHT_WINDOW_MIN ÷ that route's trips in the window
+DAY_START_S, DAY_END_S = 10 * 3600, 15 * 3600  # Daytime comparison window 10:00–15:00, same 5-hour length as the night window
+DAY_MIN_TRIPS = 3  # A day stop has at least 3 trips of one route and direction in the daytime window (mirrors OWL_MIN_TRIPS)
 
 # ---------------------------------------------------------------------------
-# 第 4 步：可达性
+# Step 4: access
 # ---------------------------------------------------------------------------
 WALK_SPEED_MPS = 1.3
 COVERAGE_RADIUS_M = 800
 SEARCH_RADIUS_M = 1600
-N_CANDIDATE_STOPS = 3   # 先找最近 3 个站，再展开到各站经过的全部线路
-SCHEDULE_DELAY_FACTOR = 0.5  # 时刻表损失 = 0.5 × 单线发车间隔
+N_CANDIDATE_STOPS = 3   # Find the 3 nearest stops first, then expand to every route serving them
+SCHEDULE_DELAY_FACTOR = 0.5  # Schedule delay = 0.5 × single-route headway (no cap: headways up to 100 min are used as they are)
+DETOUR_HOTSPOT_RATIO = 1.5  # A node is a detour hotspot when its network walk to the chosen stop is ≥ 1.5 × the straight line
+TRANSFER_RADIUS_M = 100  # Step 04b: two night routes are transferable if they share a stop or have stops within 100 m
+DETOUR_MIN_EUCLID_M = 100   # Nodes within 100 m straight-line of their stop are left out of the detour ratio (unstable when tiny)
 
 # ---------------------------------------------------------------------------
-# 第 5 步：照明
+# Step 5: lighting
 # ---------------------------------------------------------------------------
-OUTAGE_WINDOW = ("2025-11-01", "2026-10-31")  # LED 换装完成后 12 个月
-OUTAGE_DEDUP_M = 15            # 15 m 内且时间重叠的报告合并为一次故障
-LIGHT_COUNT_COL = "nlumin"     # 有效密度按灯头数计；nlumin 为空或 0 的杆计 0
-OUTAGE_SERVICE_NAMES = ["Street Light Outage"]  # 311 只用街灯故障，不含 Alley Light Outage
-POLE_SNAP_MAX_M = 20           # 路灯挂到最近边的最大距离（初始值，可调）
-POORLY_LIT_QUANTILE = 0.25     # 有效路灯密度最低 25% 为照明不足
-STOP_LIGHTING_RADIUS_M = 50    # 站点周围半径内的所有边；待调研后调整
+OUTAGE_WINDOW = ("2025-11-01", "2026-10-31")  # 12 months after the LED conversion was completed
+OUTAGE_DEDUP_M = 15            # Reports within 15 m with overlapping times are merged into one outage
+LIGHT_COUNT_COL = "nlumin"     # Effective density counts luminaires; poles with missing or 0 nlumin count as 0
+LAMP_CAP = 2                   # nlumin above 2 is a data error (values such as 138, 320, 3614); capped at 2
+OUTAGE_SERVICE_NAMES = ["Street Light Outage"]  # 311 street-light outages only, excluding Alley Light Outage
+OUTAGE_DROP_NOTES = ["Service Not Needed"]      # Closed without a real outage
+LAMP_BUFFER_M = 20             # A lamp (or outage) counts for every edge within 20 m: lights both sidewalks, skips rear alleys
+POORLY_LIT_PER_100M = 1.0      # Poorly lit: fewer than 1 working lamp per 100 m of (edge length + 2 × LAMP_BUFFER_M)
+LIGHT_DATA_GAP_HIGHWAY = ["service", "path"]  # Below the threshold these are a lighting data gap (private / park lights), not poorly lit
+STOP_LIGHTING_RADIUS_M = 50    # Stop lighting: length-weighted mean density of edges within 50 m; poorly lit below POORLY_LIT_PER_100M
+EXPOSED_MIN_POORLY_LIT_M = 50  # Step 5b: a commuter is exposed when the walk to the stop has at least 50 m of poorly lit edges
+BLOCK_MERGE_M = 15             # Step 5b street blocks: drive-network intersections within 15 m are merged before cutting blocks
+BLOCK_MATCH_M = 30             # A walk edge joins the nearest block within 30 m of its midpoint (reaches the sidewalks of wide streets) ...
+BLOCK_MATCH_MAX_DEG = 30       # ... running within 30 degrees of it (so crosswalks, perpendicular to the street, do not join)
+PRIORITY_FLOW_TOP = 0.10       # Priority blocks: in the top 10% of walking flow among blocks walked, and poorly lit
 
 # ---------------------------------------------------------------------------
-# 第 6 步：情景
+# Step 6: scenarios
 # ---------------------------------------------------------------------------
-# route 的写法要和 GTFS routes.txt 中的 route_short_name 对上，取数后核对
+# Route names must match route_short_name in GTFS routes.txt; check after downloading
+TOP_FEEDER_ROUTES = ["42", "20", "B1 OWL", "58", "65", "56", "66", "14", "33", "L1 OWL"]  # Step 5b: routes whose feeder blocks carry the most night walkers
 SCENARIOS = {
     "baseline": {},
     "headway_x2": {"headway_multiplier": 2},
+    "headway_half": {"headway_multiplier": 0.5},  # Reference: every headway halved (twice the night trips)
     "no_b1_owl": {"drop_routes": ["B1 OWL"]},
     "no_l1_owl": {"drop_routes": ["L1 OWL"]},
+    "improve_tiers": {"headway_tiers": [(30, 30), (60, 60)]},  # 30/60-min tiers: over 30 and up to 60 min -> 30 min; over 60 min -> 60 min; 30 min or less unchanged
+    "improve_cap15": {"headway_cap": 15},                                          # cap 15 min: no night route slower than every 15 min
+    "improve_top10": {"headway_multiplier": 0.5, "only_routes": TOP_FEEDER_ROUTES},  # top 10 routes doubled: double service on the 10 busiest feeder routes
 }
+AFFECTED_DELTA_MIN = 10     # Route cut: the chosen route is removed and access time rises by 10 min or more (or service is lost);
+                            # improvement: access time falls by 10 min or more ("benefits")
+AFFECTED_RATIO = 1.5        # Doubled headways: new access time at least 1.5 × baseline (headline share; maps use the change in minutes)
+SAFETY_DELTA_M = 100        # Safety: poorly lit walk rises by 100 m or more, or the new stop is poorly lit
+# Cost-saving scenarios (step 6 section 8). Route lists are derived from the data in the notebook, not fixed here.
+TRIM_TARGETS = [0.10, 0.20]  # least-loss cuts: drop the routes with the least access loss per night trip saved until 10% / 20% of night trips are saved
+REALLOC_FROM = 0.10          # cuts reallocated: the night trips saved by the 10% least-loss cuts are spent on upgrading the slowest route directions (cost-neutral)
+CITY_HALL_LONLAT = (-75.1636, 39.9526)  # Step 6b: distance of each tract to City Hall, to separate income from geography
 
 # ---------------------------------------------------------------------------
-# 输出文件约定：每一步只读上一步写在这里的文件
+# Output file conventions: each step reads only the files the previous steps wrote here
 # ---------------------------------------------------------------------------
 OUT = {
     "00_network": {
@@ -134,8 +174,13 @@ OUT = {
     },
     "01_profile": {
         "profile": PROCESSED / "01_profile_night_vs_day.csv",
-        "params": PROCESSED / "01_pums_params.json",   # 第 2 步要读
+        "params": PROCESSED / "01_pums_params.json",   # Read by step 2
+        "industry_share": PROCESSED / "01_industry_night_share.csv",  # Step 2 work-end weights p̃ₖ
         "puma_night": PROCESSED / "01_puma_night_commuters.csv",
+        "departure_time": PROCESSED / "01_departure_time.csv",  # Weighted commuters per JWDP band
+        "carfree_mode": PROCESSED / "01_carfree_mode.csv",      # How car-free commuters get to work, night vs day
+        "commute_time": PROCESSED / "01_commute_time.csv",      # Mean travel time by mode and group
+        "si_night_share": PROCESSED / "01_si_night_share.csv",  # Night share by LODES OD industry group SI01–03 (step 04b)
     },
     "02_place": {
         "home_nodes": PROCESSED / "02_home_nodes.parquet",
@@ -143,9 +188,10 @@ OUT = {
         "tract_bivariate": PROCESSED / "02_tract_bivariate.parquet",
         "consistency": PROCESSED / "02_consistency_check.csv",
         "block_nodes": PROCESSED / "02_block_node_lookup.parquet",
+        "work_blocks": PROCESSED / "02_work_blocks.parquet",  # work-end weights per LODES block, all versions (step 04b)
     },
     "03_service": {
-        "stop_routes": PROCESSED / "03_owl_stop_routes.parquet",  # 站点 × 线路
+        "stop_routes": PROCESSED / "03_owl_stop_routes.parquet",  # stop × route × direction
         "owl_stops": PROCESSED / "03_owl_stops.parquet",
         "day_stops": PROCESSED / "03_day_stops.parquet",
     },
@@ -153,6 +199,15 @@ OUT = {
         "home": PROCESSED / "04_access_home.parquet",
         "work": PROCESSED / "04_access_work.parquet",
         "coverage": PROCESSED / "04_coverage_day_vs_night.csv",
+        "candidates_home": PROCESSED / "04_candidates_home.parquet",  # every candidate stop × route per node, for step 04b
+        "candidates_work": PROCESSED / "04_candidates_work.parquet",
+    },
+    "04b_od": {
+        "flows": PROCESSED / "04b_od_flows.parquet",  # night flows by home tract × work block × class
+        "tract_connectivity": PROCESSED / "04b_tract_connectivity.parquet",
+        "summary": PROCESSED / "04b_summary.csv",
+        "route_adj": PROCESSED / "04b_route_adj.csv",
+        "outside_city": PROCESSED / "04b_outside_city.csv",
     },
     "05a_lighting": {
         "outages": PROCESSED / "05a_outages_dedup.parquet",
@@ -162,9 +217,18 @@ OUT = {
     "05b_corridors": {
         "edge_flows": PROCESSED / "05b_edge_flows_baseline.parquet",
         "commuter_safety": PROCESSED / "05b_commuter_safety_baseline.parquet",
+        "blocks": PROCESSED / "05b_blocks_baseline.parquet",  # street blocks with walking flow and lighting
     },
     "06_scenarios": {
         "results": PROCESSED / "06_scenario_results.parquet",
         "summary": PROCESSED / "06_scenario_summary.csv",
+        "tracts": PROCESSED / "06_scenario_tracts.parquet",  # per scenario × end × tract, for step 6b
+        "route_rank": PROCESSED / "06_route_rank.csv",  # access loss per night trip saved when each route is dropped
+        "cost": PROCESSED / "06_cost_scenarios.csv",    # trips vs access for every scenario
+    },
+    "06b_regression": {
+        "or_table": PROCESSED / "06b_or_table.csv",        # every model × quartile: estimate, CI, p, method
+        "diagnostics": PROCESSED / "06b_diagnostics.csv",  # Moran's I of residuals, tracts used
+        "continuous": PROCESSED / "06b_continuous.csv",    # Spearman correlations and income vs distance R² per scenario
     },
 }
