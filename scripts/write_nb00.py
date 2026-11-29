@@ -18,15 +18,16 @@ def code(s):
 
 
 md("""
+
 # Step 0: walk network and shared base layers
 
-**Purpose:** Build the walk network once, shared by steps 2, 4, 5 and 6; prepare the city boundary and the tract → PUMA crosswalk.
+**Purpose:** Night-shift commuters reach night buses on foot, so every later step measures walks to and from night stops. This step
+builds the one walk network they all share.
 
-**Input:** `data/raw/osm/philly_walk.graphml` (OSM snapshot, city boundary buffered by 1.6 km); TIGER place boundary; 2020 tract → PUMA relationship file
-
-**Output:** `OUT['00_network']`: nodes, edges, boundary, tract_puma
-
-**Depends on:** nothing (first run `python -m src.fetch` from the repository root to download the raw data)
+**Method:** We read the OpenStreetMap walk network for Philadelphia plus a 1.6 km buffer, so that commuters near the city line can
+reach stops just outside it, keep its largest connected part, and make it undirected, one edge per street segment, so that
+streetlights (step 5a) and walking flows (step 5b) attach to segments. The same step saves the city boundary and the tract-to-PUMA
+crosswalk that links ACS tracts with PUMS areas.
 """)
 code("""
 import sys

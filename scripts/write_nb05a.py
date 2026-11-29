@@ -18,31 +18,16 @@ def code(s):
 
 
 md("""
+
 # Step 5a: effective streetlight density
 
-**Purpose:** Give every walk-network edge and every night stop an effective streetlight density (working lamps per 100 m, net of
-311 outages) and flag the poorly lit ones. Does not depend on flows, so it can run before step 4.
+**Purpose:** Step 4 shows that most commuters walk only a few minutes to their stop, but they walk in the dark. How well lit are the
+streets and stops they use?
 
-**Input:** step 0 network; OpenDataPhilly street poles; 311 street-light outages (2025-11-01 to 2026-10-31); step 3 night stops
-
-**Output:** `OUT['05a_lighting']`:
-- outages: deduplicated outages with start, end, days, n_reports and location
-- edge_lighting: edge_id, highway, length_m, n_lamps, outage_lamp_days, density_per_100m, outside_city, poorly_lit, data_gap
-- stop_lighting: stop_id, density_per_100m, outside_city, poorly_lit
-
-**Depends on:** step 0 (stop lighting also needs step 3)
-
-**Method.**
-- **Lamps.** A pole's lamps = `nlumin`, with missing values counted as 0 and values above 2 capped at 2.
-- **Buffer.** A lamp counts for every edge within 20 m. A lamp on one side of a street therefore lights both sidewalks (OSM often
-  draws each sidewalk as its own footway), while lamps in rear alleys, which are not in the walk network, count for no edge.
-- **Outages.** Each outage is one lamp out for its duration and counts for edges within 20 m in the same way.
-- **Density.** Effective density = (lamps × 365 − outage lamp-days) ÷ 365 ÷ (edge length + 2 × 20 m), shown per 100 m.
-- **Poorly lit.** An edge with fewer than 1 working lamp per 100 m. Service roads and paths below that threshold are flagged
-  `data_gap` instead: they are mostly lit by park, campus or private lights that are not in the city's pole data.
-- **Stops.** A stop's density is the length-weighted mean density of the edge pieces within 50 m of the stop, with the same threshold.
-- **Outside the city.** The pole data covers Philadelphia only, while the walk network and night routes reach a little beyond it.
-  Edges and stops outside the city are flagged `outside_city` and are never counted as poorly lit.
+**Method:** Every walk edge and night stop gets an effective streetlight density: lamps from the city's street-pole data within 20
+m, minus the lamp-days lost to a year of 311 outages, per 100 m. Edges with fewer than 1 working lamp per 100 m are poorly lit.
+Service roads and paths below that line are flagged as a data gap, since their lights are mostly private. Edges outside the city
+have no pole data and are not rated. A stop's density is the mean of the edges within 50 m.
 """)
 code("""
 import sys

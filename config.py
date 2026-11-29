@@ -115,6 +115,7 @@ COVERAGE_RADIUS_M = 800
 SEARCH_RADIUS_M = 1600
 N_CANDIDATE_STOPS = 3   # Find the 3 nearest stops first, then expand to every route serving them
 SCHEDULE_DELAY_FACTOR = 0.5  # Schedule delay = 0.5 × single-route headway (no cap: headways up to 100 min are used as they are)
+SCHEDULE_DELAY_CAP = None    # Optional cap on the schedule delay in minutes (None = no cap; step 6c tests 30)
 DETOUR_HOTSPOT_RATIO = 1.5  # A node is a detour hotspot when its network walk to the chosen stop is ≥ 1.5 × the straight line
 TRANSFER_RADIUS_M = 100  # Step 04b: two night routes are transferable if they share a stop or have stops within 100 m
 DETOUR_MIN_EUCLID_M = 100   # Nodes within 100 m straight-line of their stop are left out of the detour ratio (unstable when tiny)
@@ -160,6 +161,16 @@ SAFETY_DELTA_M = 100        # Safety: poorly lit walk rises by 100 m or more, or
 # Cost-saving scenarios (step 6 section 8). Route lists are derived from the data in the notebook, not fixed here.
 TRIM_TARGETS = [0.10, 0.20]  # least-loss cuts: drop the routes with the least access loss per night trip saved until 10% / 20% of night trips are saved
 REALLOC_FROM = 0.10          # cuts reallocated: the night trips saved by the 10% least-loss cuts are spent on upgrading the slowest route directions (cost-neutral)
+# Step 6c: sensitivity, one parameter changed at a time (config overrides); every other value stays at the baseline
+SENS_VARIANTS = {
+    "baseline": {},
+    "cand_5": {"N_CANDIDATE_STOPS": 5},          # 5 nearest night stops instead of 3
+    "cand_10": {"N_CANDIDATE_STOPS": 10},        # 10 nearest night stops
+    "delay_1x": {"SCHEDULE_DELAY_FACTOR": 1.0},  # delay = the full headway (riders arrive with no regard to the timetable)
+    "delay_cap30": {"SCHEDULE_DELAY_CAP": 30},   # delay at most 30 min (riders time their trip on long-headway routes)
+}
+SENS_HOTSPOT_TOP = 0.10     # Hotspots: the 10% of tracts with the worst baseline access or the largest change in a scenario
+SENS_JACCARD_MIN = 0.6      # Robust: hotspot overlap with the baseline (Jaccard) at least 0.6 and the scenario ranking unchanged
 CITY_HALL_LONLAT = (-75.1636, 39.9526)  # Step 6b: distance of each tract to City Hall, to separate income from geography
 
 # ---------------------------------------------------------------------------
@@ -225,10 +236,15 @@ OUT = {
         "tracts": PROCESSED / "06_scenario_tracts.parquet",  # per scenario × end × tract, for step 6b
         "route_rank": PROCESSED / "06_route_rank.csv",  # access loss per night trip saved when each route is dropped
         "cost": PROCESSED / "06_cost_scenarios.csv",    # trips vs access for every scenario
+        "specs": PROCESSED / "06_cost_specs.json",      # route lists of the cost-saving scenarios (re-used in step 6c)
     },
     "06b_regression": {
         "or_table": PROCESSED / "06b_or_table.csv",        # every model × quartile: estimate, CI, p, method
         "diagnostics": PROCESSED / "06b_diagnostics.csv",  # Moran's I of residuals, tracts used
         "continuous": PROCESSED / "06b_continuous.csv",    # Spearman correlations and income vs distance R² per scenario
+    },
+    "06c_sensitivity": {
+        "results": PROCESSED / "06c_results.csv",           # per variant × scenario: access, change, affected share, odds ratio
+        "hotspots": PROCESSED / "06c_hotspot_overlap.csv",  # per variant × measure: Jaccard and Spearman against the baseline
     },
 }

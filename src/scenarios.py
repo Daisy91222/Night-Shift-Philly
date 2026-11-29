@@ -59,3 +59,47 @@ def run_scenario(net, stop_routes: pd.DataFrame, demand: dict, stops, edges, edg
         res = res.join(saf.set_index("node_id")[["poorly_lit_walk_m", "stop_poorly_lit"]])
         out[end] = (res, cand, flows)
     return out
+
+
+def compare(base: pd.DataFrame, scen: pd.DataFrame, spec: dict, name: str) -> pd.DataFrame:
+    """Per node: scenario result joined with the baseline, changes (d_*), loss of service, route change and the affected flags.
+
+    base, scen: `res` tables from run_scenario (one end). spec: the scenario's apply_scenario arguments. Nodes whose candidate
+    stops all lost service re-search farther stops (`fallback`); a gain there is an artefact of the candidate rule and counts as 0.
+    """
+    d = scen.join(base[["stop_id", "route_short_name", "walk_min", "delay_min", "access_min", "no_service", "poorly_lit_walk_m",
+                        "stop_poorly_lit"]], rsuffix="_b")
+    both = ~d.no_service & ~d.no_service_b
+    for c in ["walk_min", "delay_min", "access_min", "poorly_lit_walk_m"]:
+        d["d_" + c] = (d[c] - d[c + "_b"]).where(both)
+    gain = d.fallback.fillna(False).astype(bool) & (d.d_access_min < 0)
+    d.loc[gain, ["d_walk_min", "d_delay_min", "d_access_min"]] = 0
+    d["fallback_gain"] = gain
+    d["lost_service"] = d.no_service & ~d.no_service_b
+    d["route_changed"] = both & (d.route_short_name != d.route_short_name_b)
+    drop = spec.get("drop_routes", [])
+    if drop:
+        d["affected"] = d.route_short_name_b.isin(drop) & ((d.d_access_min >= config.AFFECTED_DELTA_MIN) | d.lost_service)
+    elif name == "headway_x2":
+        d["affected"] = both & (d.access_min >= config.AFFECTED_RATIO * d.access_min_b)
+    else:
+        d["affected"] = d.d_access_min <= -config.AFFECTED_DELTA_MIN
+    d["worse_10"] = (d.d_access_min >= config.AFFECTED_DELTA_MIN) | d.lost_service
+    d["better_10"] = d.d_access_min <= -config.AFFECTED_DELTA_MIN
+    d["safety_affected"] = both & ((d.d_poorly_lit_walk_m >= config.SAFETY_DELTA_M) |
+                                   (d.stop_poorly_lit.fillna(False).astype(bool) & ~d.stop_poorly_lit_b.fillna(False).astype(bool)))
+    return d
+
+
+def tract_table(cmp: dict, node_tract: pd.Series, main_w: dict) -> pd.DataFrame:
+    """Per scenario × end × tract (from {(scenario, end): compare table}): commuters (main weight), affected and safety-affected
+    commuters, and the mean change in access minutes among commuters served in both runs."""
+    tr = []
+    for (n, e), d in cmp.items():
+        w = main_w[e]
+        x = d.assign(t=d.index.map(node_tract), a=d.affected * d[w], s=d.safety_affected * d[w], v=d.d_access_min * d[w],
+                     ww=d[w].where(d.d_access_min.notna()))
+        g = x.groupby("t")[[w, "a", "s", "v", "ww"]].sum()
+        tr.append(pd.DataFrame({"scenario": n, "end": e, "tract_geoid": g.index, "commuters": g[w], "affected": g.a,
+                                "safety_affected": g.s, "mean_d_access_min": g.v / g.ww}))
+    return pd.concat(tr)

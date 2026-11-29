@@ -19,34 +19,17 @@ def code(s):
 
 
 md("""
+
 # Step 6b: who bears the change
 
-**Purpose:** Does the cost of a service cut, or the benefit of an improvement, fall disproportionately on tracts that depend more on
-transit (more commuters without a car)?
+**Purpose:** Step 6 shows how much each scenario changes access overall. Does the cost of a cut, or the benefit of an improvement,
+fall more on neighbourhoods that depend on transit?
 
-**Input:** step 6 tract results (home end, `w_total`); ACS 2020–2024 tract tables (B08141 vehicles available; B17001 poverty;
-B03002 race and ethnicity; B19013 median household income)
-
-**Output:** `OUT['06b_regression']`: or_table (every model and quartile), continuous (correlations and the income vs distance
-test per scenario), diagnostics (Moran's I of residuals, tracts used)
-
-**Depends on:** step 6
-
-**Method.**
-- **Unit:** census tract, home end. n = night-shift commuters living in the tract. Tracts with no night stop within 1,600 m at
-  baseline are reported separately and left out.
-- **Main variable:** share of commuters with no vehicle (B08141), in quartiles across tracts; quartile 1 (lowest) is the reference.
-- **Models** (the outcome follows each scenario's "affected" definition in step 6):
-  - route cuts and improvements: share affected (or benefiting) per tract, grouped binomial GLM with logit link, weighted by n;
-    estimates are odds ratios against quartile 1;
-  - doubled headways: almost every commuter is affected, so the outcome is the mean added minutes per tract, weighted least
-    squares; estimates are differences in minutes against quartile 1.
-- **Supplementary models** replace car-free share with poverty, Black share, Hispanic share or median household income, one at a
-  time, so that every estimate reads the same way (quartile 4 against quartile 1).
-- **Continuous change:** the mean change in access minutes per tract against each measure, without quartiles: rank correlations,
-  the change by income decile (to see whether it rises and then falls), and whether income still matters once distance to City
-  Hall is known.
-- **Diagnostics:** Moran's I of the residuals with queen contiguity; a model that cannot be fitted falls back to a descriptive ratio.
+**Method:** For each scenario, step 6 results are summed to census tracts at the home end and compared across quartiles of the share
+of commuters without a car. Cuts and improvements use a binomial model of the share affected (odds ratios); doubled headways use a
+weighted linear model of the minutes added. Supplementary models use poverty, Black share, Hispanic share and median income, one at
+a time. The change is also compared across income deciles and against distance from City Hall, and residuals are checked for spatial
+clustering.
 """)
 code("""
 import sys

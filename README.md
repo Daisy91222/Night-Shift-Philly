@@ -18,6 +18,7 @@ Design details and decisions are in the project's engineering log. This README o
 | `05b_corridors` | Commute corridors and safety metrics | `00_*`, `02_*`, `04_*`, `05a_*` | `05b_*` |
 | `06_scenarios` | Compare service scenarios: cuts, improvements, cost-saving cuts and reallocation | All of the above | `06_*` |
 | `06b_regression` | Who bears the change: car-free, poverty, race, income (tract models and income deciles) | `06_*`, ACS | `06b_*` |
+| `06c_sensitivity` | Sensitivity: 5 or 10 candidate stops, full-headway or capped delay (steps 4–6b re-run) | All of the above | `06c_*` |
 
 `00`, `01` and `03` do not depend on each other and can run in parallel; `05a` only needs the network and stops, so it can run before `04`.
 

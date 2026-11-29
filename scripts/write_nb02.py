@@ -18,22 +18,16 @@ def code(s):
 
 
 md("""
+
 # Step 2: placing commuters on the network
 
-**Purpose:** Put home-end (ACS) and work-end (LODES) night-shift commuters on walk-network nodes for the step 4 access analysis.
+**Purpose:** Step 1 shows who night-shift commuters are, but not where they are. To measure their access to night stops, they must
+be placed where they live and where they work, on the walk network.
 
-**Input:** ACS tract tables (B08302, B08141, etc.); TIGER tract boundaries; 2020 block population and boundaries; LODES WAC;
-`OUT['00_network']` (nodes, tract → PUMA); `OUT['01_profile']` (`p_evening`, p̃ₖ, PUMS estimates per PUMA)
-
-**Output:** `OUT['02_place']`:
-- home_nodes: node_id, w_overnight, w_evening, w_total
-- work_nodes: node_id plus four work-end weights w_pums, w_atus, w_three_sector, w_pums_no_cns16 (`config.WORK_VERSIONS`)
-- tract_bivariate: all ACS tract variables (with MOE), night-shift commuters, bivariate classes
-- consistency: PUMA consistency check
-- block_nodes: block → node lookup table
-- work_blocks: work-end weights per LODES block, all four versions (for step 04b)
-
-**Depends on:** steps 0 and 1
+**Method:** At the home end, ACS tract counts of night departures (overnight departures, plus late departures × the evening share
+from step 1) are split to census blocks by population and then to the walk-network nodes within 15 m of each block. At the work end,
+LODES jobs per block are weighted by each industry's night share from step 1 and placed on nodes the same way; three alternative
+weightings are kept for comparison. A PUMA-level check compares the home-end totals with the PUMS estimates.
 """)
 code("""
 import json

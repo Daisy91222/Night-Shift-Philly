@@ -20,28 +20,16 @@ def code(s):
 
 
 md("""
+
 # Step 4b: OD connectivity check
 
-**Purpose:** Step 4 measures access to the nearest usable night route, not to where the worker is going. This step uses LODES
-origin–destination flows as a route-topology check: for each night-shift commuting flow, can a night route near home reach the
-workplace directly, or with one transfer? Timetable coordination, direction and in-vehicle time are not modelled.
+**Purpose:** Step 4 measures how quickly a commuter reaches a night route, not whether that route goes to work. Can night-shift
+commuters reach their workplace on the night network, directly or with one transfer?
 
-**Input:** LODES OD (Pennsylvania main file, JT00); step 1 night shares by OD industry group; step 2 work blocks and block → node
-lookup; step 3 night stop × route table and stops; step 4 chosen routes and candidates
-
-**Output:** `OUT['04b_od']`: flows (home tract × work block × class), tract_connectivity, summary, route_adj, outside_city
-
-**Depends on:** steps 1, 2, 3, 4
-
-**Classes** (each flow takes the first that holds):
-
-| Class | Rule |
-| --- | --- |
-| E | no night stop within 1,600 m at the home node or anywhere in the work block |
-| A | the home node's chosen route (step 4) serves the work block |
-| B | another candidate route at the home node serves the work block (direct, but not the chosen one) |
-| C | a home candidate route and a work candidate route are transferable (shared stop or stops within 100 m) |
-| D | none of the above |
+**Method:** LODES origin–destination flows within Philadelphia, weighted by industry night shares and scaled to the step 2 work-end
+counts, link home nodes to work blocks. Each flow is classed as direct (a night route near home serves the workplace), one transfer
+(a route near home and a route near work share a stop or have stops within 100 m), not connected, or no night stop. Timetables,
+direction and in-vehicle time are not modelled, so this is a check on route topology only.
 """)
 code("""
 import sys
@@ -119,6 +107,16 @@ print("B1 OWL and L1 OWL are transferable.")
 """)
 md("""
 ## 3. Connectivity classes
+
+**Classes** (each flow takes the first that holds):
+
+| Class | Rule |
+| --- | --- |
+| E | no night stop within 1,600 m at the home node or anywhere in the work block |
+| A | the home node's chosen route (step 4) serves the work block |
+| B | another candidate route at the home node serves the work block (direct, but not the chosen one) |
+| C | a home candidate route and a work candidate route are transferable (shared stop or stops within 100 m) |
+| D | none of the above |
 """)
 code("""
 home = pd.read_parquet(OUT["04_access"]["home"])

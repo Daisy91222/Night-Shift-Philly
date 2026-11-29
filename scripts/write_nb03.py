@@ -18,25 +18,17 @@ def code(s):
 
 
 md("""
+
 # Step 3: night service (GTFS)
 
-**Purpose:** Build the night "stop × route × direction" table: trips and headway of each route at each stop. Routes at the same stop
-are not combined, so step 6 can remove single routes.
+**Purpose:** With commuters on the network, the next question is what night transit they can use: which stops have service between
+midnight and 5 a.m., on which routes, and how often.
 
-**Input:** SEPTA GTFS (`google_bus` feed: bus, Owl bus, subway, trolley and trackless trolley; Regional Rail is a separate feed and is
-not used); `OUT['00_network']['boundary']`
-
-**Output:** `OUT['03_service']`:
-- stop_routes: stop_id, route_id, route_short_name, route_type, direction_id, n_trips, n_deep, headway_min (night service only)
-- owl_stops: one row per stop with night service: name, routes, best single-route headway, geometry
-- day_stops: one row per stop with daytime service, same columns, for the day vs night comparison in step 4
-
-**Depends on:** step 0 (city boundary)
-
-**Night rule.** A stop × route × direction counts as night service when, on the representative weekday, it has at least
-`OWL_MIN_TRIPS` = 3 boardings in 00:00–04:59 **and** at least `OWL_MIN_DEEP_TRIPS` = 2 of them in 01:00–03:59. The second condition
-drops routes whose only trips are the last runs just after midnight and the first runs after 4 a.m.: they do not give steady service
-through the night. Headway = 300 min ÷ trips in the window.
+**Method:** From SEPTA's bus, trolley and subway GTFS for a representative weekday (counting after-midnight trips from the previous
+service day), we count boardings in 00:00–04:59 for every stop × route × direction. It counts as night service with at least 3 trips
+in that window and 2 between 1 and 4 a.m., which drops routes that run only just after midnight and just before 5 a.m. Headway = 300
+minutes ÷ trips. Routes are kept separate at each stop so step 6 can change them one by one; daytime stops are built the same way
+for comparison.
 """)
 code("""
 import sys

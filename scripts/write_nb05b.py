@@ -18,29 +18,16 @@ def code(s):
 
 
 md("""
+
 # Step 5b: commute corridors (baseline)
 
-**Purpose:** Trace the walk from each home-end and work-end node to its chosen night stop, add the night-shift commuters onto the
-edges they pass (corridors), and measure how much of each walk is poorly lit.
+**Purpose:** Step 5a rates every street; this step asks which of those streets night-shift commuters actually walk, and how much of
+their walk is poorly lit.
 
-**Input:** step 0 network; step 4 stop choices with node weights; step 5a edge and stop lighting
-
-**Output:** `OUT['05b_corridors']`:
-- edge_flows: edge_id and the commuters passing each edge, one column per end × weight version (e.g. `home_w_total`, `work_w_pums`)
-- commuter_safety: one row per end × node with its weights, path_m, poorly_lit_walk_m, data_gap_walk_m, stop_poorly_lit, exposed
-
-**Depends on:** steps 0, 4, 5a
-
-**Method.**
-- **Paths.** Each node with a night stop in range walks the shortest network path to the network node of its chosen stop (the same
-  network and stop-to-node mapping as step 4, so path lengths equal step 4's `walk_m`).
-- **Corridors.** Every edge on a path receives that node's commuters; summed over all nodes this gives the night walking flow on
-  each edge.
-- **Safety.** For each node: metres of the walk on poorly lit edges (step 5a), metres on data-gap edges (service roads and paths
-  without lighting data), and whether the chosen stop is poorly lit. A commuter is **exposed** when the walk has at least 50 m of
-  poorly lit edges, about half a block; shorter stretches are mostly a few metres at a corner. Waiting time at the stop is not
-  included.
-- Figures use the main versions (home `w_total`, work `w_pums`); tables list every version.
+**Method:** Each node walks the shortest network path to the stop it chose in step 4. Adding each node's commuters to every edge it
+passes gives night walking flows, which are summed onto street blocks to find the busiest corridors and the busy blocks that are
+poorly lit. For each commuter we measure the metres walked on poorly lit edges and whether the stop is poorly lit; 50 m or more of
+poorly lit walking counts as exposed.
 """)
 code("""
 import sys

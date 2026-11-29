@@ -18,25 +18,16 @@ def code(s):
 
 
 md("""
+
 # Step 4: access (baseline)
 
-**Purpose:** For each home-end and work-end node: which night stop and route it uses, its walk time and schedule delay; how many
-night-shift commuters have no night stop nearby; day vs night coverage; and where the street grid makes stops hard to reach.
+**Purpose:** Steps 2 and 3 put night-shift commuters and night service on the same network. How long does it take each commuter to
+get onto a night route, how much of that is walking and how much waiting, who has no night stop nearby, and where is access worst?
 
-**Input:** step 0 network; step 2 home and work nodes; step 3 stop × route table, night stops and day stops
-
-**Output:** `OUT['04_access']`:
-- home, work: one row per node with its weights, chosen stop and route, walk_m, walk_min, delay_min, access_min, no_service, coverage
-  flags and detour ratio
-- candidates_home, candidates_work: every candidate stop × route per node (for step 04b)
-- coverage: share of night-shift commuters within 800 m of a day stop and of a night stop, by end and weight version
-
-**Depends on:** steps 0, 2, 3
-
-**Method.** Each node takes its 3 nearest night stops within 1,600 m of network walking distance, expands them to every route serving
-them, and picks the stop × route with the lowest cost = walk minutes (1.3 m/s) + 0.5 × headway. Headways are not capped. Nodes with no
-night stop within 1,600 m are `no_service`, not given a time. The choice depends only on the node, so it is computed once per end; the
-weights only matter when results are added up. Figures use the main work-end version (pums); tables list all four.
+**Method:** Each home and work node takes its 3 nearest night stops within a 1,600 m walk, considers every route serving them, and
+picks the one with the lowest cost: walking time at 1.3 m/s plus a schedule delay of half the headway. Nodes with no stop within
+1,600 m have no service. Results are weighted by the commuters at each node, compared with day coverage (an 800 m walk) and mapped
+by tract.
 """)
 code("""
 import sys

@@ -14,16 +14,19 @@ def walk_minutes(distance_m):
 
 
 def schedule_delay(headway_min):
-    """Schedule delay: average time lost to fitting the timetable, not time spent waiting at the stop."""
-    return config.SCHEDULE_DELAY_FACTOR * headway_min
+    """Schedule delay: average time lost to fitting the timetable, not time spent waiting at the stop (capped at
+    config.SCHEDULE_DELAY_CAP minutes when set; read at call time so step 6c can change both)."""
+    return (config.SCHEDULE_DELAY_FACTOR * headway_min).clip(upper=config.SCHEDULE_DELAY_CAP)
 
 
-def nearest_stops(net, nodes: pd.Index, stops: gpd.GeoDataFrame, n: int = config.N_CANDIDATE_STOPS,
+def nearest_stops(net, nodes: pd.Index, stops: gpd.GeoDataFrame, n: int | None = None,
                   max_dist_m: float = config.SEARCH_RADIUS_M, category: str = "stops") -> pd.DataFrame:
     """pandana nearest_pois: the n nearest stops (not stop × route pairs) to each node within max_dist_m of network distance.
 
     Returns a long table: node_id, rank, stop_id, walk_m. Nodes with no stop in range have no rows.
+    n defaults to config.N_CANDIDATE_STOPS, read at call time so step 6c can change it.
     """
+    n = n or config.N_CANDIDATE_STOPS
     s = stops.reset_index(drop=True)
     net.set_pois(category, max_dist_m, n, s.geometry.x, s.geometry.y)
     r = net.nearest_pois(max_dist_m, category, num_pois=n, include_poi_ids=True).loc[nodes]

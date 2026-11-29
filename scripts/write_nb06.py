@@ -18,51 +18,19 @@ def code(s):
 
 
 md("""
+
 # Step 6: service scenarios
 
-**Purpose:** Steps 4 and 5b showed that for most night-shift commuters the cost of night transit is the wait, not the walk. This step
-asks how much that wait changes when night service is cut or improved, and who is hit or helped.
+**Purpose:** Steps 4 and 5b showed that for most night-shift commuters the cost of night transit is the wait, not the walk. How much
+does that wait change when night service is cut, improved or reorganized, and can service cost less without losing access?
 
-**Input:** step 0 network; step 2 nodes and block → node lookup; step 3 stop × route table and stops; step 4 node weights; step 5a
-lighting; step 5b street blocks; LODES OD (for step 4b connectivity)
-
-**Output:** `OUT['06_scenarios']`:
-- results: one row per scenario × end × node, with the scenario's choice, walk, delay, access, lighting and the change from baseline
-- summary: one row per scenario × end × weight version
-- tracts: one row per scenario × end × tract (commuter-weighted change and affected shares, for step 6b)
-
-**Depends on:** steps 0, 2, 3, 4, 4b, 5a, 5b
-
-**Method.** A scenario only changes the stop × route table (which routes serve each stop and how often). Steps 4 (stop and route
-choice), 5b (walk paths and lighting) and 4b (connectivity) are then re-run with the same functions, and every node is compared with
-its baseline. The model spreads trips evenly over the night window, so a scenario changes the average wait, not specific departures. Every node
-keeps its baseline candidate stops (its 3 nearest night stops) in every scenario and only re-chooses among the routes still serving
-them; a node whose candidate stops all lose service searches the nearest live stops again. This keeps scenarios comparable: removing
-a route can only make a commuter slower, never pull a farther, more frequent stop into view. When it is a commuter's re-search that
-finds a faster option (their nearby stops only had a slow route that is now gone), the change is counted as zero, not as a gain:
-only losses from a cut are counted.
-
-| Scenario | Change to the stop × route table |
-|---|---|
-| `baseline` | none |
-| `headway_x2` | every headway doubled (half the night trips) |
-| `headway_half` | reference: every headway halved (twice the night trips) |
-| `no_b1_owl` | B1 OWL removed (the night bus replacing the Broad Street Line) |
-| `no_l1_owl` | L1 OWL removed (the night bus replacing the Market–Frankford Line) |
-| `improve_tiers` | 30/60-min tiers: headways over 30 and up to 60 min shortened to 30 min, over 60 min to 60 min; 30 min or less unchanged |
-| `improve_cap15` | Cap 15 min: headways longer than 15 min shortened to 15 min |
-| `improve_top10` | Top 10 routes doubled: service doubled on the 10 routes whose feeder blocks carry the most night walkers (step 5b) |
-
-**Affected.**
-- Route cut: the chosen route is removed and access time rises by 10 minutes or more, or no night stop is left within 1,600 m.
-- Doubled headways: new access time at least 1.5 × baseline (headline share); maps use the change in minutes, because almost
-  everyone crosses 1.5 ×.
-- Improvement: access time falls by 10 minutes or more ("benefits").
-- Safety, every scenario: poorly lit walk rises by 100 m or more, or the new stop is poorly lit when the old one was not.
-
-Figures use the main versions (home `w_total`, work `w_pums`); tables list every version.
+**Method:** Each scenario changes only the night stop × route table: doubling every headway, removing B1 OWL or L1 OWL, three ways
+of making service more frequent, and cutting or reallocating the trips that cost least access. Steps 4, 5b and 4b are then re-run
+with the same functions. Every commuter keeps the baseline's 3 candidate stops, so a cut can only make them slower. Results are
+compared with the baseline node by node, as the change in access time and the share of commuters affected.
 """)
 code("""
+import json
 import sys
 from pathlib import Path
 
@@ -130,6 +98,23 @@ base_cands = {e: access.nearest_stops(net, demand[e][0].index, owl_stops) for e 
 
 md("""
 ## 2. Run the scenarios
+
+| Scenario | Change to the stop × route table |
+|---|---|
+| `baseline` | none |
+| `headway_x2` | every headway doubled (half the night trips) |
+| `headway_half` | reference: every headway halved (twice the night trips) |
+| `no_b1_owl` | B1 OWL removed (the night bus replacing the Broad Street Line) |
+| `no_l1_owl` | L1 OWL removed (the night bus replacing the Market–Frankford Line) |
+| `improve_tiers` | 30/60-min tiers: headways over 30 and up to 60 min shortened to 30 min, over 60 min to 60 min; 30 min or less unchanged |
+| `improve_cap15` | Cap 15 min: headways longer than 15 min shortened to 15 min |
+| `improve_top10` | Top 10 routes doubled: service doubled on the 10 routes whose feeder blocks carry the most night walkers (step 5b) |
+
+The model spreads trips evenly over the night window, so a scenario changes the average wait, not specific departures. Every node
+keeps its baseline candidate stops (its 3 nearest night stops) in every scenario and only re-chooses among the routes still serving
+them; a node whose candidate stops all lose service searches the nearest live stops again. When that re-search finds a faster option
+(the nearby stops only had a slow route that is now gone), the change is counted as zero, not as a gain: only losses from a cut are
+counted. Figures use the main versions (home `w_total`, work `w_pums`); tables list every version.
 """)
 code("""
 runs, conn, tables = {}, {}, {}
@@ -173,38 +158,21 @@ for n in ["headway_x2", "no_b1_owl", "no_l1_owl"]:
 md("""
 ## 4. Compare with the baseline
 
-Per node: change in walk, delay (wait) and access minutes among nodes served in both runs; loss of service; route change; the
-affected flags defined above.
+Per node: change in walk, delay (wait) and access minutes among nodes served in both runs; loss of service; route change; and
+whether the commuter is affected:
+
+- Route cut: the chosen route is removed and access time rises by 10 minutes or more, or no night stop is left within 1,600 m.
+- Doubled headways: new access time at least 1.5 × baseline (headline share); maps use the change in minutes, because almost
+  everyone crosses 1.5 ×.
+- Improvement: access time falls by 10 minutes or more ("benefits").
+- Safety, every scenario: poorly lit walk rises by 100 m or more, or the new stop is poorly lit when the old one was not.
 """)
 code("""
 SPEC = dict(config.SCENARIOS)
 
 
 def compare(name, end):
-    b, s = runs["baseline"][end][0], runs[name][end][0]
-    d = s.join(b[["stop_id", "route_short_name", "walk_min", "delay_min", "access_min", "no_service", "poorly_lit_walk_m",
-                  "stop_poorly_lit"]], rsuffix="_b")
-    both = ~d.no_service & ~d.no_service_b
-    for c in ["walk_min", "delay_min", "access_min", "poorly_lit_walk_m"]:
-        d["d_" + c] = (d[c] - d[c + "_b"]).where(both)
-    # Nodes whose candidate stops all lost service re-search farther stops; a gain there is an artefact of the 3-stop rule
-    gain = d.fallback.fillna(False).astype(bool) & (d.d_access_min < 0)
-    d.loc[gain, ["d_walk_min", "d_delay_min", "d_access_min"]] = 0
-    d["fallback_gain"] = gain
-    d["lost_service"] = d.no_service & ~d.no_service_b
-    d["route_changed"] = both & (d.route_short_name != d.route_short_name_b)
-    drop = SPEC[name].get("drop_routes", [])
-    if drop:
-        d["affected"] = d.route_short_name_b.isin(drop) & ((d.d_access_min >= config.AFFECTED_DELTA_MIN) | d.lost_service)
-    elif name == "headway_x2":
-        d["affected"] = both & (d.access_min >= config.AFFECTED_RATIO * d.access_min_b)
-    else:
-        d["affected"] = d.d_access_min <= -config.AFFECTED_DELTA_MIN
-    d["worse_10"] = (d.d_access_min >= config.AFFECTED_DELTA_MIN) | d.lost_service
-    d["better_10"] = d.d_access_min <= -config.AFFECTED_DELTA_MIN
-    d["safety_affected"] = both & ((d.d_poorly_lit_walk_m >= config.SAFETY_DELTA_M) |
-                                   (d.stop_poorly_lit.fillna(False).astype(bool) & ~d.stop_poorly_lit_b.fillna(False).astype(bool)))
-    return d
+    return scenarios.compare(runs["baseline"][end][0], runs[name][end][0], SPEC[name], name)
 
 
 cmp = {(n, e): compare(n, e) for n in CUTS + ["headway_half"] + IMPROVE for e in ["home", "work"]}
@@ -563,7 +531,7 @@ md("""
   commuter 10 minutes worse off; at 20% of trips (24 routes) the mean rises by 0.1 minute and 0.3% of home-end commuters lose 10
   minutes or more. These routes run rarely and their riders have a nearby alternative that is as good or better. For 2–6% of
   commuters, the dropped route was the only one at their 3 nearest stops and a faster route lies just beyond: in the model they come
-  out faster, which is counted as no change (see Method).
+  out faster, which is counted as no change (see section 2).
 - **Cuts reallocated:** spending the trips the 10% least-loss cuts save on the slowest well-used route directions keeps the budget flat (−0.4% trips) and saves
   5.3 minutes per commuter at home, close to the 30/60-min tiers (6.0 minutes) which needs 28% more trips. All points below the dashed line do
   better than scaling every route evenly; the reallocation sits furthest below it.
@@ -599,15 +567,10 @@ res.to_parquet(OUT["06_scenarios"]["results"])
 summary.to_csv(OUT["06_scenarios"]["summary"], index=False)
 rank.to_csv(OUT["06_scenarios"]["route_rank"], index=False)
 cost.to_csv(OUT["06_scenarios"]["cost"])
-tr = []
-for (n, e), d in cmp.items():
-    w = MAIN_W[e]
-    x = d.assign(t=d.index.map(node_tract), a=d.affected * d[w], s=d.safety_affected * d[w], v=d.d_access_min * d[w],
-                 ww=d[w].where(d.d_access_min.notna()))
-    g = x.groupby("t")[[w, "a", "s", "v", "ww"]].sum()
-    tr.append(pd.DataFrame({"scenario": n, "end": e, "tract_geoid": g.index, "commuters": g[w], "affected": g.a,
-                            "safety_affected": g.s, "mean_d_access_min": g.v / g.ww}))
-pd.concat(tr).to_parquet(OUT["06_scenarios"]["tracts"])
+scenarios.tract_table(cmp, node_tract, MAIN_W).to_parquet(OUT["06_scenarios"]["tracts"])
+# route lists of the cost-saving scenarios, re-used unchanged in step 6c (headway_upgrade as [route, direction, minutes] rows)
+json.dump({n: {k: [[r, d, h] for (r, d), h in v.items()] if k == "headway_upgrade" else v for k, v in kw.items()} for n, kw in EFF.items()},
+          open(OUT["06_scenarios"]["specs"], "w"), indent=1)
 print(f"saved: {len(res):,} node rows")
 """)
 

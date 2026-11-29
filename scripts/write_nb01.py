@@ -18,29 +18,16 @@ def code(s):
 
 
 md("""
+
 # Step 1: commuter profile (PUMS)
 
-**Purpose:** Describe who Philadelphia's night-shift commuters are and how they get to work, compared with daytime commuters;
-compute the citywide parameters step 2 needs and the work-end industry night shares p̃ₖ.
+**Purpose:** Before measuring night service, we need to know who depends on it: who Philadelphia's night-shift commuters are, how
+they get to work, and how they differ from daytime commuters.
 
-**Input:** PUMS 2020–2024 5-year Pennsylvania person and housing records and data dictionary; 2020 tract → PUMA relationship file;
-ATUS national night shares (for comparison only)
-
-**Output:** `OUT['01_profile']`:
-- profile: profile table for night / overnight / evening / day, with each night group's difference from day (all with standard errors)
-- params: JSON with `p_evening`, night bus share, car-free multiplier, etc.
-- industry_share: CNS, name, n, p, se, p_tilde, share of night workers
-- puma_night: night-shift commuter estimates per PUMA
-- departure_time, carfree_mode, commute_time: data behind figures A, F and E
-- si_night_share: night share per LODES OD industry group SI01–03 (for step 04b)
-
-**Depends on:** nothing (can run in parallel with step 0)
-
-**Units:** tables and figures in this notebook show shares as percentages (standard errors too; differences are in percentage points).
-Saved files keep shares as 0–1 fractions, because later steps multiply by them (e.g. B08302_015 × `p_evening`, LODES jobs × p̃ₖ).
-
-**Figures:** A departure times · C how night-shift commuters differ (by overnight / evening group, B) · F how car-free commuters get to work ·
-E commute time · D industry night shares; plus figures for selected findings in sections 4 and 5. Section 14 summarizes the findings.
+**Method:** Using 2020–2024 PUMS records of Philadelphia residents who commute, we define overnight commuters (leaving home
+00:00–04:59) and evening commuters (leaving 16:00–20:59, so the trip home falls after midnight), and compare their departure times,
+demographics, income, industry, vehicle access, travel mode and commute time with daytime commuters, with replicate-weight standard
+errors. The step also computes what step 2 needs: the evening share of late departures and each industry's share of night workers.
 """)
 code("""
 import json
