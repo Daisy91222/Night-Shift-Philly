@@ -1,0 +1,26 @@
+/* Story: steps on the left, sticky map / chart on the right (site/PLAN.md §6) */
+#story { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 2rem; max-width: 1400px; margin: 0 auto; }
+#steps { grid-column: 1; grid-row: 1; padding: 30vh 0 40vh; }
+#graphic { grid-column: 2; grid-row: 1; position: sticky; top: 70px; height: calc(100vh - 90px); border-radius: 8px; overflow: hidden; background: #0b1020; }
+#map, #chart { position: absolute; inset: 0; }
+#chart { display: none; padding: 1.5rem; overflow: auto; background: #0b1020; }
+#graphic.show-chart #chart { display: block; }
+#chart h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.75rem; }
+.story-source { color: #9aa3b5; font-size: 0.8rem; }
+.step { margin-bottom: 60vh; padding: 1.25rem 1.4rem; background: #151b2e; border: 1px solid #262e47; border-radius: 8px; opacity: 0.45; transition: opacity 0.3s; }
+.step.is-active { opacity: 1; }
+.step h3 { margin-top: 0; font-size: 1.2rem; }
+.step p:last-child, .step ul:last-child { margin-bottom: 0; }
+#legend { position: absolute; left: 12px; bottom: 12px; max-width: 300px; padding: 0.6rem 0.8rem; background: rgba(21, 27, 46, 0.92);
+  border-radius: 6px; font-size: 0.8rem; color: #e6e8ef; }
+#legend .sw { display: flex; align-items: center; gap: 0.5rem; margin: 0.15rem 0; }
+#legend .sw i { flex: none; width: 18px; height: 12px; border-radius: 2px; }
+#legend .ramp { height: 10px; border-radius: 2px; margin: 0.25rem 0; }
+#legend .ramp-ticks { display: flex; justify-content: space-between; color: #9aa3b5; margin-bottom: 0.35rem; }
+#legend .ramp-label { color: #9aa3b5; }
+@media (max-width: 860px) {
+  #story { display: block; }
+  #graphic { position: sticky; top: 56px; height: 55vh; z-index: 0; }
+  #steps { position: relative; z-index: 1; padding: 0 0 30vh; margin-top: -20vh; }
+  .step { margin-bottom: 70vh; opacity: 1; background: rgba(21, 27, 46, 0.86); }
+}

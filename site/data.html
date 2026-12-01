@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Data – Who Keeps Philadelphia Running After Dark?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bde9d9dc7f05fbf0066382f15f6f9525.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<meta name="mermaid-theme" content="dark">
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Who Keeps Philadelphia Running After Dark?</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Story</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method--data" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method &amp; Data</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method--data">    
+        <li>
+    <a class="dropdown-item" href="../site/data.html">
+ <span class="dropdown-text">Data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../site/methods.html">
+ <span class="dropdown-text">Methods</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../site/explore.html"> 
+<span class="menu-text">Explore</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site/results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site/limitations.html"> 
+<span class="menu-text">Limitations</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Daisy91222/Night-Shift-Philly"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#datasets" id="toc-datasets" class="nav-link active" data-scroll-target="#datasets">Datasets</a></li>
+  <li><a href="#data-flow" id="toc-data-flow" class="nav-link" data-scroll-target="#data-flow">Data flow</a></li>
+  <li><a href="#cleaning-rules-and-pitfalls" id="toc-cleaning-rules-and-pitfalls" class="nav-link" data-scroll-target="#cleaning-rules-and-pitfalls">Cleaning rules and pitfalls</a></li>
+  <li><a href="#files-in-dataweb" id="toc-files-in-dataweb" class="nav-link" data-scroll-target="#files-in-dataweb">Files in <code>data/web/</code></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data</h1>
+<p class="subtitle lead">Sources, cleaning rules and the files behind this site</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every input is public. Each source has one download function in <code>src/fetch.py</code>, which saves the file unchanged to <code>data/raw/</code>. Cleaning happens in the notebook of the step that uses the source, and <code>data/raw/</code> is never edited.</p>
+<section id="datasets" class="level2">
+<h2 class="anchored" data-anchor-id="datasets">Datasets</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Source</th>
+<th>What we use</th>
+<th>Period</th>
+<th>Unit</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ACS 5-year tables</td>
+<td>US Census Bureau</td>
+<td>B08302 time leaving home; B08141 vehicles available; B17001 poverty; B03002 race and ethnicity; B19013 median household income</td>
+<td>2020–2024</td>
+<td>Census tract</td>
+<td>02, 06b</td>
+</tr>
+<tr class="even">
+<td>ACS PUMS 5-year</td>
+<td>US Census Bureau</td>
+<td>Person and housing records: departure and arrival time, industry, income, vehicles, mode, commute time</td>
+<td>2020–2024</td>
+<td>PUMA (Pennsylvania residents)</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>Census block population</td>
+<td>US Census Bureau (PL 94-171)</td>
+<td>Population per block, used to split tract counts to blocks</td>
+<td>2020</td>
+<td>Census block</td>
+<td>02</td>
+</tr>
+<tr class="even">
+<td>LODES8 WAC and OD</td>
+<td>US Census Bureau (LEHD)</td>
+<td>Jobs by workplace block and 20 industries (WAC); home–work block pairs in 3 industry groups (OD)</td>
+<td>2024</td>
+<td>Census block</td>
+<td>02, 04b</td>
+</tr>
+<tr class="odd">
+<td>TIGER boundaries</td>
+<td>US Census Bureau</td>
+<td>City boundary, tracts, PUMAs, tract → PUMA relationship file</td>
+<td>2020 geographies</td>
+<td>Polygon</td>
+<td>00, 02</td>
+</tr>
+<tr class="even">
+<td>ATUS night-work shares</td>
+<td>Bureau of Labor Statistics</td>
+<td>National share of evening, night or rotating shifts by industry (USDL-26-1533, Table 7)</td>
+<td>2024–2025</td>
+<td>Supersector</td>
+<td>01, 02 (alternative weighting)</td>
+</tr>
+<tr class="odd">
+<td>SEPTA GTFS</td>
+<td>SEPTA</td>
+<td>Bus, trolley and subway stops, routes, trips and stop times; weekday of 18 November 2026</td>
+<td>Feed valid Nov 2026 – Feb 2027</td>
+<td>Stop × route × direction</td>
+<td>03</td>
+</tr>
+<tr class="even">
+<td>OpenStreetMap</td>
+<td>OpenStreetMap contributors (OSMnx)</td>
+<td>Walk network (city + 1.6 km); drive network for street blocks</td>
+<td>Snapshot, 2026</td>
+<td>Edge, node</td>
+<td>00, 05b</td>
+</tr>
+<tr class="odd">
+<td>Street poles</td>
+<td>City of Philadelphia (OpenDataPhilly)</td>
+<td>Pole locations, type and number of luminaires (<code>nlumin</code>)</td>
+<td>Current</td>
+<td>Pole</td>
+<td>05a</td>
+</tr>
+<tr class="even">
+<td>311 street light outages</td>
+<td>City of Philadelphia (OpenDataPhilly)</td>
+<td>“Street Light Outage” requests with open and close dates</td>
+<td>1 Nov 2025 – 31 Oct 2026</td>
+<td>Request</td>
+<td>05a</td>
+</tr>
+<tr class="odd">
+<td>Neighbourhoods</td>
+<td>OpenDataPhilly</td>
+<td>Neighbourhood names for maps and tables</td>
+<td>Current</td>
+<td>Polygon</td>
+<td>05a, 05b</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="data-flow" class="level2">
+<h2 class="anchored" data-anchor-id="data-flow">Data flow</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+  subgraph Sources
+    ACS[ACS tables]
+    PUMS[PUMS]
+    BLK[Block population]
+    LODES[LODES WAC / OD]
+    GTFS[SEPTA GTFS]
+    OSM[OpenStreetMap]
+    POLE[Street poles + 311 outages]
+  end
+  OSM --&gt; N00[00 Walk network]
+  PUMS --&gt; N01[01 Profile]
+  ACS --&gt; N02[02 Place commuters]
+  BLK --&gt; N02
+  LODES --&gt; N02
+  N01 --&gt; N02
+  N00 --&gt; N02
+  GTFS --&gt; N03[03 Night service]
+  N02 --&gt; N04[04 Access]
+  N03 --&gt; N04
+  N04 --&gt; N04b[04b OD connectivity]
+  LODES --&gt; N04b
+  POLE --&gt; N05a[05a Lighting]
+  N00 --&gt; N05a
+  N04 --&gt; N05b[05b Corridors]
+  N05a --&gt; N05b
+  N04b --&gt; N06[06 Scenarios]
+  N05b --&gt; N06
+  N06 --&gt; N06b[06b Who bears it]
+  ACS --&gt; N06b
+  N06 --&gt; N06c[06c Sensitivity]
+  N06b --&gt; WEB[(data/web/)]
+  N06c --&gt; WEB
+  WEB --&gt; SITE[This website]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Every step reads only files in <code>data/processed/</code> and writes its own outputs there, so any step can be re-run on its own. <code>scripts/export_web.py</code> turns those outputs into the small files in <code>data/web/</code>, the only data this site reads.</p>
+</section>
+<section id="cleaning-rules-and-pitfalls" class="level2">
+<h2 class="anchored" data-anchor-id="cleaning-rules-and-pitfalls">Cleaning rules and pitfalls</h2>
+<p><strong>ACS tables.</strong> Columns are renamed to readable names and GEOIDs are kept as strings. Margin-of-error columns get a <code>_moe</code> suffix. B08302_015 counts departures from 4:00 to 11:59 p.m. It is multiplied by the PUMS share of those departures that leave between 4:00 and 9:00 p.m., so only evening-shift commuters, whose trip home falls after midnight, are counted. B08302 (departure time) and B08141 (vehicles) cannot be cross-tabulated. The two-colour map therefore shows where the two conditions overlap, not a count of car-free night-shift commuters.</p>
+<p><strong>PUMS.</strong> Departure (<code>JWDP</code>) and arrival (<code>JWAP</code>) times are banded codes of 5, 10 or 30 minutes. Every time window used here starts and ends on a band boundary, and charts sum the bands into 30-minute slots. Income is converted to 2024 dollars with <code>ADJINC</code>. Military records and people who have not worked in five years have no industry. Only Pennsylvania residents are included, so out-of-state commuters into Philadelphia are missing. All statistics are weighted, with standard errors from the 80 replicate weights.</p>
+<p><strong>LODES.</strong> Industry (CNS01–20) and earnings are separate marginals in WAC and cannot be crossed. OD reports industry only in three broad groups, and its home locations are noise-infused synthetic data, so OD results are reported by home tract, never by block.</p>
+<p><strong>Small industries.</strong> Each industry’s night share is shrunk toward the citywide share, p̃ₖ = (nₖ·pₖ + 30·p_all) ÷ (nₖ + 30), so industries with few PUMS records do not swing too far.</p>
+<p><strong>GTFS.</strong> Trips after midnight are written as 24:00:00 or later and belong to the previous service day. Night boardings therefore combine that day’s trips at 0–5 h with the previous day’s trips at 24–29 h. Stops where boarding is not allowed (<code>pickup_type = 1</code>) are dropped. Only stops inside the walk network’s area are kept.</p>
+<p><strong>OpenStreetMap.</strong> Only the largest connected part of the walk network is kept. It is made undirected, with one edge per street segment, so lights and walking flows attach to segments. Edge lengths stay in metres. Geometry is projected to EPSG:2272, which is in US feet, so every buffer is converted from metres first.</p>
+<p><strong>Street poles.</strong> Poles with no luminaire count (<code>nlumin</code>) are counted as dark. These are mostly signal and utility poles, plus about a fifth of wood poles. Counts above 2 are data errors and are capped at 2. Rear-alley lights are not on the walk network and count for no street.</p>
+<p><strong>311 outages.</strong> Only “Street Light Outage” requests are used, and cases closed as “Service Not Needed” are dropped. Reports within 15 m whose open periods overlap are merged into one outage. Open cases run to the end of the window. A closed case does not always mean the lamp was repaired.</p>
+<p><strong>Missing lighting.</strong> Service roads and paths below the lighting threshold are flagged as a data gap rather than as dark. Park, campus and private lights are not in the city’s pole data. Streets outside the city have no pole data and are not rated.</p>
+</section>
+<section id="files-in-dataweb" class="level2">
+<h2 class="anchored" data-anchor-id="files-in-dataweb">Files in <code>data/web/</code></h2>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="92" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 91;"><span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"../data/web/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> ({</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tracts.geojson"</span><span class="op">:</span> <span class="st">"Census tracts: night-shift density, car-free share, baseline access, OD connectivity, change under every scenario"</span><span class="op">,</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>  <span class="st">"stops.geojson"</span><span class="op">:</span> <span class="st">"Night stops: routes, best headway, lighting, users at baseline and under every scenario"</span><span class="op">,</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>  <span class="st">"day_stops.geojson"</span><span class="op">:</span> <span class="st">"Daytime stops (points only), for the coverage comparison"</span><span class="op">,</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  <span class="st">"routes.geojson"</span><span class="op">:</span> <span class="st">"Night route shapes, one per route × direction, with status under every scenario (dropped / upgraded / none)"</span><span class="op">,</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="st">"catchments.geojson"</span><span class="op">:</span> <span class="st">"Areas within an 800 m walk of day stops, night stops and the two OWL lines"</span><span class="op">,</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="st">"blocks.geojson"</span><span class="op">:</span> <span class="st">"Street blocks with night walking flow (home and work end), lighting and priority flag"</span><span class="op">,</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>  <span class="st">"coverage.json"</span><span class="op">:</span> <span class="st">"Share of night-shift commuters within an 800 m walk of each stop set"</span><span class="op">,</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>  <span class="st">"baseline.json"</span><span class="op">:</span> <span class="st">"Citywide baseline numbers: access, wait share, walk, exposure, OD connectivity"</span><span class="op">,</span></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>  <span class="st">"scenarios.json"</span><span class="op">:</span> <span class="st">"One row per scenario: change in night trips, access, wait and walk; shares better or worse off"</span><span class="op">,</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>  <span class="st">"equity.json"</span><span class="op">:</span> <span class="st">"Scenario outcomes by car-free quartile of tracts"</span><span class="op">,</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>  <span class="st">"or_table.csv"</span><span class="op">:</span> <span class="st">"Model estimates by quartile for car-free share, poverty, race, ethnicity and income"</span><span class="op">,</span></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  <span class="st">"continuous.csv"</span><span class="op">:</span> <span class="st">"Rank correlations and income-vs-distance fits per scenario"</span><span class="op">,</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>  <span class="st">"sensitivity.csv"</span><span class="op">:</span> <span class="st">"Every scenario under each alternative assumption"</span><span class="op">,</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>  <span class="st">"hotspots.csv"</span><span class="op">:</span> <span class="st">"Overlap of hotspot tracts with the baseline under each alternative assumption"</span><span class="op">,</span></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  <span class="st">"route_rank.csv"</span><span class="op">:</span> <span class="st">"Access lost per night trip saved, route by route"</span><span class="op">,</span></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  <span class="st">"priority_blocks.csv"</span><span class="op">:</span> <span class="st">"Priority blocks grouped by street and neighbourhood"</span><span class="op">,</span></span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>  <span class="st">"profile.json"</span><span class="op">:</span> <span class="st">"Night-shift vs daytime commuter profile (PUMS) and citywide parameters"</span></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(meta<span class="op">.</span><span class="at">files</span>)<span class="op">.</span><span class="fu">map</span>(([file<span class="op">,</span> mb]) <span class="kw">=&gt;</span> ({file<span class="op">,</span> mb<span class="op">,</span> <span class="dt">what</span><span class="op">:</span> desc[file] <span class="op">??</span> <span class="st">""</span>}))<span class="op">,</span> {</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"file"</span><span class="op">,</span> <span class="st">"what"</span><span class="op">,</span> <span class="st">"mb"</span>]<span class="op">,</span> <span class="dt">header</span><span class="op">:</span> {<span class="dt">file</span><span class="op">:</span> <span class="st">"File"</span><span class="op">,</span> <span class="dt">what</span><span class="op">:</span> <span class="st">"Contents"</span><span class="op">,</span> <span class="dt">mb</span><span class="op">:</span> <span class="st">"MB"</span>}<span class="op">,</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> {<span class="dt">file</span><span class="op">:</span> <span class="dv">170</span><span class="op">,</span> <span class="dt">mb</span><span class="op">:</span> <span class="dv">60</span>}<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> {<span class="dt">mb</span><span class="op">:</span> (x) <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)}<span class="op">,</span> <span class="dt">rows</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="118" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 117;"><span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`Generated </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">generated</span><span class="sc">}</span><span class="vs"> by </span><span class="sc">\`</span><span class="vs">scripts/export_web.py</span><span class="sc">\`</span><span class="vs">. All geometry is in EPSG:4326 with 5 decimals; lines and polygons are simplified in EPSG:2272 first. Home-end results are weighted by all night-shift commuters (</span><span class="sc">\`${</span>meta<span class="op">.</span><span class="at">weights</span><span class="op">.</span><span class="at">home</span><span class="sc">}\`</span><span class="vs">), work-end results by the PUMS industry weights (</span><span class="sc">\`${</span>meta<span class="op">.</span><span class="at">weights</span><span class="op">.</span><span class="at">work</span><span class="sc">}\`</span><span class="vs">). </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">notes</span><span class="op">.</span><span class="at">blocks</span>[<span class="dv">0</span>]<span class="op">.</span><span class="fu">toUpperCase</span>() <span class="op">+</span> meta<span class="op">.</span><span class="at">notes</span><span class="op">.</span><span class="at">blocks</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">.`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1ldGEgPSBGaWxlQXR0YWNobWVudChcIi4uL2RhdGEvd2ViL21ldGEuanNvblwiKS5qc29uKClcbmRlc2MgPSAoe1xuICBcInRyYWN0cy5nZW9qc29uXCI6IFwiQ2Vuc3VzIHRyYWN0czogbmlnaHQtc2hpZnQgZGVuc2l0eSwgY2FyLWZyZWUgc2hhcmUsIGJhc2VsaW5lIGFjY2VzcywgT0QgY29ubmVjdGl2aXR5LCBjaGFuZ2UgdW5kZXIgZXZlcnkgc2NlbmFyaW9cIixcbiAgXCJzdG9wcy5nZW9qc29uXCI6IFwiTmlnaHQgc3RvcHM6IHJvdXRlcywgYmVzdCBoZWFkd2F5LCBsaWdodGluZywgdXNlcnMgYXQgYmFzZWxpbmUgYW5kIHVuZGVyIGV2ZXJ5IHNjZW5hcmlvXCIsXG4gIFwiZGF5X3N0b3BzLmdlb2pzb25cIjogXCJEYXl0aW1lIHN0b3BzIChwb2ludHMgb25seSksIGZvciB0aGUgY292ZXJhZ2UgY29tcGFyaXNvblwiLFxuICBcInJvdXRlcy5nZW9qc29uXCI6IFwiTmlnaHQgcm91dGUgc2hhcGVzLCBvbmUgcGVyIHJvdXRlIMOXIGRpcmVjdGlvbiwgd2l0aCBzdGF0dXMgdW5kZXIgZXZlcnkgc2NlbmFyaW8gKGRyb3BwZWQgLyB1cGdyYWRlZCAvIG5vbmUpXCIsXG4gIFwiY2F0Y2htZW50cy5nZW9qc29uXCI6IFwiQXJlYXMgd2l0aGluIGFuIDgwMCBtIHdhbGsgb2YgZGF5IHN0b3BzLCBuaWdodCBzdG9wcyBhbmQgdGhlIHR3byBPV0wgbGluZXNcIixcbiAgXCJibG9ja3MuZ2VvanNvblwiOiBcIlN0cmVldCBibG9ja3Mgd2l0aCBuaWdodCB3YWxraW5nIGZsb3cgKGhvbWUgYW5kIHdvcmsgZW5kKSwgbGlnaHRpbmcgYW5kIHByaW9yaXR5IGZsYWdcIixcbiAgXCJjb3ZlcmFnZS5qc29uXCI6IFwiU2hhcmUgb2YgbmlnaHQtc2hpZnQgY29tbXV0ZXJzIHdpdGhpbiBhbiA4MDAgbSB3YWxrIG9mIGVhY2ggc3RvcCBzZXRcIixcbiAgXCJiYXNlbGluZS5qc29uXCI6IFwiQ2l0eXdpZGUgYmFzZWxpbmUgbnVtYmVyczogYWNjZXNzLCB3YWl0IHNoYXJlLCB3YWxrLCBleHBvc3VyZSwgT0QgY29ubmVjdGl2aXR5XCIsXG4gIFwic2NlbmFyaW9zLmpzb25cIjogXCJPbmUgcm93IHBlciBzY2VuYXJpbzogY2hhbmdlIGluIG5pZ2h0IHRyaXBzLCBhY2Nlc3MsIHdhaXQgYW5kIHdhbGs7IHNoYXJlcyBiZXR0ZXIgb3Igd29yc2Ugb2ZmXCIsXG4gIFwiZXF1aXR5Lmpzb25cIjogXCJTY2VuYXJpbyBvdXRjb21lcyBieSBjYXItZnJlZSBxdWFydGlsZSBvZiB0cmFjdHNcIixcbiAgXCJvcl90YWJsZS5jc3ZcIjogXCJNb2RlbCBlc3RpbWF0ZXMgYnkgcXVhcnRpbGUgZm9yIGNhci1mcmVlIHNoYXJlLCBwb3ZlcnR5LCByYWNlLCBldGhuaWNpdHkgYW5kIGluY29tZVwiLFxuICBcImNvbnRpbnVvdXMuY3N2XCI6IFwiUmFuayBjb3JyZWxhdGlvbnMgYW5kIGluY29tZS12cy1kaXN0YW5jZSBmaXRzIHBlciBzY2VuYXJpb1wiLFxuICBcInNlbnNpdGl2aXR5LmNzdlwiOiBcIkV2ZXJ5IHNjZW5hcmlvIHVuZGVyIGVhY2ggYWx0ZXJuYXRpdmUgYXNzdW1wdGlvblwiLFxuICBcImhvdHNwb3RzLmNzdlwiOiBcIk92ZXJsYXAgb2YgaG90c3BvdCB0cmFjdHMgd2l0aCB0aGUgYmFzZWxpbmUgdW5kZXIgZWFjaCBhbHRlcm5hdGl2ZSBhc3N1bXB0aW9uXCIsXG4gIFwicm91dGVfcmFuay5jc3ZcIjogXCJBY2Nlc3MgbG9zdCBwZXIgbmlnaHQgdHJpcCBzYXZlZCwgcm91dGUgYnkgcm91dGVcIixcbiAgXCJwcmlvcml0eV9ibG9ja3MuY3N2XCI6IFwiUHJpb3JpdHkgYmxvY2tzIGdyb3VwZWQgYnkgc3RyZWV0IGFuZCBuZWlnaGJvdXJob29kXCIsXG4gIFwicHJvZmlsZS5qc29uXCI6IFwiTmlnaHQtc2hpZnQgdnMgZGF5dGltZSBjb21tdXRlciBwcm9maWxlIChQVU1TKSBhbmQgY2l0eXdpZGUgcGFyYW1ldGVyc1wiXG59KVxuSW5wdXRzLnRhYmxlKE9iamVjdC5lbnRyaWVzKG1ldGEuZmlsZXMpLm1hcCgoW2ZpbGUsIG1iXSkgPT4gKHtmaWxlLCBtYiwgd2hhdDogZGVzY1tmaWxlXSA/PyBcIlwifSkpLCB7XG4gIGNvbHVtbnM6IFtcImZpbGVcIiwgXCJ3aGF0XCIsIFwibWJcIl0sIGhlYWRlcjoge2ZpbGU6IFwiRmlsZVwiLCB3aGF0OiBcIkNvbnRlbnRzXCIsIG1iOiBcIk1CXCJ9LFxuICB3aWR0aDoge2ZpbGU6IDE3MCwgbWI6IDYwfSwgZm9ybWF0OiB7bWI6ICh4KSA9PiB4LnRvRml4ZWQoMil9LCByb3dzOiAyMCwgbGF5b3V0OiBcImF1dG9cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYEdlbmVyYXRlZCAke21ldGEuZ2VuZXJhdGVkfSBieSBcXGBzY3JpcHRzL2V4cG9ydF93ZWIucHlcXGAuIEFsbCBnZW9tZXRyeSBpcyBpbiBFUFNHOjQzMjYgd2l0aCA1IGRlY2ltYWxzOyBsaW5lcyBhbmQgcG9seWdvbnMgYXJlIHNpbXBsaWZpZWQgaW4gRVBTRzoyMjcyIGZpcnN0LiBIb21lLWVuZCByZXN1bHRzIGFyZSB3ZWlnaHRlZCBieSBhbGwgbmlnaHQtc2hpZnQgY29tbXV0ZXJzIChcXGAke21ldGEud2VpZ2h0cy5ob21lfVxcYCksIHdvcmstZW5kIHJlc3VsdHMgYnkgdGhlIFBVTVMgaW5kdXN0cnkgd2VpZ2h0cyAoXFxgJHttZXRhLndlaWdodHMud29ya31cXGApLiAke21ldGEubm90ZXMuYmxvY2tzWzBdLnRvVXBwZXJDYXNlKCkgKyBtZXRhLm5vdGVzLmJsb2Nrcy5zbGljZSgxKX0uYFxuIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../site";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Daisy91222\.github\.io\/Night-Shift-Philly\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

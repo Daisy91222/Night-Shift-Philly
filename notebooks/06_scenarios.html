@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Step 6: service scenarios – Who Keeps Philadelphia Running After Dark?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bde9d9dc7f05fbf0066382f15f6f9525.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Who Keeps Philadelphia Running After Dark?</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Story</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method--data" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method &amp; Data</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method--data">    
+        <li>
+    <a class="dropdown-item" href="../site/data.html">
+ <span class="dropdown-text">Data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../site/methods.html">
+ <span class="dropdown-text">Methods</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../site/explore.html"> 
+<span class="menu-text">Explore</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site/results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site/limitations.html"> 
+<span class="menu-text">Limitations</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Daisy91222/Night-Shift-Philly"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#inputs" id="toc-inputs" class="nav-link active" data-scroll-target="#inputs">1. Inputs</a></li>
+  <li><a href="#run-the-scenarios-scenario-change-to-the-stop-route-table-baseline-none-headway_x2-every-headway-doubled-half-the-night-trips-headway_half-reference-every-headway-halved-twice-the-night-trips-no_b1_owl-b1-owl-removed-the-night-bus-replacing-the-broad-street-line-no_l1_owl-l1-owl-removed-the-night-bus-replacing-the-marketfrankford-line-improve_tiers-3060-min-tiers-headways-over-30-and-up-to-60-min-shortened-to-30-min-over-60-min-to-60-min-30-min-or-less-unchanged-improve_cap15-cap-15-min-headways-longer-than-15-min-shortened-to-15-min-improve_top10-top-10-routes-doubled-service-doubled-on-the-10-routes-whose-feeder-blocks-carry-the-most-night-walkers-step-5b-the-model-spreads-trips-evenly-over-the-night-window-so-a-scenario-changes-the-average-wait-not-specific-departures.-every-nodekeeps-its-baseline-candidate-stops-its-3-nearest-night-stops-in-every-scenario-and-only-re-chooses-among-the-routes-still-servingthem-a-node-whose-candidate-stops-all-lose-service-searches-the-nearest-live-stops-again.-when-that-re-search-finds-a-faster-optionthe-nearby-stops-only-had-a-slow-route-that-is-now-gone-the-change-is-counted-as-zero-not-as-a-gain-only-losses-from-a-cut-arecounted.-figures-use-the-main-versions-home-w_total-work-w_pums-tables-list-every-version." id="toc-run-the-scenarios-scenario-change-to-the-stop-route-table-baseline-none-headway_x2-every-headway-doubled-half-the-night-trips-headway_half-reference-every-headway-halved-twice-the-night-trips-no_b1_owl-b1-owl-removed-the-night-bus-replacing-the-broad-street-line-no_l1_owl-l1-owl-removed-the-night-bus-replacing-the-marketfrankford-line-improve_tiers-3060-min-tiers-headways-over-30-and-up-to-60-min-shortened-to-30-min-over-60-min-to-60-min-30-min-or-less-unchanged-improve_cap15-cap-15-min-headways-longer-than-15-min-shortened-to-15-min-improve_top10-top-10-routes-doubled-service-doubled-on-the-10-routes-whose-feeder-blocks-carry-the-most-night-walkers-step-5b-the-model-spreads-trips-evenly-over-the-night-window-so-a-scenario-changes-the-average-wait-not-specific-departures.-every-nodekeeps-its-baseline-candidate-stops-its-3-nearest-night-stops-in-every-scenario-and-only-re-chooses-among-the-routes-still-servingthem-a-node-whose-candidate-stops-all-lose-service-searches-the-nearest-live-stops-again.-when-that-re-search-finds-a-faster-optionthe-nearby-stops-only-had-a-slow-route-that-is-now-gone-the-change-is-counted-as-zero-not-as-a-gain-only-losses-from-a-cut-arecounted.-figures-use-the-main-versions-home-w_total-work-w_pums-tables-list-every-version." class="nav-link" data-scroll-target="#run-the-scenarios-scenario-change-to-the-stop-route-table-baseline-none-headway_x2-every-headway-doubled-half-the-night-trips-headway_half-reference-every-headway-halved-twice-the-night-trips-no_b1_owl-b1-owl-removed-the-night-bus-replacing-the-broad-street-line-no_l1_owl-l1-owl-removed-the-night-bus-replacing-the-marketfrankford-line-improve_tiers-3060-min-tiers-headways-over-30-and-up-to-60-min-shortened-to-30-min-over-60-min-to-60-min-30-min-or-less-unchanged-improve_cap15-cap-15-min-headways-longer-than-15-min-shortened-to-15-min-improve_top10-top-10-routes-doubled-service-doubled-on-the-10-routes-whose-feeder-blocks-carry-the-most-night-walkers-step-5b-the-model-spreads-trips-evenly-over-the-night-window-so-a-scenario-changes-the-average-wait-not-specific-departures.-every-nodekeeps-its-baseline-candidate-stops-its-3-nearest-night-stops-in-every-scenario-and-only-re-chooses-among-the-routes-still-servingthem-a-node-whose-candidate-stops-all-lose-service-searches-the-nearest-live-stops-again.-when-that-re-search-finds-a-faster-optionthe-nearby-stops-only-had-a-slow-route-that-is-now-gone-the-change-is-counted-as-zero-not-as-a-gain-only-losses-from-a-cut-arecounted.-figures-use-the-main-versions-home-w_total-work-w_pums-tables-list-every-version.">2. Run the scenarios| Scenario | Change to the stop × route table ||—|—|| <code>baseline</code> | none || <code>headway_x2</code> | every headway doubled (half the night trips) || <code>headway_half</code> | reference: every headway halved (twice the night trips) || <code>no_b1_owl</code> | B1 OWL removed (the night bus replacing the Broad Street Line) || <code>no_l1_owl</code> | L1 OWL removed (the night bus replacing the Market–Frankford Line) || <code>improve_tiers</code> | 30/60-min tiers: headways over 30 and up to 60 min shortened to 30 min, over 60 min to 60 min; 30 min or less unchanged || <code>improve_cap15</code> | Cap 15 min: headways longer than 15 min shortened to 15 min || <code>improve_top10</code> | Top 10 routes doubled: service doubled on the 10 routes whose feeder blocks carry the most night walkers (step 5b) |The model spreads trips evenly over the night window, so a scenario changes the average wait, not specific departures. Every nodekeeps its baseline candidate stops (its 3 nearest night stops) in every scenario and only re-chooses among the routes still servingthem; a node whose candidate stops all lose service searches the nearest live stops again. When that re-search finds a faster option(the nearby stops only had a slow route that is now gone), the change is counted as zero, not as a gain: only losses from a cut arecounted. Figures use the main versions (home <code>w_total</code>, work <code>w_pums</code>); tables list every version.</a></li>
+  <li><a href="#checks" id="toc-checks" class="nav-link" data-scroll-target="#checks">3. Checks</a></li>
+  <li><a href="#compare-with-the-baselineper-node-change-in-walk-delay-wait-and-access-minutes-among-nodes-served-in-both-runs-loss-of-service-route-change-andwhether-the-commuter-is-affected--route-cut-the-chosen-route-is-removed-and-access-time-rises-by-10-minutes-or-more-or-no-night-stop-is-left-within-1600-m.--doubled-headways-new-access-time-at-least-1.5-baseline-headline-share-maps-use-the-change-in-minutes-because-almost-everyone-crosses-1.5-.--improvement-access-time-falls-by-10-minutes-or-more-benefits.--safety-every-scenario-poorly-lit-walk-rises-by-100-m-or-more-or-the-new-stop-is-poorly-lit-when-the-old-one-was-not." id="toc-compare-with-the-baselineper-node-change-in-walk-delay-wait-and-access-minutes-among-nodes-served-in-both-runs-loss-of-service-route-change-andwhether-the-commuter-is-affected--route-cut-the-chosen-route-is-removed-and-access-time-rises-by-10-minutes-or-more-or-no-night-stop-is-left-within-1600-m.--doubled-headways-new-access-time-at-least-1.5-baseline-headline-share-maps-use-the-change-in-minutes-because-almost-everyone-crosses-1.5-.--improvement-access-time-falls-by-10-minutes-or-more-benefits.--safety-every-scenario-poorly-lit-walk-rises-by-100-m-or-more-or-the-new-stop-is-poorly-lit-when-the-old-one-was-not." class="nav-link" data-scroll-target="#compare-with-the-baselineper-node-change-in-walk-delay-wait-and-access-minutes-among-nodes-served-in-both-runs-loss-of-service-route-change-andwhether-the-commuter-is-affected--route-cut-the-chosen-route-is-removed-and-access-time-rises-by-10-minutes-or-more-or-no-night-stop-is-left-within-1600-m.--doubled-headways-new-access-time-at-least-1.5-baseline-headline-share-maps-use-the-change-in-minutes-because-almost-everyone-crosses-1.5-.--improvement-access-time-falls-by-10-minutes-or-more-benefits.--safety-every-scenario-poorly-lit-walk-rises-by-100-m-or-more-or-the-new-stop-is-poorly-lit-when-the-old-one-was-not.">4. Compare with the baselinePer node: change in walk, delay (wait) and access minutes among nodes served in both runs; loss of service; route change; andwhether the commuter is affected:- Route cut: the chosen route is removed and access time rises by 10 minutes or more, or no night stop is left within 1,600 m.- Doubled headways: new access time at least 1.5 × baseline (headline share); maps use the change in minutes, because almost everyone crosses 1.5 ×.- Improvement: access time falls by 10 minutes or more (“benefits”).- Safety, every scenario: poorly lit walk rises by 100 m or more, or the new stop is poorly lit when the old one was not.</a></li>
+  <li><a href="#service-cuts" id="toc-service-cuts" class="nav-link" data-scroll-target="#service-cuts">5. Service cuts</a>
+  <ul class="collapse">
+  <li><a href="#doubled-headways" id="toc-doubled-headways" class="nav-link" data-scroll-target="#doubled-headways">Doubled headways</a></li>
+  <li><a href="#removing-b1-owl-or-l1-owl" id="toc-removing-b1-owl-or-l1-owl" class="nav-link" data-scroll-target="#removing-b1-owl-or-l1-owl">Removing B1 OWL or L1 OWL</a></li>
+  </ul></li>
+  <li><a href="#improvements" id="toc-improvements" class="nav-link" data-scroll-target="#improvements">6. Improvements</a></li>
+  <li><a href="#walking-and-lighting-under-the-scenarios" id="toc-walking-and-lighting-under-the-scenarios" class="nav-link" data-scroll-target="#walking-and-lighting-under-the-scenarios">7. Walking and lighting under the scenarios</a></li>
+  <li><a href="#cutting-cost-while-keeping-access" id="toc-cutting-cost-while-keeping-access" class="nav-link" data-scroll-target="#cutting-cost-while-keeping-access">8. Cutting cost while keeping access</a></li>
+  <li><a href="#save" id="toc-save" class="nav-link" data-scroll-target="#save">9. Save</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">10. Conclusion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">11. Limitations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Step 6: service scenarios</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Purpose:</strong> Steps 4 and 5b showed that for most night-shift commuters the cost of night transit is the wait, not the walk. How much does that wait change when night service is cut, improved or reorganized, and can service cost less without losing access?</p>
+<p><strong>Method:</strong> Each scenario changes only the night stop × route table: doubling every headway, removing B1 OWL or L1 OWL, three ways of making service more frequent, and cutting or reallocating the trips that cost least access. Steps 4, 5b and 4b are then re-run with the same functions. Every commuter keeps the baseline’s 3 candidate stops, so a cut can only make them slower. Results are compared with the baseline node by node, as the change in access time and the share of commuters affected.</p>
+<div id="36958ec9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:31:26.102138Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:31:26.102024Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:31:28.933495Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:31:28.932775Z&quot;}}" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> Path.cwd().parent</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(ROOT))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> config</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> OUT</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src <span class="im">import</span> corridors, network, od <span class="im">as</span> odm, scenarios</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>HOME_W <span class="op">=</span> [<span class="st">"w_overnight"</span>, <span class="st">"w_evening"</span>, <span class="st">"w_total"</span>]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>WORK_W <span class="op">=</span> [<span class="ss">f"w_</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> config.WORK_VERSIONS]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>MAIN_W <span class="op">=</span> {<span class="st">"home"</span>: <span class="st">"w_total"</span>, <span class="st">"work"</span>: <span class="st">"w_pums"</span>}</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>CUTS, IMPROVE <span class="op">=</span> [<span class="st">"headway_x2"</span>, <span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>], [<span class="st">"improve_tiers"</span>, <span class="st">"improve_cap15"</span>, <span class="st">"improve_top10"</span>]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>LABEL <span class="op">=</span> {<span class="st">"baseline"</span>: <span class="st">"Baseline"</span>, <span class="st">"headway_x2"</span>: <span class="st">"Headways doubled"</span>, <span class="st">"headway_half"</span>: <span class="st">"All headways halved"</span>, <span class="st">"no_b1_owl"</span>: <span class="st">"No B1 OWL"</span>, <span class="st">"no_l1_owl"</span>: <span class="st">"No L1 OWL"</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>         <span class="st">"improve_tiers"</span>: <span class="st">"30/60-min tiers"</span>, <span class="st">"improve_cap15"</span>: <span class="st">"Cap 15 min"</span>, <span class="st">"improve_top10"</span>: <span class="st">"Top 10 routes doubled"</span>}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>RAMP <span class="op">=</span> [<span class="st">"#8db5e8"</span>, <span class="st">"#5f9be0"</span>, <span class="st">"#2a78d6"</span>, <span class="st">"#1f5ba6"</span>, <span class="st">"#143c70"</span>]</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({<span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>, <span class="st">"axes.grid"</span>: <span class="va">False</span>})</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wmean(x, w):</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    ok <span class="op">=</span> x.notna()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x[ok] <span class="op">*</span> w[ok]).<span class="bu">sum</span>() <span class="op">/</span> w[ok].<span class="bu">sum</span>()</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wshare(flag, w):</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (flag <span class="op">*</span> w).<span class="bu">sum</span>() <span class="op">/</span> w.<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="inputs" class="level2">
+<h2 class="anchored" data-anchor-id="inputs">1. Inputs</h2>
+<div id="b4647415" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:31:28.935528Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:31:28.935297Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:31:43.963011Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:31:43.962340Z&quot;}}" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>nodes <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"00_network"</span>][<span class="st">"nodes"</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>edges <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"00_network"</span>][<span class="st">"edges"</span>])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> network.to_pandana(nodes, edges)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>net.precompute(config.SEARCH_RADIUS_M)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>stop_routes <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"03_service"</span>][<span class="st">"stop_routes"</span>])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>owl_stops <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"03_service"</span>][<span class="st">"owl_stops"</span>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>snodes <span class="op">=</span> corridors.stop_nodes(net, owl_stops)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>el <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"05a_lighting"</span>][<span class="st">"edge_lighting"</span>])</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>sl <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"05a_lighting"</span>][<span class="st">"stop_lighting"</span>])</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>demand <span class="op">=</span> {<span class="st">"home"</span>: (pd.read_parquet(OUT[<span class="st">"04_access"</span>][<span class="st">"home"</span>]).set_index(<span class="st">"node_id"</span>), HOME_W),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>          <span class="st">"work"</span>: (pd.read_parquet(OUT[<span class="st">"04_access"</span>][<span class="st">"work"</span>]).set_index(<span class="st">"node_id"</span>), WORK_W)}</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 4b night OD flows (home node -&gt; work block), built once as in step 4b</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>PHL <span class="op">=</span> config.STATE_FIPS <span class="op">+</span> config.COUNTY_FIPS</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>od_all <span class="op">=</span> pd.read_csv(config.RAW <span class="op">/</span> <span class="st">"lodes"</span> <span class="op">/</span> <span class="ss">f"pa_od_main_</span><span class="sc">{</span>config<span class="sc">.</span>OD_JOB_TYPE<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>config<span class="sc">.</span>LODES_YEAR<span class="sc">}</span><span class="ss">.csv.gz"</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>                     dtype<span class="op">=</span>{<span class="st">"h_geocode"</span>: <span class="bu">str</span>, <span class="st">"w_geocode"</span>: <span class="bu">str</span>})</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>od <span class="op">=</span> od_all[od_all.h_geocode.<span class="bu">str</span>.startswith(PHL) <span class="op">&amp;</span> od_all.w_geocode.<span class="bu">str</span>.startswith(PHL)]</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>lookup <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"02_place"</span>][<span class="st">"block_nodes"</span>])</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>od_flows <span class="op">=</span> odm.night_od_flows(od, pd.read_csv(OUT[<span class="st">"01_profile"</span>][<span class="st">"si_night_share"</span>]), pd.read_parquet(OUT[<span class="st">"02_place"</span>][<span class="st">"work_blocks"</span>]), lookup)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(owl_stops)<span class="sc">:,}</span><span class="ss"> night stops, </span><span class="sc">{</span><span class="bu">len</span>(stop_routes)<span class="sc">:,}</span><span class="ss"> stop × route rows; </span><span class="sc">{</span><span class="bu">len</span>(od_flows)<span class="sc">:,}</span><span class="ss"> night OD flows"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline candidate stops (the 3 nearest night stops of every node), kept fixed in every scenario</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src <span class="im">import</span> access</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>base_cands <span class="op">=</span> {e: access.nearest_stops(net, demand[e][<span class="dv">0</span>].index, owl_stops) <span class="cf">for</span> e <span class="kw">in</span> demand}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Generating contraction hierarchies with 10 threads.
+Setting CH node vector of size 170337
+Setting CH edge vector of size 239118
+Range graph removed 0 edges of 478236
+. 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% . 90% . 100%
+4,784 night stops, 5,513 stop × route rows; 7,662,714 night OD flows</code></pre>
+</div>
+</div>
+</section>
+<section id="run-the-scenarios-scenario-change-to-the-stop-route-table-baseline-none-headway_x2-every-headway-doubled-half-the-night-trips-headway_half-reference-every-headway-halved-twice-the-night-trips-no_b1_owl-b1-owl-removed-the-night-bus-replacing-the-broad-street-line-no_l1_owl-l1-owl-removed-the-night-bus-replacing-the-marketfrankford-line-improve_tiers-3060-min-tiers-headways-over-30-and-up-to-60-min-shortened-to-30-min-over-60-min-to-60-min-30-min-or-less-unchanged-improve_cap15-cap-15-min-headways-longer-than-15-min-shortened-to-15-min-improve_top10-top-10-routes-doubled-service-doubled-on-the-10-routes-whose-feeder-blocks-carry-the-most-night-walkers-step-5b-the-model-spreads-trips-evenly-over-the-night-window-so-a-scenario-changes-the-average-wait-not-specific-departures.-every-nodekeeps-its-baseline-candidate-stops-its-3-nearest-night-stops-in-every-scenario-and-only-re-chooses-among-the-routes-still-servingthem-a-node-whose-candidate-stops-all-lose-service-searches-the-nearest-live-stops-again.-when-that-re-search-finds-a-faster-optionthe-nearby-stops-only-had-a-slow-route-that-is-now-gone-the-change-is-counted-as-zero-not-as-a-gain-only-losses-from-a-cut-arecounted.-figures-use-the-main-versions-home-w_total-work-w_pums-tables-list-every-version." class="level2">
+<h2 class="anchored" data-anchor-id="run-the-scenarios-scenario-change-to-the-stop-route-table-baseline-none-headway_x2-every-headway-doubled-half-the-night-trips-headway_half-reference-every-headway-halved-twice-the-night-trips-no_b1_owl-b1-owl-removed-the-night-bus-replacing-the-broad-street-line-no_l1_owl-l1-owl-removed-the-night-bus-replacing-the-marketfrankford-line-improve_tiers-3060-min-tiers-headways-over-30-and-up-to-60-min-shortened-to-30-min-over-60-min-to-60-min-30-min-or-less-unchanged-improve_cap15-cap-15-min-headways-longer-than-15-min-shortened-to-15-min-improve_top10-top-10-routes-doubled-service-doubled-on-the-10-routes-whose-feeder-blocks-carry-the-most-night-walkers-step-5b-the-model-spreads-trips-evenly-over-the-night-window-so-a-scenario-changes-the-average-wait-not-specific-departures.-every-nodekeeps-its-baseline-candidate-stops-its-3-nearest-night-stops-in-every-scenario-and-only-re-chooses-among-the-routes-still-servingthem-a-node-whose-candidate-stops-all-lose-service-searches-the-nearest-live-stops-again.-when-that-re-search-finds-a-faster-optionthe-nearby-stops-only-had-a-slow-route-that-is-now-gone-the-change-is-counted-as-zero-not-as-a-gain-only-losses-from-a-cut-arecounted.-figures-use-the-main-versions-home-w_total-work-w_pums-tables-list-every-version.">2. Run the scenarios| Scenario | Change to the stop × route table ||—|—|| <code>baseline</code> | none || <code>headway_x2</code> | every headway doubled (half the night trips) || <code>headway_half</code> | reference: every headway halved (twice the night trips) || <code>no_b1_owl</code> | B1 OWL removed (the night bus replacing the Broad Street Line) || <code>no_l1_owl</code> | L1 OWL removed (the night bus replacing the Market–Frankford Line) || <code>improve_tiers</code> | 30/60-min tiers: headways over 30 and up to 60 min shortened to 30 min, over 60 min to 60 min; 30 min or less unchanged || <code>improve_cap15</code> | Cap 15 min: headways longer than 15 min shortened to 15 min || <code>improve_top10</code> | Top 10 routes doubled: service doubled on the 10 routes whose feeder blocks carry the most night walkers (step 5b) |The model spreads trips evenly over the night window, so a scenario changes the average wait, not specific departures. Every nodekeeps its baseline candidate stops (its 3 nearest night stops) in every scenario and only re-chooses among the routes still servingthem; a node whose candidate stops all lose service searches the nearest live stops again. When that re-search finds a faster option(the nearby stops only had a slow route that is now gone), the change is counted as zero, not as a gain: only losses from a cut arecounted. Figures use the main versions (home <code>w_total</code>, work <code>w_pums</code>); tables list every version.</h2>
+<div id="87ff627a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:31:43.965028Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:31:43.964907Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:31.089232Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:31.088626Z&quot;}}" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>runs, conn, tables <span class="op">=</span> {}, {}, {}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, kw <span class="kw">in</span> config.SCENARIOS.items():</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    sr <span class="op">=</span> scenarios.apply_scenario(stop_routes, <span class="op">**</span>kw)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    tables[name] <span class="op">=</span> sr</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    runs[name] <span class="op">=</span> scenarios.run_scenario(net, sr, demand, owl_stops, edges, el, sl, snodes, base_cands)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    res_h, cand_h, _ <span class="op">=</span> runs[name][<span class="st">"home"</span>]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    cand_w <span class="op">=</span> runs[name][<span class="st">"work"</span>][<span class="dv">1</span>]</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> odm.od_connectivity(od_flows, res_h.reset_index()[[<span class="st">"node_id"</span>, <span class="st">"route_short_name"</span>]], cand_h, cand_w, lookup,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                            odm.route_adjacency(sr, owl_stops))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    conn[name] <span class="op">=</span> f.groupby(<span class="st">"category"</span>).flow.<span class="bu">sum</span>() <span class="op">/</span> f.flow.<span class="bu">sum</span>()</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: done"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>baseline: done
+headway_x2: done
+headway_half: done
+no_b1_owl: done
+no_l1_owl: done
+improve_tiers: done
+improve_cap15: done
+improve_top10: done</code></pre>
+</div>
+</div>
+</section>
+<section id="checks" class="level2">
+<h2 class="anchored" data-anchor-id="checks">3. Checks</h2>
+<p>The baseline must reproduce steps 4 and 5b exactly. Removing B1 OWL may only change nodes that had B1 OWL among their candidates (removing a stop can let a farther stop into the 3 nearest, so it is not limited to nodes that chose B1 OWL).</p>
+<div id="11b79e8b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:31.091134Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:31.091001Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:31.178570Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:31.177986Z&quot;}}" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> end <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> runs[<span class="st">"baseline"</span>][end][<span class="dv">0</span>]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    s4 <span class="op">=</span> demand[end][<span class="dv">0</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    s5 <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"05b_corridors"</span>][<span class="st">"commuter_safety"</span>]).query(<span class="st">"end == @end"</span>).set_index(<span class="st">"node_id"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    d4 <span class="op">=</span> (b.access_min <span class="op">-</span> s4.access_min).<span class="bu">abs</span>().<span class="bu">max</span>()</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    d5 <span class="op">=</span> (b.poorly_lit_walk_m <span class="op">-</span> s5.poorly_lit_walk_m.reindex(b.index)).<span class="bu">abs</span>().<span class="bu">max</span>()</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>end<span class="sc">}</span><span class="ss">: max difference from step 4 access_min </span><span class="sc">{</span>d4<span class="sc">:.2e}</span><span class="ss"> min; from step 5b poorly lit walk </span><span class="sc">{</span>d5<span class="sc">:.2e}</span><span class="ss"> m"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> end <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    b, s <span class="op">=</span> runs[<span class="st">"baseline"</span>][end][<span class="dv">0</span>], runs[<span class="st">"no_b1_owl"</span>][end][<span class="dv">0</span>]</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    changed <span class="op">=</span> <span class="op">~</span>((b.route_short_name <span class="op">==</span> s.route_short_name) <span class="op">&amp;</span> (b.stop_id <span class="op">==</span> s.stop_id) <span class="op">|</span> (b.no_service <span class="op">&amp;</span> s.no_service))</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    had_b1 <span class="op">=</span> b.index.isin(runs[<span class="st">"baseline"</span>][end][<span class="dv">1</span>].query(<span class="st">"route_short_name == 'B1 OWL'"</span>).node_id)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>end<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>changed<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss"> nodes change under no_b1_owl; all had B1 OWL among their candidates: </span><span class="sc">{</span><span class="bu">bool</span>((<span class="op">~</span>changed <span class="op">|</span> had_b1).<span class="bu">all</span>())<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="st">"headway_x2"</span>, <span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>]:</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> end <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        dd <span class="op">=</span> runs[n][end][<span class="dv">0</span>].access_min <span class="op">-</span> runs[<span class="st">"baseline"</span>][end][<span class="dv">0</span>].access_min</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>end<span class="sc">}</span><span class="ss">: nodes faster than baseline: </span><span class="sc">{</span>(dd <span class="op">&lt;</span> <span class="op">-</span><span class="fl">1e-9</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>home: max difference from step 4 access_min 0.00e+00 min; from step 5b poorly lit walk 0.00e+00 m
+work: max difference from step 4 access_min 0.00e+00 min; from step 5b poorly lit walk 0.00e+00 m
+home: 4,601 nodes change under no_b1_owl; all had B1 OWL among their candidates: True
+work: 3,937 nodes change under no_b1_owl; all had B1 OWL among their candidates: True
+headway_x2 home: nodes faster than baseline: 0
+headway_x2 work: nodes faster than baseline: 0
+no_b1_owl home: nodes faster than baseline: 0
+no_b1_owl work: nodes faster than baseline: 0
+no_l1_owl home: nodes faster than baseline: 0
+no_l1_owl work: nodes faster than baseline: 0</code></pre>
+</div>
+</div>
+</section>
+<section id="compare-with-the-baselineper-node-change-in-walk-delay-wait-and-access-minutes-among-nodes-served-in-both-runs-loss-of-service-route-change-andwhether-the-commuter-is-affected--route-cut-the-chosen-route-is-removed-and-access-time-rises-by-10-minutes-or-more-or-no-night-stop-is-left-within-1600-m.--doubled-headways-new-access-time-at-least-1.5-baseline-headline-share-maps-use-the-change-in-minutes-because-almost-everyone-crosses-1.5-.--improvement-access-time-falls-by-10-minutes-or-more-benefits.--safety-every-scenario-poorly-lit-walk-rises-by-100-m-or-more-or-the-new-stop-is-poorly-lit-when-the-old-one-was-not." class="level2">
+<h2 class="anchored" data-anchor-id="compare-with-the-baselineper-node-change-in-walk-delay-wait-and-access-minutes-among-nodes-served-in-both-runs-loss-of-service-route-change-andwhether-the-commuter-is-affected--route-cut-the-chosen-route-is-removed-and-access-time-rises-by-10-minutes-or-more-or-no-night-stop-is-left-within-1600-m.--doubled-headways-new-access-time-at-least-1.5-baseline-headline-share-maps-use-the-change-in-minutes-because-almost-everyone-crosses-1.5-.--improvement-access-time-falls-by-10-minutes-or-more-benefits.--safety-every-scenario-poorly-lit-walk-rises-by-100-m-or-more-or-the-new-stop-is-poorly-lit-when-the-old-one-was-not.">4. Compare with the baselinePer node: change in walk, delay (wait) and access minutes among nodes served in both runs; loss of service; route change; andwhether the commuter is affected:- Route cut: the chosen route is removed and access time rises by 10 minutes or more, or no night stop is left within 1,600 m.- Doubled headways: new access time at least 1.5 × baseline (headline share); maps use the change in minutes, because almost everyone crosses 1.5 ×.- Improvement: access time falls by 10 minutes or more (“benefits”).- Safety, every scenario: poorly lit walk rises by 100 m or more, or the new stop is poorly lit when the old one was not.</h2>
+<div id="ec186478" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:31.180173Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:31.180052Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:31.673995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:31.673412Z&quot;}}" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>SPEC <span class="op">=</span> <span class="bu">dict</span>(config.SCENARIOS)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare(name, end):</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> scenarios.compare(runs[<span class="st">"baseline"</span>][end][<span class="dv">0</span>], runs[name][end][<span class="dv">0</span>], SPEC[name], name)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="bu">cmp</span> <span class="op">=</span> {(n, e): compare(n, e) <span class="cf">for</span> n <span class="kw">in</span> CUTS <span class="op">+</span> [<span class="st">"headway_half"</span>] <span class="op">+</span> IMPROVE <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]}</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n, e), d <span class="kw">in</span> <span class="bu">cmp</span>.items():</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> w <span class="kw">in</span> demand[e][<span class="dv">1</span>]:</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"scenario"</span>: n, <span class="st">"end"</span>: e, <span class="st">"weight"</span>: w.removeprefix(<span class="st">"w_"</span>),</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"d_wait_min"</span>: wmean(d.d_delay_min, d[w]), <span class="st">"d_walk_min"</span>: wmean(d.d_walk_min, d[w]),</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"d_access_min"</span>: wmean(d.d_access_min, d[w]), <span class="st">"lost_service_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(d.lost_service, d[w]),</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"route_changed_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(d.route_changed, d[w]), <span class="st">"affected_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(d.affected, d[w]),</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"safety_affected_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(d.safety_affected, d[w])})</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> pd.DataFrame(rows)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>summary.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">scenario</th>
+<th data-quarto-table-cell-role="th">end</th>
+<th data-quarto-table-cell-role="th">weight</th>
+<th data-quarto-table-cell-role="th">d_wait_min</th>
+<th data-quarto-table-cell-role="th">d_walk_min</th>
+<th data-quarto-table-cell-role="th">d_access_min</th>
+<th data-quarto-table-cell-role="th">lost_service_%</th>
+<th data-quarto-table-cell-role="th">route_changed_%</th>
+<th data-quarto-table-cell-role="th">affected_%</th>
+<th data-quarto-table-cell-role="th">safety_affected_%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>headway_x2</td>
+<td>home</td>
+<td>overnight</td>
+<td>22.84</td>
+<td>0.01</td>
+<td>22.86</td>
+<td>0.0</td>
+<td>0.44</td>
+<td>96.83</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>headway_x2</td>
+<td>home</td>
+<td>evening</td>
+<td>22.86</td>
+<td>0.02</td>
+<td>22.88</td>
+<td>0.0</td>
+<td>0.23</td>
+<td>97.91</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>headway_x2</td>
+<td>home</td>
+<td>total</td>
+<td>22.85</td>
+<td>0.02</td>
+<td>22.87</td>
+<td>0.0</td>
+<td>0.32</td>
+<td>97.43</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>headway_x2</td>
+<td>work</td>
+<td>pums</td>
+<td>19.65</td>
+<td>0.01</td>
+<td>19.67</td>
+<td>0.0</td>
+<td>0.22</td>
+<td>93.66</td>
+<td>0.03</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>headway_x2</td>
+<td>work</td>
+<td>atus</td>
+<td>19.42</td>
+<td>0.01</td>
+<td>19.43</td>
+<td>0.0</td>
+<td>0.21</td>
+<td>93.76</td>
+<td>0.03</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>headway_x2</td>
+<td>work</td>
+<td>three_sector</td>
+<td>20.03</td>
+<td>0.01</td>
+<td>20.04</td>
+<td>0.0</td>
+<td>0.20</td>
+<td>94.70</td>
+<td>0.04</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>headway_x2</td>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>19.53</td>
+<td>0.01</td>
+<td>19.55</td>
+<td>0.0</td>
+<td>0.20</td>
+<td>91.55</td>
+<td>0.03</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>no_b1_owl</td>
+<td>home</td>
+<td>overnight</td>
+<td>0.44</td>
+<td>-0.01</td>
+<td>0.43</td>
+<td>0.0</td>
+<td>1.58</td>
+<td>1.25</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>no_b1_owl</td>
+<td>home</td>
+<td>evening</td>
+<td>0.53</td>
+<td>-0.01</td>
+<td>0.53</td>
+<td>0.0</td>
+<td>2.00</td>
+<td>1.63</td>
+<td>0.02</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>no_b1_owl</td>
+<td>home</td>
+<td>total</td>
+<td>0.49</td>
+<td>-0.01</td>
+<td>0.49</td>
+<td>0.0</td>
+<td>1.81</td>
+<td>1.46</td>
+<td>0.02</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>no_b1_owl</td>
+<td>work</td>
+<td>pums</td>
+<td>1.43</td>
+<td>-0.04</td>
+<td>1.39</td>
+<td>0.0</td>
+<td>7.19</td>
+<td>4.36</td>
+<td>0.13</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>no_b1_owl</td>
+<td>work</td>
+<td>atus</td>
+<td>1.57</td>
+<td>-0.04</td>
+<td>1.53</td>
+<td>0.0</td>
+<td>8.20</td>
+<td>5.39</td>
+<td>0.25</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>no_b1_owl</td>
+<td>work</td>
+<td>three_sector</td>
+<td>1.65</td>
+<td>-0.04</td>
+<td>1.61</td>
+<td>0.0</td>
+<td>7.65</td>
+<td>4.92</td>
+<td>0.07</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>no_b1_owl</td>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>1.27</td>
+<td>-0.04</td>
+<td>1.22</td>
+<td>0.0</td>
+<td>6.82</td>
+<td>3.95</td>
+<td>0.19</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>no_l1_owl</td>
+<td>home</td>
+<td>overnight</td>
+<td>0.41</td>
+<td>-0.01</td>
+<td>0.40</td>
+<td>0.0</td>
+<td>2.16</td>
+<td>1.50</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>no_l1_owl</td>
+<td>home</td>
+<td>evening</td>
+<td>0.32</td>
+<td>-0.01</td>
+<td>0.31</td>
+<td>0.0</td>
+<td>1.69</td>
+<td>1.06</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>no_l1_owl</td>
+<td>home</td>
+<td>total</td>
+<td>0.36</td>
+<td>-0.01</td>
+<td>0.35</td>
+<td>0.0</td>
+<td>1.90</td>
+<td>1.25</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>no_l1_owl</td>
+<td>work</td>
+<td>pums</td>
+<td>0.57</td>
+<td>-0.01</td>
+<td>0.56</td>
+<td>0.0</td>
+<td>5.25</td>
+<td>1.06</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>no_l1_owl</td>
+<td>work</td>
+<td>atus</td>
+<td>0.59</td>
+<td>-0.01</td>
+<td>0.58</td>
+<td>0.0</td>
+<td>5.69</td>
+<td>1.01</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>no_l1_owl</td>
+<td>work</td>
+<td>three_sector</td>
+<td>0.63</td>
+<td>-0.01</td>
+<td>0.61</td>
+<td>0.0</td>
+<td>5.08</td>
+<td>1.38</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>no_l1_owl</td>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>0.59</td>
+<td>-0.01</td>
+<td>0.57</td>
+<td>0.0</td>
+<td>6.00</td>
+<td>0.77</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>headway_half</td>
+<td>home</td>
+<td>overnight</td>
+<td>-11.42</td>
+<td>-0.02</td>
+<td>-11.44</td>
+<td>0.0</td>
+<td>0.38</td>
+<td>48.07</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>headway_half</td>
+<td>home</td>
+<td>evening</td>
+<td>-11.43</td>
+<td>-0.02</td>
+<td>-11.45</td>
+<td>0.0</td>
+<td>0.39</td>
+<td>49.40</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>headway_half</td>
+<td>home</td>
+<td>total</td>
+<td>-11.43</td>
+<td>-0.02</td>
+<td>-11.44</td>
+<td>0.0</td>
+<td>0.39</td>
+<td>48.81</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>headway_half</td>
+<td>work</td>
+<td>pums</td>
+<td>-9.81</td>
+<td>-0.03</td>
+<td>-9.84</td>
+<td>0.0</td>
+<td>0.58</td>
+<td>30.07</td>
+<td>0.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>headway_half</td>
+<td>work</td>
+<td>atus</td>
+<td>-9.69</td>
+<td>-0.04</td>
+<td>-9.73</td>
+<td>0.0</td>
+<td>0.64</td>
+<td>29.35</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>headway_half</td>
+<td>work</td>
+<td>three_sector</td>
+<td>-10.00</td>
+<td>-0.03</td>
+<td>-10.03</td>
+<td>0.0</td>
+<td>0.25</td>
+<td>32.50</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>headway_half</td>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>-9.74</td>
+<td>-0.04</td>
+<td>-9.79</td>
+<td>0.0</td>
+<td>0.78</td>
+<td>28.88</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>improve_tiers</td>
+<td>home</td>
+<td>overnight</td>
+<td>-5.88</td>
+<td>-0.08</td>
+<td>-5.96</td>
+<td>0.0</td>
+<td>5.22</td>
+<td>29.10</td>
+<td>0.19</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>improve_tiers</td>
+<td>home</td>
+<td>evening</td>
+<td>-6.03</td>
+<td>-0.09</td>
+<td>-6.12</td>
+<td>0.0</td>
+<td>6.58</td>
+<td>31.03</td>
+<td>0.09</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>improve_tiers</td>
+<td>home</td>
+<td>total</td>
+<td>-5.96</td>
+<td>-0.09</td>
+<td>-6.05</td>
+<td>0.0</td>
+<td>5.98</td>
+<td>30.17</td>
+<td>0.14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">31</th>
+<td>improve_tiers</td>
+<td>work</td>
+<td>pums</td>
+<td>-4.22</td>
+<td>-0.12</td>
+<td>-4.34</td>
+<td>0.0</td>
+<td>16.35</td>
+<td>20.15</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">32</th>
+<td>improve_tiers</td>
+<td>work</td>
+<td>atus</td>
+<td>-4.07</td>
+<td>-0.12</td>
+<td>-4.20</td>
+<td>0.0</td>
+<td>16.83</td>
+<td>19.30</td>
+<td>0.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>improve_tiers</td>
+<td>work</td>
+<td>three_sector</td>
+<td>-4.53</td>
+<td>-0.09</td>
+<td>-4.62</td>
+<td>0.0</td>
+<td>11.34</td>
+<td>22.33</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>improve_tiers</td>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>-4.14</td>
+<td>-0.14</td>
+<td>-4.28</td>
+<td>0.0</td>
+<td>18.73</td>
+<td>19.22</td>
+<td>0.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>improve_cap15</td>
+<td>home</td>
+<td>overnight</td>
+<td>-15.37</td>
+<td>-0.22</td>
+<td>-15.59</td>
+<td>0.0</td>
+<td>19.47</td>
+<td>55.65</td>
+<td>0.70</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">36</th>
+<td>improve_cap15</td>
+<td>home</td>
+<td>evening</td>
+<td>-15.40</td>
+<td>-0.23</td>
+<td>-15.63</td>
+<td>0.0</td>
+<td>19.65</td>
+<td>55.92</td>
+<td>0.38</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">37</th>
+<td>improve_cap15</td>
+<td>home</td>
+<td>total</td>
+<td>-15.39</td>
+<td>-0.22</td>
+<td>-15.61</td>
+<td>0.0</td>
+<td>19.57</td>
+<td>55.80</td>
+<td>0.52</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">38</th>
+<td>improve_cap15</td>
+<td>work</td>
+<td>pums</td>
+<td>-12.20</td>
+<td>-0.35</td>
+<td>-12.55</td>
+<td>0.0</td>
+<td>36.36</td>
+<td>39.48</td>
+<td>0.29</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>improve_cap15</td>
+<td>work</td>
+<td>atus</td>
+<td>-11.97</td>
+<td>-0.35</td>
+<td>-12.32</td>
+<td>0.0</td>
+<td>36.92</td>
+<td>38.45</td>
+<td>0.39</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>improve_cap15</td>
+<td>work</td>
+<td>three_sector</td>
+<td>-12.58</td>
+<td>-0.32</td>
+<td>-12.90</td>
+<td>0.0</td>
+<td>32.97</td>
+<td>39.63</td>
+<td>0.26</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>improve_cap15</td>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>-12.08</td>
+<td>-0.37</td>
+<td>-12.45</td>
+<td>0.0</td>
+<td>37.95</td>
+<td>39.60</td>
+<td>0.31</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">42</th>
+<td>improve_top10</td>
+<td>home</td>
+<td>overnight</td>
+<td>-3.30</td>
+<td>-0.00</td>
+<td>-3.30</td>
+<td>0.0</td>
+<td>1.80</td>
+<td>16.36</td>
+<td>0.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">43</th>
+<td>improve_top10</td>
+<td>home</td>
+<td>evening</td>
+<td>-3.01</td>
+<td>0.00</td>
+<td>-3.01</td>
+<td>0.0</td>
+<td>1.85</td>
+<td>13.93</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">44</th>
+<td>improve_top10</td>
+<td>home</td>
+<td>total</td>
+<td>-3.14</td>
+<td>-0.00</td>
+<td>-3.14</td>
+<td>0.0</td>
+<td>1.83</td>
+<td>15.01</td>
+<td>0.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">45</th>
+<td>improve_top10</td>
+<td>work</td>
+<td>pums</td>
+<td>-4.09</td>
+<td>-0.01</td>
+<td>-4.10</td>
+<td>0.0</td>
+<td>4.11</td>
+<td>8.62</td>
+<td>0.05</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">46</th>
+<td>improve_top10</td>
+<td>work</td>
+<td>atus</td>
+<td>-3.89</td>
+<td>-0.01</td>
+<td>-3.90</td>
+<td>0.0</td>
+<td>4.04</td>
+<td>7.90</td>
+<td>0.04</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">47</th>
+<td>improve_top10</td>
+<td>work</td>
+<td>three_sector</td>
+<td>-4.03</td>
+<td>0.01</td>
+<td>-4.02</td>
+<td>0.0</td>
+<td>3.33</td>
+<td>9.35</td>
+<td>0.02</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">48</th>
+<td>improve_top10</td>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>-4.00</td>
+<td>-0.03</td>
+<td>-4.03</td>
+<td>0.0</td>
+<td>4.20</td>
+<td>7.69</td>
+<td>0.07</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>Figure 6A.</strong> Mean change in wait and walk per night-shift commuter, by scenario (home end, <code>w_total</code>; work end, <code>w_pums</code>).</p>
+<div id="08cfaf63" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:31.675620Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:31.675490Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:31.888581Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:31.887787Z&quot;}}" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>main <span class="op">=</span> summary[summary.weight.isin([<span class="st">"total"</span>, <span class="st">"pums"</span>])].set_index([<span class="st">"scenario"</span>, <span class="st">"end"</span>])</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> [<span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>] <span class="op">+</span> IMPROVE</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="fl">4.8</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, end <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="st">"home"</span>, <span class="st">"work"</span>]):</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> main.xs(end, level<span class="op">=</span><span class="st">"end"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> m.loc[order]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.arange(<span class="bu">len</span>(order))[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    ax.barh(y, b.d_wait_min, color<span class="op">=</span><span class="st">"#2a78d6"</span>, height<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"Wait (schedule delay)"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    ax.barh(y, b.d_walk_min, left<span class="op">=</span>np.where(np.sign(b.d_walk_min) <span class="op">==</span> np.sign(b.d_wait_min), b.d_wait_min, <span class="dv">0</span>), color<span class="op">=</span><span class="st">"#bdbcb7"</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>            height<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"Walk"</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> yi, v <span class="kw">in</span> <span class="bu">zip</span>(y, b.d_access_min):</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        ax.text(v, yi, <span class="ss">f" </span><span class="sc">{</span>v<span class="sc">:+.1f}</span><span class="ss"> min "</span>, va<span class="op">=</span><span class="st">"center"</span>, ha<span class="op">=</span><span class="st">"left"</span> <span class="cf">if</span> v <span class="op">&gt;=</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"right"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ref <span class="kw">in</span> [<span class="st">"headway_x2"</span>, <span class="st">"headway_half"</span>]:</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> m.loc[ref, <span class="st">"d_access_min"</span>]</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        ax.axvline(v, color<span class="op">=</span><span class="st">"0.35"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        ax.text(v, <span class="bu">len</span>(order) <span class="op">-</span> <span class="fl">0.35</span>, <span class="ss">f"</span><span class="sc">{</span>LABEL[ref]<span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>v<span class="sc">:+.1f}</span><span class="ss"> min"</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"bottom"</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>, color<span class="op">=</span><span class="st">"0.25"</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"0.3"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(y, [LABEL[n] <span class="cf">for</span> n <span class="kw">in</span> order])</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    ax.set_xticks([])<span class="op">;</span> ax.spines[<span class="st">"bottom"</span>].set_visible(<span class="va">False</span>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> ax.get_xlim()<span class="op">;</span> ax.set_xlim(lo <span class="op">*</span> <span class="fl">1.45</span>, hi <span class="op">*</span> <span class="fl">1.3</span>)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="op">-</span><span class="fl">0.6</span>, <span class="bu">len</span>(order) <span class="op">+</span> <span class="fl">0.6</span>)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="st">"Where commuters live"</span> <span class="cf">if</span> end <span class="op">==</span> <span class="st">"home"</span> <span class="cf">else</span> <span class="st">"Where night-shift workers work"</span>, pad<span class="op">=</span><span class="dv">22</span>)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].legend(loc<span class="op">=</span><span class="st">"lower right"</span>, frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Figure 6A. Change in access time per night-shift commuter (minutes); dashed lines: every headway doubled or halved"</span>)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.95</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_scenarios_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Frequency moves access time; single route cuts barely move the average.</strong> Doubling every headway adds about 23 minutes per commuter at home (20 at work), almost all of it wait: walking barely changes, because people keep their stop and simply wait longer. 97% of commuters see their access time grow by half or more. The mirror reference, halving every headway (twice the night trips), saves 11.4 minutes at home and 9.8 at work. Removing B1 OWL or L1 OWL adds under half a minute on average at home, because only about 2% of commuters board either line at the home end. Against the two references: A recovers about half of what doubling all service would (6.0 of 11.4 minutes) with about a quarter of the extra trips (28% against 100%); B goes beyond it (15.6 minutes) but needs 181% more trips; C stays well below it (3.1 minutes).</p>
+</section>
+<section id="service-cuts" class="level2">
+<h2 class="anchored" data-anchor-id="service-cuts">5. Service cuts</h2>
+<section id="doubled-headways" class="level3">
+<h3 class="anchored" data-anchor-id="doubled-headways">Doubled headways</h3>
+<div id="82868b22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:31.890394Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:31.890268Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:32.289088Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:32.288475Z&quot;}}" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>nt <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"02_place"</span>][<span class="st">"tract_bivariate"</span>])[[<span class="st">"tract_geoid"</span>, <span class="st">"geometry"</span>]]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>node_tract <span class="op">=</span> gpd.sjoin(nodes[[<span class="st">"node_id"</span>, <span class="st">"geometry"</span>]], nt, predicate<span class="op">=</span><span class="st">"within"</span>).set_index(<span class="st">"node_id"</span>).tract_geoid</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tract_mean(d, col, w):</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> d.assign(t<span class="op">=</span>d.index.<span class="bu">map</span>(node_tract), v<span class="op">=</span>d[col] <span class="op">*</span> d[w], ww<span class="op">=</span>d[w].where(d[col].notna()))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> x.groupby(<span class="st">"t"</span>)[[<span class="st">"v"</span>, <span class="st">"ww"</span>]].<span class="bu">sum</span>()</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> g.v <span class="op">/</span> g.ww</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tract_map(ax, values, breaks, labels, title, ramp<span class="op">=</span>RAMP):</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> nt.tract_geoid.<span class="bu">map</span>(values)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    has <span class="op">=</span> v.notna()</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    nt[<span class="op">~</span>has].plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">"#e9e8e4"</span>, edgecolor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.35</span>), linewidth<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    nt[has].plot(ax<span class="op">=</span>ax, color<span class="op">=</span>[ramp[i] <span class="cf">for</span> i <span class="kw">in</span> np.digitize(v[has], breaks)], edgecolor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.35</span>), linewidth<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    ax.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>l) <span class="cf">for</span> c, l <span class="kw">in</span> <span class="bu">zip</span>(ramp, labels)], loc<span class="op">=</span><span class="st">"lower right"</span>, frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="bu">cmp</span>[(<span class="st">"headway_x2"</span>, <span class="st">"home"</span>)]</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Access time at least 1.5 × baseline: </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> wshare(d.affected, d.w_total)<span class="sc">:.1f}</span><span class="ss">% of home-end commuters; "</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"mean ratio </span><span class="sc">{</span>wmean(d.access_min <span class="op">/</span> d.access_min_b, d.w_total)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">8.5</span>))</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>tract_map(ax, tract_mean(d, <span class="st">"d_access_min"</span>, <span class="st">"w_total"</span>), [<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>], [<span class="st">"Under 15 min"</span>, <span class="st">"15–20"</span>, <span class="st">"20–25"</span>, <span class="st">"25–30"</span>, <span class="st">"30 min or more"</span>],</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Figure 6B. Added access time per commuter when headways double (home end)"</span>)</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Access time at least 1.5 × baseline: 97.4% of home-end commuters; mean ratio 1.87</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_scenarios_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Doubling hurts most where waits were already long.</strong> The added time equals the old schedule delay, so commuters on routes that ran every 50–100 minutes lose 25–50 minutes, while those on frequent corridors lose under 15. The largest losses fall in the northwest, the far Northeast and parts of North and West Philadelphia, the same places with the slowest access in step 4.</p>
+</section>
+<section id="removing-b1-owl-or-l1-owl" class="level3">
+<h3 class="anchored" data-anchor-id="removing-b1-owl-or-l1-owl">Removing B1 OWL or L1 OWL</h3>
+<div id="fca0bc96" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:32.290842Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:32.290711Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:32.844819Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:32.844162Z&quot;}}" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="fl">7.5</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, n <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>]):</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> <span class="bu">cmp</span>[(n, <span class="st">"home"</span>)]</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    share <span class="op">=</span> d.assign(a<span class="op">=</span>d.affected <span class="op">*</span> d.w_total).assign(t<span class="op">=</span>d.index.<span class="bu">map</span>(node_tract)).groupby(<span class="st">"t"</span>)[[<span class="st">"a"</span>, <span class="st">"w_total"</span>]].<span class="bu">sum</span>()</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    tract_map(ax, <span class="dv">100</span> <span class="op">*</span> share.a <span class="op">/</span> share.w_total, [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">25</span>], [<span class="st">"Under 1%"</span>, <span class="st">"1–5%"</span>, <span class="st">"5–10%"</span>, <span class="st">"10–25%"</span>, <span class="st">"25</span><span class="sc">% o</span><span class="st">r more"</span>],</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"</span><span class="sc">{</span>LABEL[n]<span class="sc">}</span><span class="ss">: % of the tract's night-shift commuters affected"</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Figure 6C. Share of all night-shift commuters living in each tract whose night route is removed</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>             <span class="st">"and whose walk + wait rises by 10 min or more (home end)"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.93</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_scenarios_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="33708c24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:32.846892Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:32.846791Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:32.870486Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:32.869926Z&quot;}}" data-execution_count="9">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>]:</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        d, w <span class="op">=</span> <span class="bu">cmp</span>[(n, e)], MAIN_W[e]</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        riders <span class="op">=</span> d.route_short_name_b.isin(SPEC[n][<span class="st">"drop_routes"</span>])</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> d[riders]</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"scenario"</span>: n, <span class="st">"end"</span>: e, <span class="st">"riders"</span>: r[w].<span class="bu">sum</span>(), <span class="st">"riders_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(riders, d[w]),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"mean_added_min"</span>: wmean(r.d_access_min, r[w]), <span class="st">"added_10_min_or_more"</span>: (r[w] <span class="op">*</span> (r.d_access_min <span class="op">&gt;=</span> <span class="dv">10</span>)).<span class="bu">sum</span>(),</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"lost_service"</span>: (r[w] <span class="op">*</span> r.lost_service).<span class="bu">sum</span>(), <span class="st">"new_route_top"</span>: r.route_short_name.value_counts().index[<span class="dv">0</span>]})</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">scenario</th>
+<th data-quarto-table-cell-role="th">end</th>
+<th data-quarto-table-cell-role="th">riders</th>
+<th data-quarto-table-cell-role="th">riders_%</th>
+<th data-quarto-table-cell-role="th">mean_added_min</th>
+<th data-quarto-table-cell-role="th">added_10_min_or_more</th>
+<th data-quarto-table-cell-role="th">lost_service</th>
+<th data-quarto-table-cell-role="th">new_route_top</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>no_b1_owl</td>
+<td>home</td>
+<td>976.9</td>
+<td>1.8</td>
+<td>26.2</td>
+<td>786.8</td>
+<td>0.0</td>
+<td>68</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>no_b1_owl</td>
+<td>work</td>
+<td>3408.0</td>
+<td>7.2</td>
+<td>18.5</td>
+<td>2068.7</td>
+<td>0.2</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>no_l1_owl</td>
+<td>home</td>
+<td>1023.7</td>
+<td>1.9</td>
+<td>18.1</td>
+<td>675.6</td>
+<td>0.0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>no_l1_owl</td>
+<td>work</td>
+<td>2487.6</td>
+<td>5.2</td>
+<td>10.1</td>
+<td>501.9</td>
+<td>0.0</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Connectivity (step 4b classes): share of night-shift OD flows inside the city by class, per scenario.</p>
+<div id="9df7544f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:32.871913Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:32.871787Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:32.876927Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:32.876511Z&quot;}}" data-execution_count="10">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cc <span class="op">=</span> pd.DataFrame(conn).T.reindex(columns<span class="op">=</span><span class="bu">list</span>(<span class="st">"ABCDE"</span>)).mul(<span class="dv">100</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>cc.columns <span class="op">=</span> [<span class="ss">f"</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>v<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> k, v <span class="kw">in</span> odm.CLASSES.items()]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>cc.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">A: Chosen route reaches work</th>
+<th data-quarto-table-cell-role="th">B: Another nearby route reaches work</th>
+<th data-quarto-table-cell-role="th">C: One transfer</th>
+<th data-quarto-table-cell-role="th">D: Not connected</th>
+<th data-quarto-table-cell-role="th">E: No night stop at an end</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">baseline</th>
+<td>13.07</td>
+<td>3.46</td>
+<td>52.67</td>
+<td>26.73</td>
+<td>4.08</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">headway_x2</th>
+<td>13.06</td>
+<td>3.47</td>
+<td>52.67</td>
+<td>26.73</td>
+<td>4.08</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">headway_half</th>
+<td>13.07</td>
+<td>3.46</td>
+<td>52.67</td>
+<td>26.73</td>
+<td>4.08</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">no_b1_owl</th>
+<td>13.11</td>
+<td>3.28</td>
+<td>50.55</td>
+<td>28.99</td>
+<td>4.08</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">no_l1_owl</th>
+<td>13.06</td>
+<td>3.33</td>
+<td>50.47</td>
+<td>29.07</td>
+<td>4.08</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">improve_tiers</th>
+<td>12.80</td>
+<td>3.73</td>
+<td>52.67</td>
+<td>26.73</td>
+<td>4.08</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">improve_cap15</th>
+<td>12.46</td>
+<td>4.07</td>
+<td>52.67</td>
+<td>26.73</td>
+<td>4.08</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">improve_top10</th>
+<td>13.26</td>
+<td>3.27</td>
+<td>52.67</td>
+<td>26.73</td>
+<td>4.08</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>Route cuts hit few people, but hit them hard, and break connections.</strong> B1 OWL riders at the home end (about 1,000 commuters) lose 26 minutes on average and L1 OWL riders 18 minutes; at the work end B1 OWL carries 7% of workers, who lose 19 minutes. Almost no one loses service outright, because other night routes are still within reach; they are slower, not absent. The affected tracts line Broad Street (B1) and the Market–Frankford corridor (L1): these lines run far more often than the buses around them, so there is no equally frequent fallback. Connectivity shows the wider cost: without either line, about 2 points of night OD flows move from “one transfer” to “not connected”, because the two OWL lines are the main transfer links between the bus routes.</p>
+</section>
+</section>
+<section id="improvements" class="level2">
+<h2 class="anchored" data-anchor-id="improvements">6. Improvements</h2>
+<p>The three improvement options side by side. Extra trips = night trips added across all route × direction pairs between midnight and 5 am (each pair counted at its busiest stop).</p>
+<div id="689a6d45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:32.878552Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:32.878451Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:32.903544Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:32.902970Z&quot;}}" data-execution_count="11">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>base_trips <span class="op">=</span> scenarios.night_trips(tables[<span class="st">"baseline"</span>])</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> IMPROVE <span class="op">+</span> [<span class="st">"headway_half"</span>]:</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> {<span class="st">"option"</span>: LABEL[n] <span class="op">+</span> (<span class="st">" (reference)"</span> <span class="cf">if</span> n <span class="op">==</span> <span class="st">"headway_half"</span> <span class="cf">else</span> <span class="st">""</span>), <span class="st">"extra_night_trips"</span>: scenarios.night_trips(tables[n]) <span class="op">-</span> base_trips}</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">"extra_%"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> row[<span class="st">"extra_night_trips"</span>] <span class="op">/</span> base_trips</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>        d, w <span class="op">=</span> <span class="bu">cmp</span>[(n, e)], MAIN_W[e]</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>        row[<span class="ss">f"</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">_mean_saving_min"</span>] <span class="op">=</span> <span class="op">-</span>wmean(d.d_access_min, d[w])</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        row[<span class="ss">f"</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">_saving_10_min_or_more"</span>] <span class="op">=</span> (d[w] <span class="op">*</span> d.affected).<span class="bu">sum</span>()</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>        row[<span class="ss">f"</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">_saving_10_min_or_more_%"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> wshare(d.affected, d[w])</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">"home_saving_per_100_extra_trips_min"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> row[<span class="st">"home_mean_saving_min"</span>] <span class="op">/</span> row[<span class="st">"extra_night_trips"</span>]</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    rows.append(row)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>improve <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"option"</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>improve.<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">extra_night_trips</th>
+<th data-quarto-table-cell-role="th">extra_%</th>
+<th data-quarto-table-cell-role="th">home_mean_saving_min</th>
+<th data-quarto-table-cell-role="th">home_saving_10_min_or_more</th>
+<th data-quarto-table-cell-role="th">home_saving_10_min_or_more_%</th>
+<th data-quarto-table-cell-role="th">work_mean_saving_min</th>
+<th data-quarto-table-cell-role="th">work_saving_10_min_or_more</th>
+<th data-quarto-table-cell-role="th">work_saving_10_min_or_more_%</th>
+<th data-quarto-table-cell-role="th">home_saving_per_100_extra_trips_min</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">option</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30/60-min tiers</th>
+<td>216.0</td>
+<td>27.8</td>
+<td>6.0</td>
+<td>16253.7</td>
+<td>30.2</td>
+<td>4.3</td>
+<td>9554.7</td>
+<td>20.1</td>
+<td>2.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Cap 15 min</th>
+<td>1409.0</td>
+<td>181.3</td>
+<td>15.6</td>
+<td>30062.3</td>
+<td>55.8</td>
+<td>12.5</td>
+<td>18724.8</td>
+<td>39.5</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Top 10 routes doubled</th>
+<td>204.0</td>
+<td>26.3</td>
+<td>3.1</td>
+<td>8089.2</td>
+<td>15.0</td>
+<td>4.1</td>
+<td>4086.2</td>
+<td>8.6</td>
+<td>1.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All headways halved (reference)</th>
+<td>777.0</td>
+<td>100.0</td>
+<td>11.4</td>
+<td>26297.2</td>
+<td>48.8</td>
+<td>9.8</td>
+<td>14260.6</td>
+<td>30.1</td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="25628750" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:32.905108Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:32.904986Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:33.753303Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:33.752723Z&quot;}}" data-execution_count="12">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="fl">6.5</span>))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, n <span class="kw">in</span> <span class="bu">zip</span>(axs, IMPROVE):</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> <span class="bu">cmp</span>[(n, <span class="st">"home"</span>)]</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    tract_map(ax, <span class="op">-</span>tract_mean(d, <span class="st">"d_access_min"</span>, <span class="st">"w_total"</span>), [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>], [<span class="st">"Under 2 min"</span>, <span class="st">"2–5"</span>, <span class="st">"5–10"</span>, <span class="st">"10–20"</span>, <span class="st">"20 min or more"</span>],</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"</span><span class="sc">{</span>LABEL[n]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Figure 6D. Access time saved per commuter under the three improvement options (home end)"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.95</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_scenarios_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>The three options differ in where and how much they help.</strong> - <strong>30/60-min tiers</strong> brings every route to at least half-hourly service, or hourly for the slowest: 216 extra trips (+28%) save 6.0 minutes per commuter at home (4.3 at work), and 30% of home-end commuters save 10 minutes or more. Gains are spread across the city and are largest where routes ran every 40–60 minutes, such as the island southwest of City Hall from step 4. Per extra trip it saves the most of the three options. - <strong>Cap 15 min</strong> makes the wait small everywhere: 56% of home-end commuters save 10 minutes or more, most in the northwest, far Northeast and North Philadelphia, but it needs almost three times today’s night trips (+181%). - <strong>Top 10 routes doubled</strong> helps the Northeast and the Broad and Market corridors (3.1 minutes at home, 4.1 at work) for 26% more trips. These routes are already among the most frequent, so each added trip saves less than under the tiers.</p>
+</section>
+<section id="walking-and-lighting-under-the-scenarios" class="level2">
+<h2 class="anchored" data-anchor-id="walking-and-lighting-under-the-scenarios">7. Walking and lighting under the scenarios</h2>
+<p>Safety changes per scenario are in the summary table (section 4, <code>safety_affected_%</code>). For the route cuts, block flows (step 5b) are recomputed to find blocks where night walking rises and that are poorly lit.</p>
+<div id="425cd6ee" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:33.755645Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:33.755536Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:32:35.533990Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:32:35.533466Z&quot;}}" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>blocks <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"05b_corridors"</span>][<span class="st">"blocks"</span>])</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>walked <span class="op">=</span> <span class="bu">set</span>().union(<span class="op">*</span>(runs[n][e][<span class="dv">2</span>].index <span class="cf">for</span> n <span class="kw">in</span> [<span class="st">"baseline"</span>, <span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>] <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>match <span class="op">=</span> corridors.match_to_blocks(edges[edges.edge_id.isin(walked)], blocks)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> block_total(name):</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> pd.concat([runs[name][<span class="st">"home"</span>][<span class="dv">2</span>].w_total, runs[name][<span class="st">"work"</span>][<span class="dv">2</span>].w_pums], axis<span class="op">=</span><span class="dv">1</span>).fillna(<span class="dv">0</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).to_frame(<span class="st">"total"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> corridors.block_flows(f, edges, match, blocks).total</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>bt <span class="op">=</span> {n: block_total(n) <span class="cf">for</span> n <span class="kw">in</span> [<span class="st">"baseline"</span>, <span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>]}</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>nbh <span class="op">=</span> gpd.read_file(config.RAW <span class="op">/</span> <span class="st">"neighborhoods"</span> <span class="op">/</span> <span class="st">"philadelphia-neighborhoods.geojson"</span>).to_crs(config.CRS)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>]:</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>    ch <span class="op">=</span> (bt[n].reindex(blocks.block_id, fill_value<span class="op">=</span><span class="dv">0</span>) <span class="op">-</span> bt[<span class="st">"baseline"</span>].reindex(blocks.block_id, fill_value<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> blocks.assign(added<span class="op">=</span>ch.to_numpy())</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> x[(x.added <span class="op">&gt;=</span> <span class="dv">5</span>) <span class="op">&amp;</span> x.poorly_lit]</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>    x[<span class="st">"neighbourhood"</span>] <span class="op">=</span> gpd.sjoin(gpd.GeoDataFrame(geometry<span class="op">=</span>x.geometry.interpolate(<span class="fl">0.5</span>, normalized<span class="op">=</span><span class="va">True</span>)), nbh[[<span class="st">"MAPNAME"</span>, <span class="st">"geometry"</span>]],</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>                                   predicate<span class="op">=</span><span class="st">"within"</span>).MAPNAME.groupby(level<span class="op">=</span><span class="dv">0</span>).first()</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(x)<span class="sc">}</span><span class="ss"> poorly lit blocks gain 5 or more night walkers"</span>)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>    rows.append(x.assign(scenario<span class="op">=</span>n)[[<span class="st">"scenario"</span>, <span class="st">"neighbourhood"</span>, <span class="st">"name"</span>, <span class="st">"added"</span>, <span class="st">"density_per_100m"</span>]])</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>pd.concat(rows).sort_values(<span class="st">"added"</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">10</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>no_b1_owl: 0 poorly lit blocks gain 5 or more night walkers
+no_l1_owl: 0 poorly lit blocks gain 5 or more night walkers</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">scenario</th>
+<th data-quarto-table-cell-role="th">neighbourhood</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">added</th>
+<th data-quarto-table-cell-role="th">density_per_100m</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>Lighting barely changes under any scenario.</strong> Fewer than 1% of commuters gain 100 m of poorly lit walking or a newly poorly lit stop, and no poorly lit block gains five or more night walkers when B1 OWL or L1 OWL is removed: riders who switch move to nearby stops on the same lit main streets. The cost of a cut is time, not darkness.</p>
+</section>
+<section id="cutting-cost-while-keeping-access" class="level2">
+<h2 class="anchored" data-anchor-id="cutting-cost-while-keeping-access">8. Cutting cost while keeping access</h2>
+<p>Night service is spread very unevenly: some routes carry hundreds of night-shift commuters per trip, others almost none. This section asks how many night trips could be saved with little loss of access, and whether the same budget could buy better access. - <strong>Drop no-rider routes:</strong> drop the routes that no night-shift commuter in the city chooses at baseline. - <strong>Least-loss cuts (10% and 20%):</strong> drop each route on its own, measure the added access minutes summed over all commuters (home <code>w_total</code> + work <code>w_pums</code>), divide by the night trips saved, and drop routes from the cheapest up until 10% and 20% of night trips are saved. Routes whose removal leaves anyone without a night stop are never dropped. - <strong>Cuts reallocated (same budget):</strong> spend the trips saved by the 10% least-loss cuts on the slowest route directions still running, moving each to the next tier (over 60 min -&gt; 60, over 30 min -&gt; 30), in order of riders helped per added trip, until the saved trips are used up.</p>
+<p>Riders outside the city (some routes mainly serve the suburbs) are not in the model, so the cost of dropping suburban routes is understated.</p>
+<div id="38465e66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:32:35.535970Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:32:35.535789Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:33:50.921782Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:33:50.919292Z&quot;}}" data-execution_count="14">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>base_trips <span class="op">=</span> scenarios.night_trips(stop_routes)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>base_res <span class="op">=</span> {e: runs[<span class="st">"baseline"</span>][e][<span class="dv">0</span>] <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]}</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>riders <span class="op">=</span> pd.concat([base_res[e].groupby(<span class="st">"route_short_name"</span>)[MAIN_W[e]].<span class="bu">sum</span>() <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]], axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> <span class="bu">sorted</span>(stop_routes.route_short_name.unique()):</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    sr <span class="op">=</span> scenarios.apply_scenario(stop_routes, drop_routes<span class="op">=</span>[r])</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> lost <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        d, w <span class="op">=</span> demand[e][<span class="dv">0</span>], MAIN_W[e]</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        ch <span class="op">=</span> access.run_access(net, d.index, sr, owl_stops, base_cands[e])[<span class="dv">0</span>].set_index(<span class="st">"node_id"</span>)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>        b <span class="op">=</span> base_res[e]</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>        both <span class="op">=</span> <span class="op">~</span>ch.no_service <span class="op">&amp;</span> <span class="op">~</span>b.no_service</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>        dd <span class="op">=</span> (ch.access_min <span class="op">-</span> b.access_min).where(<span class="op">~</span>(ch.fallback <span class="op">&amp;</span> (ch.access_min <span class="op">&lt;</span> b.access_min)), <span class="dv">0</span>)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">+=</span> (dd <span class="op">*</span> d[w])[both].<span class="bu">sum</span>()</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>        lost <span class="op">+=</span> d[w][ch.no_service <span class="op">&amp;</span> <span class="op">~</span>b.no_service].<span class="bu">sum</span>()</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"route"</span>: r, <span class="st">"riders"</span>: riders.get(r, <span class="dv">0</span>), <span class="st">"trips_saved"</span>: base_trips <span class="op">-</span> scenarios.night_trips(sr),</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"person_min_added"</span>: loss, <span class="st">"lost_service"</span>: lost})</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>rank <span class="op">=</span> pd.DataFrame(rows).assign(min_per_trip_saved<span class="op">=</span><span class="kw">lambda</span> x: x.person_min_added <span class="op">/</span> x.trips_saved)</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>rank <span class="op">=</span> rank.sort_values([<span class="st">"lost_service"</span>, <span class="st">"min_per_trip_saved"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(rank)<span class="sc">}</span><span class="ss"> routes, </span><span class="sc">{</span>base_trips<span class="sc">:.0f}</span><span class="ss"> night trips; routes that would leave someone without a night stop: </span><span class="sc">{</span>(rank.lost_service <span class="op">&gt;</span> <span class="dv">0</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>rank.<span class="bu">round</span>(<span class="dv">1</span>).head(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>65 routes, 777 night trips; routes that would leave someone without a night stop: 19</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">route</th>
+<th data-quarto-table-cell-role="th">riders</th>
+<th data-quarto-table-cell-role="th">trips_saved</th>
+<th data-quarto-table-cell-role="th">person_min_added</th>
+<th data-quarto-table-cell-role="th">lost_service</th>
+<th data-quarto-table-cell-role="th">min_per_trip_saved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>104</td>
+<td>0.0</td>
+<td>4.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>109</td>
+<td>0.0</td>
+<td>11.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>115</td>
+<td>0.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>24</td>
+<td>461.3</td>
+<td>6.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>7</td>
+<td>198.2</td>
+<td>6.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>76</td>
+<td>0.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>D1</td>
+<td>0.0</td>
+<td>7.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>D2</td>
+<td>0.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>M1</td>
+<td>0.0</td>
+<td>5.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>T2</td>
+<td>262.6</td>
+<td>4.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>T4</td>
+<td>64.6</td>
+<td>10.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>75</td>
+<td>28.5</td>
+<td>3.0</td>
+<td>2.7</td>
+<td>0.0</td>
+<td>0.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>46</td>
+<td>284.7</td>
+<td>3.0</td>
+<td>25.0</td>
+<td>0.0</td>
+<td>8.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>5</td>
+<td>203.4</td>
+<td>3.0</td>
+<td>26.4</td>
+<td>0.0</td>
+<td>8.8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>53</td>
+<td>200.4</td>
+<td>7.0</td>
+<td>69.1</td>
+<td>0.0</td>
+<td>9.9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="981a9c90" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:33:50.926119Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:33:50.925981Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:34:14.384409Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:34:14.383729Z&quot;}}" data-execution_count="15">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>zero <span class="op">=</span> rank.route[rank.riders <span class="op">==</span> <span class="dv">0</span>].tolist()</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>ok <span class="op">=</span> rank[rank.lost_service <span class="op">==</span> <span class="dv">0</span>]</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pick <span class="op">=</span> {t: ok.route[: <span class="bu">int</span>((ok.trips_saved.cumsum() <span class="op">&lt;</span> t <span class="op">*</span> base_trips).<span class="bu">sum</span>()) <span class="op">+</span> <span class="dv">1</span>].tolist() <span class="cf">for</span> t <span class="kw">in</span> config.TRIM_TARGETS}</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Cuts reallocated: upgrade the slowest route directions with the trips the 10% least-loss cuts save</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>keep <span class="op">=</span> scenarios.apply_scenario(stop_routes, drop_routes<span class="op">=</span>pick[config.REALLOC_FROM])</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> base_trips <span class="op">-</span> scenarios.night_trips(keep)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>rd <span class="op">=</span> keep.groupby([<span class="st">"route_short_name"</span>, <span class="st">"direction_id"</span>]).headway_min.<span class="bu">min</span>().rename(<span class="st">"headway"</span>).reset_index()</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>rd_riders <span class="op">=</span> pd.concat([base_res[e].groupby([<span class="st">"route_short_name"</span>, <span class="st">"direction_id"</span>])[MAIN_W[e]].<span class="bu">sum</span>() <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]], axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>rd[<span class="st">"riders"</span>] <span class="op">=</span> [rd_riders.get((r, k), <span class="dv">0</span>) <span class="cf">for</span> r, k <span class="kw">in</span> <span class="bu">zip</span>(rd.route_short_name, rd.direction_id)]</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>rd[<span class="st">"new"</span>] <span class="op">=</span> np.select([rd.headway <span class="op">&gt;</span> <span class="dv">60</span>, rd.headway <span class="op">&gt;</span> <span class="dv">30</span>], [<span class="dv">60</span>, <span class="dv">30</span>], np.nan)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>rd <span class="op">=</span> rd.dropna(subset<span class="op">=</span>[<span class="st">"new"</span>])</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>rd[<span class="st">"cost"</span>] <span class="op">=</span> config.NIGHT_WINDOW_MIN <span class="op">/</span> rd.new <span class="op">-</span> config.NIGHT_WINDOW_MIN <span class="op">/</span> rd.headway</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>rd[<span class="st">"value"</span>] <span class="op">=</span> rd.riders <span class="op">*</span> <span class="fl">0.5</span> <span class="op">*</span> (rd.headway <span class="op">-</span> rd.new) <span class="op">/</span> rd.cost</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>rd <span class="op">=</span> rd.sort_values(<span class="st">"value"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>up <span class="op">=</span> rd[rd.cost.cumsum() <span class="op">&lt;=</span> budget]</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>upgrade <span class="op">=</span> {(r, k): v <span class="cf">for</span> r, k, v <span class="kw">in</span> <span class="bu">zip</span>(up.route_short_name, up.direction_id, up.new)}</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>EFF <span class="op">=</span> {<span class="st">"trim_zero"</span>: {<span class="st">"drop_routes"</span>: zero},</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>       <span class="op">**</span>{<span class="ss">f"trim_greedy</span><span class="sc">{</span><span class="bu">int</span>(<span class="dv">100</span> <span class="op">*</span> t)<span class="sc">}</span><span class="ss">"</span>: {<span class="st">"drop_routes"</span>: pick[t]} <span class="cf">for</span> t <span class="kw">in</span> config.TRIM_TARGETS},</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>       <span class="st">"realloc10"</span>: {<span class="st">"drop_routes"</span>: pick[config.REALLOC_FROM], <span class="st">"headway_upgrade"</span>: upgrade}}</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>LABEL.update({<span class="st">"trim_zero"</span>: <span class="st">"Drop no-rider routes"</span>, <span class="st">"trim_greedy10"</span>: <span class="st">"Least-loss cuts 10%"</span>,</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>              <span class="st">"trim_greedy20"</span>: <span class="st">"Least-loss cuts 20%"</span>, <span class="st">"realloc10"</span>: <span class="st">"Cuts reallocated"</span>})</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>SPEC.update(EFF)</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, kw <span class="kw">in</span> EFF.items():</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a>    sr <span class="op">=</span> scenarios.apply_scenario(stop_routes, <span class="op">**</span>kw)</span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>    tables[name] <span class="op">=</span> sr</span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>    runs[name] <span class="op">=</span> scenarios.run_scenario(net, sr, demand, owl_stops, edges, el, sl, snodes, base_cands)</span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>    res_h, cand_h, _ <span class="op">=</span> runs[name][<span class="st">"home"</span>]</span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> odm.od_connectivity(od_flows, res_h.reset_index()[[<span class="st">"node_id"</span>, <span class="st">"route_short_name"</span>]], cand_h, runs[name][<span class="st">"work"</span>][<span class="dv">1</span>], lookup,</span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>                            odm.route_adjacency(sr, owl_stops))</span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>    conn[name] <span class="op">=</span> f.groupby(<span class="st">"category"</span>).flow.<span class="bu">sum</span>() <span class="op">/</span> f.flow.<span class="bu">sum</span>()</span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a>        <span class="bu">cmp</span>[(name, e)] <span class="op">=</span> compare(name, e)</span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Drop no-rider routes drops </span><span class="sc">{</span><span class="bu">len</span>(zero)<span class="sc">}</span><span class="ss"> routes: </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(zero)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="st">"trim_greedy10"</span>, <span class="st">"trim_greedy20"</span>]:</span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>        d, w <span class="op">=</span> <span class="bu">cmp</span>[(n, e)], MAIN_W[e]</span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">: commuters whose nearby stops all lose service and who find a faster stop farther away (counted as 0): "</span></span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> wshare(d.fallback_gain, d[w])<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> config.TRIM_TARGETS:</span>
+<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Least-loss cuts </span><span class="sc">{</span>t<span class="sc">:.0%}</span><span class="ss"> drop </span><span class="sc">{</span><span class="bu">len</span>(pick[t])<span class="sc">}</span><span class="ss"> routes: </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(pick[t])<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cuts reallocated spends </span><span class="sc">{</span>budget<span class="sc">:.0f}</span><span class="ss"> trips on </span><span class="sc">{</span><span class="bu">len</span>(upgrade)<span class="sc">}</span><span class="ss"> route directions: "</span></span>
+<span id="cb21-44"><a href="#cb21-44" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(<span class="ss">f'</span><span class="sc">{</span>r<span class="sc">}</span><span class="ss"> dir </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>v<span class="sc">:.0f}</span><span class="ss"> min'</span> <span class="cf">for</span> (r, k), v <span class="kw">in</span> upgrade.items())<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Drop no-rider routes drops 7 routes: 104, 109, 115, 76, D1, D2, M1
+trim_greedy10 home: commuters whose nearby stops all lose service and who find a faster stop farther away (counted as 0): 2.1%
+trim_greedy10 work: commuters whose nearby stops all lose service and who find a faster stop farther away (counted as 0): 1.1%
+trim_greedy20 home: commuters whose nearby stops all lose service and who find a faster stop farther away (counted as 0): 6.2%
+trim_greedy20 work: commuters whose nearby stops all lose service and who find a faster stop farther away (counted as 0): 2.5%
+Least-loss cuts 10% drop 15 routes: 104, 109, 115, 24, 7, 76, D1, D2, M1, T2, T4, 75, 46, 5, 53
+Least-loss cuts 20% drop 24 routes: 104, 109, 115, 24, 7, 76, D1, D2, M1, T2, T4, 75, 46, 5, 53, 31, 113, 41, 43, T3, 4, 21, K, 55
+Cuts reallocated spends 78 trips on 27 route directions: 67 dir 1 -&gt; 60 min, 58 dir 1 -&gt; 30 min, 67 dir 0 -&gt; 60 min, 16 dir 1 -&gt; 60 min, 20 dir 0 -&gt; 30 min, 70 dir 0 -&gt; 30 min, 41 dir 1 -&gt; 60 min, 71 dir 1 -&gt; 60 min, 56 dir 1 -&gt; 30 min, 31 dir 1 -&gt; 60 min, 59 dir 1 -&gt; 60 min, 2 dir 1 -&gt; 30 min, 4 dir 1 -&gt; 60 min, 43 dir 1 -&gt; 60 min, 65 dir 1 -&gt; 30 min, 40 dir 1 -&gt; 30 min, 18 dir 0 -&gt; 30 min, 25 dir 0 -&gt; 30 min, 18 dir 1 -&gt; 30 min, 33 dir 0 -&gt; 30 min, 79 dir 0 -&gt; 30 min, 25 dir 1 -&gt; 30 min, 54 dir 0 -&gt; 30 min, 56 dir 0 -&gt; 30 min, 108 dir 1 -&gt; 30 min, 6 dir 0 -&gt; 30 min, 3 dir 1 -&gt; 30 min</code></pre>
+</div>
+</div>
+<div id="edf68c7a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:34:14.386068Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:34:14.385970Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:34:14.443935Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:34:14.443449Z&quot;}}" data-execution_count="16">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>COST <span class="op">=</span> [<span class="st">"headway_x2"</span>, <span class="st">"no_b1_owl"</span>, <span class="st">"no_l1_owl"</span>, <span class="st">"trim_zero"</span>, <span class="st">"trim_greedy10"</span>, <span class="st">"trim_greedy20"</span>, <span class="st">"realloc10"</span>, <span class="st">"improve_top10"</span>,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>        <span class="st">"improve_tiers"</span>, <span class="st">"headway_half"</span>, <span class="st">"improve_cap15"</span>]</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> COST:</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> {<span class="st">"scenario"</span>: LABEL[n], <span class="st">"trips_change_%"</span>: <span class="dv">100</span> <span class="op">*</span> (scenarios.night_trips(tables[n]) <span class="op">-</span> base_trips) <span class="op">/</span> base_trips}</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> e <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>        d, w <span class="op">=</span> <span class="bu">cmp</span>[(n, e)], MAIN_W[e]</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        row[<span class="ss">f"</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">_d_access_min"</span>] <span class="op">=</span> wmean(d.d_access_min, d[w])</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>        row[<span class="ss">f"</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">_worse_10_%"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> wshare(d.worse_10, d[w])</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>        row[<span class="ss">f"</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">_better_10_%"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> wshare(d.better_10, d[w])</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">"not_connected_%"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> conn[n].get(<span class="st">"D"</span>, <span class="dv">0</span>)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    rows.append(row)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>cost <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"scenario"</span>)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>cost.<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">trips_change_%</th>
+<th data-quarto-table-cell-role="th">home_d_access_min</th>
+<th data-quarto-table-cell-role="th">home_worse_10_%</th>
+<th data-quarto-table-cell-role="th">home_better_10_%</th>
+<th data-quarto-table-cell-role="th">work_d_access_min</th>
+<th data-quarto-table-cell-role="th">work_worse_10_%</th>
+<th data-quarto-table-cell-role="th">work_better_10_%</th>
+<th data-quarto-table-cell-role="th">not_connected_%</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">scenario</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Headways doubled</th>
+<td>-50.0</td>
+<td>22.9</td>
+<td>94.2</td>
+<td>0.0</td>
+<td>19.7</td>
+<td>83.1</td>
+<td>0.0</td>
+<td>26.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">No B1 OWL</th>
+<td>-5.9</td>
+<td>0.5</td>
+<td>1.5</td>
+<td>0.0</td>
+<td>1.4</td>
+<td>4.4</td>
+<td>0.0</td>
+<td>29.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No L1 OWL</th>
+<td>-5.0</td>
+<td>0.4</td>
+<td>1.3</td>
+<td>0.0</td>
+<td>0.6</td>
+<td>1.1</td>
+<td>0.0</td>
+<td>29.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Drop no-rider routes</th>
+<td>-4.6</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>26.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Least-loss cuts 10%</th>
+<td>-10.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>26.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Least-loss cuts 20%</th>
+<td>-20.3</td>
+<td>0.1</td>
+<td>0.3</td>
+<td>0.0</td>
+<td>0.1</td>
+<td>0.2</td>
+<td>0.0</td>
+<td>27.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Cuts reallocated</th>
+<td>-0.4</td>
+<td>-5.3</td>
+<td>0.0</td>
+<td>26.2</td>
+<td>-3.3</td>
+<td>0.0</td>
+<td>15.4</td>
+<td>26.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Top 10 routes doubled</th>
+<td>26.3</td>
+<td>-3.1</td>
+<td>0.0</td>
+<td>15.0</td>
+<td>-4.1</td>
+<td>0.0</td>
+<td>8.6</td>
+<td>26.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30/60-min tiers</th>
+<td>27.8</td>
+<td>-6.0</td>
+<td>0.0</td>
+<td>30.2</td>
+<td>-4.3</td>
+<td>0.0</td>
+<td>20.1</td>
+<td>26.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All headways halved</th>
+<td>100.0</td>
+<td>-11.4</td>
+<td>0.0</td>
+<td>48.8</td>
+<td>-9.8</td>
+<td>0.0</td>
+<td>30.1</td>
+<td>26.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Cap 15 min</th>
+<td>181.3</td>
+<td>-15.6</td>
+<td>0.0</td>
+<td>55.8</td>
+<td>-12.5</td>
+<td>0.0</td>
+<td>39.5</td>
+<td>26.7</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>Figure 6F.</strong> Night trips against access time: every scenario’s change in night trips (x) and in mean access time per home-end commuter (y). Points below the dashed line through the baseline and the two “every headway” references do better than scaling all service up or down evenly.</p>
+<div id="f822ebea" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:34:14.445710Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:34:14.445587Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:34:14.678486Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:34:14.677745Z&quot;}}" data-execution_count="17">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>GROUP <span class="op">=</span> {<span class="st">"headway_x2"</span>: <span class="st">"ref"</span>, <span class="st">"headway_half"</span>: <span class="st">"ref"</span>, <span class="st">"no_b1_owl"</span>: <span class="st">"cut"</span>, <span class="st">"no_l1_owl"</span>: <span class="st">"cut"</span>, <span class="st">"improve_tiers"</span>: <span class="st">"improve"</span>,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>         <span class="st">"improve_cap15"</span>: <span class="st">"improve"</span>, <span class="st">"improve_top10"</span>: <span class="st">"improve"</span>, <span class="st">"trim_zero"</span>: <span class="st">"cost"</span>, <span class="st">"trim_greedy10"</span>: <span class="st">"cost"</span>,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>         <span class="st">"trim_greedy20"</span>: <span class="st">"cost"</span>, <span class="st">"realloc10"</span>: <span class="st">"cost"</span>}</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>GC <span class="op">=</span> {<span class="st">"ref"</span>: (<span class="st">"#6f6e69"</span>, <span class="st">"Every headway doubled / halved"</span>), <span class="st">"cut"</span>: (<span class="st">"#eb6834"</span>, <span class="st">"Route cuts"</span>),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"improve"</span>: (<span class="st">"#2a78d6"</span>, <span class="st">"Improvements"</span>), <span class="st">"cost"</span>: (<span class="st">"#c43d8f"</span>, <span class="st">"Cost-saving and reallocation"</span>)}</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>CROWD <span class="op">=</span> {<span class="st">"trim_greedy20"</span>: (<span class="dv">150</span>, <span class="dv">30</span>), <span class="st">"trim_greedy10"</span>: (<span class="dv">140</span>, <span class="dv">55</span>), <span class="st">"trim_zero"</span>: (<span class="dv">130</span>, <span class="dv">80</span>), <span class="st">"no_l1_owl"</span>: (<span class="dv">120</span>, <span class="dv">105</span>), <span class="st">"no_b1_owl"</span>: (<span class="dv">110</span>, <span class="dv">130</span>),</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>         <span class="st">"realloc10"</span>: (<span class="op">-</span><span class="dv">8</span>, <span class="op">-</span><span class="dv">14</span>)}</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">6.5</span>))</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> cost[<span class="st">"trips_change_%"</span>]<span class="op">;</span> y <span class="op">=</span> cost[<span class="st">"home_d_access_min"</span>]</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>ref <span class="op">=</span> cost.loc[[LABEL[<span class="st">"headway_x2"</span>], LABEL[<span class="st">"headway_half"</span>]]]</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>xs <span class="op">=</span> np.array([ref[<span class="st">"trips_change_%"</span>].iloc[<span class="dv">0</span>], <span class="dv">0</span>, ref[<span class="st">"trips_change_%"</span>].iloc[<span class="dv">1</span>]])</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>ys <span class="op">=</span> np.array([ref[<span class="st">"home_d_access_min"</span>].iloc[<span class="dv">0</span>], <span class="dv">0</span>, ref[<span class="st">"home_d_access_min"</span>].iloc[<span class="dv">1</span>]])</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>ax.plot(xs, ys, color<span class="op">=</span><span class="st">"0.6"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"0.8"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)<span class="op">;</span> ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"0.8"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> COST:</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> GC[GROUP[n]][<span class="dv">0</span>]</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>    xi, yi <span class="op">=</span> x[LABEL[n]], y[LABEL[n]]</span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    ax.scatter(xi, yi, s<span class="op">=</span><span class="dv">60</span>, color<span class="op">=</span>c, zorder<span class="op">=</span><span class="dv">3</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>    off <span class="op">=</span> CROWD.get(n, (<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    ax.annotate(LABEL[n], (xi, yi), xytext<span class="op">=</span>off, textcoords<span class="op">=</span><span class="st">"offset points"</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>, color<span class="op">=</span><span class="st">"0.2"</span>, ha<span class="op">=</span><span class="st">"left"</span> <span class="cf">if</span> off[<span class="dv">0</span>] <span class="op">&gt;=</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"right"</span>,</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>                arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">"-"</span>, color<span class="op">=</span><span class="st">"0.6"</span>, lw<span class="op">=</span><span class="fl">0.7</span>) <span class="cf">if</span> n <span class="kw">in</span> CROWD <span class="cf">else</span> <span class="va">None</span>)</span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="dv">0</span>, <span class="dv">0</span>, s<span class="op">=</span><span class="dv">60</span>, color<span class="op">=</span><span class="st">"0.15"</span>, zorder<span class="op">=</span><span class="dv">3</span>)<span class="op">;</span> ax.annotate(<span class="st">"Baseline"</span>, (<span class="dv">0</span>, <span class="dv">0</span>), xytext<span class="op">=</span>(<span class="dv">6</span>, <span class="op">-</span><span class="dv">12</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Change in night trips, midnight–5 am (%)"</span>)</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Change in mean access time, home end (min)"</span>)</span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>[plt.Line2D([], [], marker<span class="op">=</span><span class="st">"o"</span>, ls<span class="op">=</span><span class="st">""</span>, color<span class="op">=</span>c, label<span class="op">=</span>l) <span class="cf">for</span> c, l <span class="kw">in</span> GC.values()], loc<span class="op">=</span><span class="st">"upper right"</span>, frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Figure 6F. Night trips against access time, every scenario"</span>)</span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_scenarios_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Many night trips can go with almost no loss, and the same budget can buy much better access.</strong>- <strong>Drop no-rider routes:</strong> the 7 routes no night-shift commuter in the city chooses (104, 109, 115, 76, D1, D2, M1) carry 5% of night trips. They mainly serve the suburbs, so their cost falls outside this model.- <strong>Least-loss cuts:</strong> dropping the 15 routes with the least loss per trip saved removes 10% of night trips with no change in mean access and no commuter 10 minutes worse off; at 20% of trips (24 routes) the mean rises by 0.1 minute and 0.3% of home-end commuters lose 10 minutes or more. These routes run rarely and their riders have a nearby alternative that is as good or better. For 2–6% of commuters, the dropped route was the only one at their 3 nearest stops and a faster route lies just beyond: in the model they come out faster, which is counted as no change (see section 2).- <strong>Cuts reallocated:</strong> spending the trips the 10% least-loss cuts save on the slowest well-used route directions keeps the budget flat (−0.4% trips) and saves 5.3 minutes per commuter at home, close to the 30/60-min tiers (6.0 minutes) which needs 28% more trips. All points below the dashed line do better than scaling every route evenly; the reallocation sits furthest below it.- <strong>Route cuts B1 OWL and L1 OWL</strong> save about as many trips as dropping the no-rider routes but cost their riders 18–26 minutes: which routes are cut matters far more than how many trips are cut.</p>
+<div id="492b2e2c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:34:14.680207Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:34:14.680094Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:34:15.553763Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:34:15.553202Z&quot;}}" data-execution_count="18">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="fl">6.5</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, n <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="st">"trim_greedy10"</span>, <span class="st">"trim_greedy20"</span>, <span class="st">"realloc10"</span>]):</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> <span class="bu">cmp</span>[(n, <span class="st">"home"</span>)]</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> tract_mean(d, <span class="st">"d_access_min"</span>, <span class="st">"w_total"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    tract_map(ax, v, [<span class="op">-</span><span class="dv">5</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">5</span>], [<span class="st">"Saves 5 min or more"</span>, <span class="st">"Saves 1–5"</span>, <span class="st">"Within 1 min"</span>, <span class="st">"Adds 1–5"</span>, <span class="st">"Adds 5 min or more"</span>], LABEL[n],</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>              ramp<span class="op">=</span>[<span class="st">"#143c70"</span>, <span class="st">"#5f9be0"</span>, <span class="st">"#e9e8e4"</span>, <span class="st">"#f4a582"</span>, <span class="st">"#c0392b"</span>])</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Figure 6G. Change in access time per commuter under the cost-saving scenarios (home end)"</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.95</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_scenarios_files/figure-html/cell-19-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The least-loss cuts leave almost every tract within a minute of its baseline; the few tracts that lose time at 20% lie along the dropped routes in Northwest and Southwest Philadelphia. The reallocation spreads its gains widely, most of all in the Northeast, the northwest and parts of North and South Philadelphia, where the upgraded routes ran every 40 minutes or less often.</p>
+</section>
+<section id="save" class="level2">
+<h2 class="anchored" data-anchor-id="save">9. Save</h2>
+<div id="5d4b3a69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-29T03:34:15.555945Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-29T03:34:15.555821Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-29T03:34:19.107212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-29T03:34:19.106616Z&quot;}}" data-execution_count="19">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> pd.concat([d.assign(scenario<span class="op">=</span>n, end<span class="op">=</span>e) <span class="cf">for</span> (n, e), d <span class="kw">in</span> <span class="bu">cmp</span>.items()]).reset_index()</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>keep <span class="op">=</span> [<span class="st">"scenario"</span>, <span class="st">"end"</span>, <span class="st">"node_id"</span>] <span class="op">+</span> HOME_W <span class="op">+</span> WORK_W <span class="op">+</span> [<span class="st">"stop_id"</span>, <span class="st">"route_short_name"</span>, <span class="st">"walk_min"</span>, <span class="st">"delay_min"</span>, <span class="st">"access_min"</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"no_service"</span>, <span class="st">"poorly_lit_walk_m"</span>, <span class="st">"stop_poorly_lit"</span>, <span class="st">"d_walk_min"</span>, <span class="st">"d_delay_min"</span>, <span class="st">"d_access_min"</span>, <span class="st">"lost_service"</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"route_changed"</span>, <span class="st">"affected"</span>, <span class="st">"safety_affected"</span>]</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> res[[c <span class="cf">for</span> c <span class="kw">in</span> keep <span class="cf">if</span> c <span class="kw">in</span> res.columns]]</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>res.to_parquet(OUT[<span class="st">"06_scenarios"</span>][<span class="st">"results"</span>])</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>summary.to_csv(OUT[<span class="st">"06_scenarios"</span>][<span class="st">"summary"</span>], index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>rank.to_csv(OUT[<span class="st">"06_scenarios"</span>][<span class="st">"route_rank"</span>], index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>cost.to_csv(OUT[<span class="st">"06_scenarios"</span>][<span class="st">"cost"</span>])</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>scenarios.tract_table(<span class="bu">cmp</span>, node_tract, MAIN_W).to_parquet(OUT[<span class="st">"06_scenarios"</span>][<span class="st">"tracts"</span>])</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co"># route lists of the cost-saving scenarios, re-used unchanged in step 6c (headway_upgrade as [route, direction, minutes] rows)</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>json.dump({n: {k: [[r, d, h] <span class="cf">for</span> (r, d), h <span class="kw">in</span> v.items()] <span class="cf">if</span> k <span class="op">==</span> <span class="st">"headway_upgrade"</span> <span class="cf">else</span> v <span class="cf">for</span> k, v <span class="kw">in</span> kw.items()} <span class="cf">for</span> n, kw <span class="kw">in</span> EFF.items()},</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>          <span class="bu">open</span>(OUT[<span class="st">"06_scenarios"</span>][<span class="st">"specs"</span>], <span class="st">"w"</span>), indent<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"saved: </span><span class="sc">{</span><span class="bu">len</span>(res)<span class="sc">:,}</span><span class="ss"> node rows"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>saved: 2,788,038 node rows</code></pre>
+</div>
+</div>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">10. Conclusion</h2>
+<p><strong>Night access in Philadelphia is set by how often the buses come: halving service adds about 23 minutes to almost every night-shift commuter and removing one OWL line costs its riders 18–26 minutes and breaks some connections, while lifting every route to at least half-hourly service saves about 6 minutes for 28% more night trips, the best return of the options; a 15-minute cap saves 15.6 minutes but nearly triples night trips. Which routes run matters more than how many trips: about 10% of night trips can be cut with no loss of access, and spending them on the slowest well-used routes saves about 5 minutes per commuter at no extra cost.</strong></p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">11. Limitations</h2>
+<ul>
+<li>Trips are spread evenly over the night window, so a scenario changes the average wait; it cannot model cutting a specific hour. Step 6c tests a timetable-based wait.</li>
+<li>Riders are assumed to re-choose the best remaining stop and route at once; habits, transfers and in-vehicle time are not modelled.</li>
+<li>Improvement costs are counted as night trips only (no vehicle hours, operators or deadheading).</li>
+<li>The connectivity check (step 4b) is route topology only, with no timetable or direction check.</li>
+<li>Each commuter only considers their 3 nearest night stops (step 4). About 9% of home-end commuters have only slow routes there while a much faster route is a little farther; their baseline access is conservative, and gains that appear only because a cut sends them farther are counted as zero. Step 6c tests 10 candidate stops.</li>
+<li>Costs are night trips only; dropping a route also removes service for riders outside the city, who are not in the model.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Daisy91222\.github\.io\/Night-Shift-Philly\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

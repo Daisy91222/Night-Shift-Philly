@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Step 4: access (baseline) – Who Keeps Philadelphia Running After Dark?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bde9d9dc7f05fbf0066382f15f6f9525.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Who Keeps Philadelphia Running After Dark?</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Story</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method--data" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method &amp; Data</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method--data">    
+        <li>
+    <a class="dropdown-item" href="../site/data.html">
+ <span class="dropdown-text">Data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../site/methods.html">
+ <span class="dropdown-text">Methods</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../site/explore.html"> 
+<span class="menu-text">Explore</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site/results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site/limitations.html"> 
+<span class="menu-text">Limitations</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Daisy91222/Night-Shift-Philly"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#load-network-stops-and-commuters" id="toc-load-network-stops-and-commuters" class="nav-link active" data-scroll-target="#load-network-stops-and-commuters">1. Load network, stops and commuters</a></li>
+  <li><a href="#stop-and-route-choice" id="toc-stop-and-route-choice" class="nav-link" data-scroll-target="#stop-and-route-choice">2. Stop and route choice</a></li>
+  <li><a href="#commuters-without-a-night-stop-nearby" id="toc-commuters-without-a-night-stop-nearby" class="nav-link" data-scroll-target="#commuters-without-a-night-stop-nearby">3. Commuters without a night stop nearby</a></li>
+  <li><a href="#coverage-day-vs-night" id="toc-coverage-day-vs-night" class="nav-link" data-scroll-target="#coverage-day-vs-night">4. Coverage: day vs night</a></li>
+  <li><a href="#detour-ratio" id="toc-detour-ratio" class="nav-link" data-scroll-target="#detour-ratio">5. Detour ratio</a></li>
+  <li><a href="#figures" id="toc-figures" class="nav-link" data-scroll-target="#figures">6. Figures</a></li>
+  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">7. Validation</a></li>
+  <li><a href="#save" id="toc-save" class="nav-link" data-scroll-target="#save">8. Save</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">9. Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Step 4: access (baseline)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Purpose:</strong> Steps 2 and 3 put night-shift commuters and night service on the same network. How long does it take each commuter to get onto a night route, how much of that is walking and how much waiting, who has no night stop nearby, and where is access worst?</p>
+<p><strong>Method:</strong> Each home and work node takes its 3 nearest night stops within a 1,600 m walk, considers every route serving them, and picks the one with the lowest cost: walking time at 1.3 m/s plus a schedule delay of half the headway. Nodes with no stop within 1,600 m have no service. Results are weighted by the commuters at each node, compared with day coverage (an 800 m walk) and mapped by tract.</p>
+<div id="7c613c56" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:14.566413Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:14.566303Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:17.933174Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:17.932397Z&quot;}}" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> Path.cwd().parent</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(ROOT))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> networkx <span class="im">as</span> nx</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> config</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> OUT</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src <span class="im">import</span> access, network</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>HOME_W <span class="op">=</span> [<span class="st">"w_overnight"</span>, <span class="st">"w_evening"</span>, <span class="st">"w_total"</span>]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>WORK_W <span class="op">=</span> [<span class="ss">f"w_</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> config.WORK_VERSIONS]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({<span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>, <span class="st">"axes.grid"</span>: <span class="va">False</span>})</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wshare(flag, w):</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Weighted share of a boolean flag."""</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (flag <span class="op">*</span> w).<span class="bu">sum</span>() <span class="op">/</span> w.<span class="bu">sum</span>()</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wmedian(x, w):</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Weighted median, ignoring NaN."""</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    ok <span class="op">=</span> x.notna() <span class="op">&amp;</span> (w <span class="op">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    x, w <span class="op">=</span> x[ok].to_numpy(), w[ok].to_numpy()</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    o <span class="op">=</span> np.argsort(x)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x[o][np.searchsorted(np.cumsum(w[o]), w.<span class="bu">sum</span>() <span class="op">/</span> <span class="dv">2</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="load-network-stops-and-commuters" class="level2">
+<h2 class="anchored" data-anchor-id="load-network-stops-and-commuters">1. Load network, stops and commuters</h2>
+<p>The pandana network is rebuilt from the step 0 parquet files (edge weights in metres) and precomputed up to the 1,600 m search radius.</p>
+<div id="cc3fc8c8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:17.935596Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:17.935269Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:30.552346Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:30.551435Z&quot;}}" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>nodes <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"00_network"</span>][<span class="st">"nodes"</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>edges <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"00_network"</span>][<span class="st">"edges"</span>])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> network.to_pandana(nodes, edges)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>net.precompute(config.SEARCH_RADIUS_M)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>stop_routes <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"03_service"</span>][<span class="st">"stop_routes"</span>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>owl_stops <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"03_service"</span>][<span class="st">"owl_stops"</span>])</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>day_stops <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"03_service"</span>][<span class="st">"day_stops"</span>])</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>home <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"02_place"</span>][<span class="st">"home_nodes"</span>]).set_index(<span class="st">"node_id"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>work <span class="op">=</span> pd.read_parquet(OUT[<span class="st">"02_place"</span>][<span class="st">"work_nodes"</span>]).set_index(<span class="st">"node_id"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(nodes)<span class="sc">:,}</span><span class="ss"> network nodes; </span><span class="sc">{</span><span class="bu">len</span>(owl_stops)<span class="sc">:,}</span><span class="ss"> night stops, </span><span class="sc">{</span><span class="bu">len</span>(day_stops)<span class="sc">:,}</span><span class="ss"> day stops; "</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(home)<span class="sc">:,}</span><span class="ss"> home nodes (</span><span class="sc">{</span>home<span class="sc">.</span>w_total<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss"> commuters), </span><span class="sc">{</span><span class="bu">len</span>(work)<span class="sc">:,}</span><span class="ss"> work nodes (</span><span class="sc">{</span>work<span class="sc">.</span>w_pums<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss"> workers)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Generating contraction hierarchies with 10 threads.
+Setting CH node vector of size 170337
+Setting CH edge vector of size 239118
+Range graph removed 0 edges of 478236
+. 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% . 90% . 100%
+170,337 network nodes; 4,784 night stops, 8,495 day stops; 135,566 home nodes (53,877 commuters), 117,892 work nodes (47,427 workers)</code></pre>
+</div>
+</div>
+</section>
+<section id="stop-and-route-choice" class="level2">
+<h2 class="anchored" data-anchor-id="stop-and-route-choice">2. Stop and route choice</h2>
+<div id="aa9c1dbb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:30.559996Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:30.559815Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:32.114251Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:32.113600Z&quot;}}" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>res, cands <span class="op">=</span> {}, {}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> end, demand <span class="kw">in</span> [(<span class="st">"home"</span>, home), (<span class="st">"work"</span>, work)]:</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    chosen, cands[end] <span class="op">=</span> access.run_access(net, demand.index, stop_routes, owl_stops)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    res[end] <span class="op">=</span> demand.join(chosen.set_index(<span class="st">"node_id"</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> end, w <span class="kw">in</span> [(<span class="st">"home"</span>, <span class="st">"w_total"</span>), (<span class="st">"work"</span>, <span class="st">"w_pums"</span>)]:</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> res[end][<span class="op">~</span>res[end].no_service]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"end"</span>: end, <span class="st">"weight"</span>: w, <span class="st">"median_access_min"</span>: wmedian(r.access_min, r[w]),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"median_walk_min"</span>: wmedian(r.walk_min, r[w]), <span class="st">"median_delay_min"</span>: wmedian(r.delay_min, r[w]),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"delay_share_of_access_%"</span>: <span class="dv">100</span> <span class="op">*</span> (r.delay_min <span class="op">*</span> r[w]).<span class="bu">sum</span>() <span class="op">/</span> (r.access_min <span class="op">*</span> r[w]).<span class="bu">sum</span>()})</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">end</th>
+<th data-quarto-table-cell-role="th">weight</th>
+<th data-quarto-table-cell-role="th">median_access_min</th>
+<th data-quarto-table-cell-role="th">median_walk_min</th>
+<th data-quarto-table-cell-role="th">median_delay_min</th>
+<th data-quarto-table-cell-role="th">delay_share_of_access_%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>home</td>
+<td>w_total</td>
+<td>23.6</td>
+<td>2.4</td>
+<td>18.8</td>
+<td>87.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>work</td>
+<td>w_pums</td>
+<td>18.3</td>
+<td>1.7</td>
+<td>16.7</td>
+<td>86.5</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Which routes the commuters choose (home end, commuter-weighted share of those with service):</p>
+<div id="e8611bc0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:32.116097Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:32.115968Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:32.138909Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:32.138375Z&quot;}}" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> res[<span class="st">"home"</span>][<span class="op">~</span>res[<span class="st">"home"</span>].no_service]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>(r.groupby(<span class="st">"route_short_name"</span>).w_total.<span class="bu">sum</span>() <span class="op">/</span> r.w_total.<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">10</span>).<span class="bu">round</span>(<span class="dv">1</span>) <span class="op">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    .rename(<span class="st">"share_of_home_commuters_%"</span>).to_frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">share_of_home_commuters_%</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">route_short_name</th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">47</th>
+<td>5.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">57</th>
+<td>4.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">58</th>
+<td>4.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">18</th>
+<td>4.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">56</th>
+<td>4.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">63</th>
+<td>4.2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>4.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">67</th>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>3.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>3.2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="commuters-without-a-night-stop-nearby" class="level2">
+<h2 class="anchored" data-anchor-id="commuters-without-a-night-stop-nearby">3. Commuters without a night stop nearby</h2>
+<p>Nodes with no night stop within 1,600 m of walking distance. Shares are of all night-shift commuters (home end) or workers (work end) in each weight version.</p>
+<div id="4a9b34c9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:32.142383Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:32.142242Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:32.154865Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:32.154120Z&quot;}}" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ns <span class="op">=</span> pd.DataFrame([{<span class="st">"end"</span>: end, <span class="st">"weight"</span>: w, <span class="st">"commuters"</span>: res[end][w].<span class="bu">sum</span>(),</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"no_service"</span>: res[end].loc[res[end].no_service, w].<span class="bu">sum</span>(),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"no_service_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(res[end].no_service, res[end][w])}</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                   <span class="cf">for</span> end, ws <span class="kw">in</span> [(<span class="st">"home"</span>, HOME_W), (<span class="st">"work"</span>, WORK_W)] <span class="cf">for</span> w <span class="kw">in</span> ws])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ns[[<span class="st">"end"</span>, <span class="st">"weight"</span>, <span class="st">"no_service_%"</span>]].assign(weight<span class="op">=</span>ns.weight.<span class="bu">str</span>.removeprefix(<span class="st">"w_"</span>)).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">end</th>
+<th data-quarto-table-cell-role="th">weight</th>
+<th data-quarto-table-cell-role="th">no_service_%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>home</td>
+<td>overnight</td>
+<td>2.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>home</td>
+<td>evening</td>
+<td>1.6</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>home</td>
+<td>total</td>
+<td>2.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>work</td>
+<td>pums</td>
+<td>4.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>work</td>
+<td>atus</td>
+<td>4.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>work</td>
+<td>three_sector</td>
+<td>4.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>6.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="coverage-day-vs-night" class="level2">
+<h2 class="anchored" data-anchor-id="coverage-day-vs-night">4. Coverage: day vs night</h2>
+<p>Share of night-shift commuters with a stop within 800 m of network walking distance, using day stops (step 3: ≥ 3 trips of one route in 10:00–14:59) and night stops.</p>
+<div id="925bccf6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:32.156446Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:32.156298Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:33.529983Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:33.529280Z&quot;}}" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> end <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    idx <span class="op">=</span> res[end].index</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    res[end][<span class="st">"day_800"</span>] <span class="op">=</span> access.coverage(net, idx, day_stops, category<span class="op">=</span><span class="st">"day"</span>).to_numpy()</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    res[end][<span class="st">"night_800"</span>] <span class="op">=</span> access.coverage(net, idx, owl_stops, category<span class="op">=</span><span class="st">"night"</span>).to_numpy()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> pd.DataFrame([{<span class="st">"end"</span>: end, <span class="st">"weight"</span>: w, <span class="st">"day_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(res[end].day_800, res[end][w]),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"night_%"</span>: <span class="dv">100</span> <span class="op">*</span> wshare(res[end].night_800, res[end][w])}</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> end, ws <span class="kw">in</span> [(<span class="st">"home"</span>, HOME_W), (<span class="st">"work"</span>, WORK_W)] <span class="cf">for</span> w <span class="kw">in</span> ws])</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>cov[<span class="st">"gap_points"</span>] <span class="op">=</span> cov[<span class="st">"day_%"</span>] <span class="op">-</span> cov[<span class="st">"night_%"</span>]</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>cov.assign(weight<span class="op">=</span>cov.weight.<span class="bu">str</span>.removeprefix(<span class="st">"w_"</span>)).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">end</th>
+<th data-quarto-table-cell-role="th">weight</th>
+<th data-quarto-table-cell-role="th">day_%</th>
+<th data-quarto-table-cell-role="th">night_%</th>
+<th data-quarto-table-cell-role="th">gap_points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>home</td>
+<td>overnight</td>
+<td>99.5</td>
+<td>92.7</td>
+<td>6.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>home</td>
+<td>evening</td>
+<td>99.5</td>
+<td>94.0</td>
+<td>5.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>home</td>
+<td>total</td>
+<td>99.5</td>
+<td>93.5</td>
+<td>6.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>work</td>
+<td>pums</td>
+<td>97.1</td>
+<td>89.2</td>
+<td>7.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>work</td>
+<td>atus</td>
+<td>97.2</td>
+<td>89.7</td>
+<td>7.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>work</td>
+<td>three_sector</td>
+<td>97.3</td>
+<td>90.7</td>
+<td>6.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>work</td>
+<td>pums_no_cns16</td>
+<td>96.0</td>
+<td>86.3</td>
+<td>9.7</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="detour-ratio" class="level2">
+<h2 class="anchored" data-anchor-id="detour-ratio">5. Detour ratio</h2>
+<p>How much longer the walk to the stop is than the straight line (walk ÷ straight line). 1.5× or more counts as a detour. Commuters within 100 m of their stop are left out.</p>
+<div id="b08d55d5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:33.531754Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:33.531624Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:33.737464Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:33.736911Z&quot;}}" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>xy <span class="op">=</span> nodes.set_index(<span class="st">"node_id"</span>)[[<span class="st">"x"</span>, <span class="st">"y"</span>]]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>sxy <span class="op">=</span> owl_stops.set_index(<span class="st">"stop_id"</span>).geometry</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> end <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> res[end]</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    served <span class="op">=</span> r.stop_id.notna()</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    sx, sy <span class="op">=</span> sxy.x.reindex(r.stop_id).to_numpy(), sxy.y.reindex(r.stop_id).to_numpy()</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    euclid_m <span class="op">=</span> np.hypot(xy.x.reindex(r.index).to_numpy() <span class="op">-</span> sx, xy.y.reindex(r.index).to_numpy() <span class="op">-</span> sy) <span class="op">/</span> config.FT_PER_M</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    r[<span class="st">"euclid_m"</span>] <span class="op">=</span> np.where(served, euclid_m, np.nan)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    r[<span class="st">"detour"</span>] <span class="op">=</span> access.detour_ratio(r.walk_m, r.euclid_m)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    r[<span class="st">"detour_hotspot"</span>] <span class="op">=</span> r.detour <span class="op">&gt;=</span> config.DETOUR_HOTSPOT_RATIO</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>BANDS, NAMES <span class="op">=</span> [<span class="fl">1.25</span>, <span class="fl">1.5</span>, <span class="dv">2</span>], [<span class="st">"Under 1.25×"</span>, <span class="st">"1.25–1.5×"</span>, <span class="st">"1.5–2×"</span>, <span class="st">"2× or more"</span>]</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>SEG <span class="op">=</span> [<span class="st">"#d6d5d0"</span>, <span class="st">"#b6b5af"</span>, <span class="st">"#5f9be0"</span>, <span class="st">"#143c70"</span>]  <span class="co"># gray = fine, blue = detour</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">2.4</span>))</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> yi, (end, w, label) <span class="kw">in</span> <span class="bu">enumerate</span>([(<span class="st">"work"</span>, <span class="st">"w_pums"</span>, <span class="st">"Work end"</span>), (<span class="st">"home"</span>, <span class="st">"w_total"</span>, <span class="st">"Home end"</span>)]):</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> res[end][res[end].detour.notna()]</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    shares <span class="op">=</span> r.groupby(np.digitize(r.detour, BANDS))[w].<span class="bu">sum</span>().reindex(<span class="bu">range</span>(<span class="dv">4</span>), fill_value<span class="op">=</span><span class="dv">0</span>) <span class="op">/</span> r[w].<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    left <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, v <span class="kw">in</span> shares.items():</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        ax.barh(yi, v, <span class="fl">0.6</span>, left<span class="op">=</span>left, color<span class="op">=</span>SEG[i], ec<span class="op">=</span><span class="st">"white"</span>, lw<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> v <span class="op">&gt;=</span> <span class="dv">5</span>:</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>            ax.text(left <span class="op">+</span> v <span class="op">/</span> <span class="dv">2</span>, yi, <span class="ss">f"</span><span class="sc">{</span>v<span class="sc">:.0f}</span><span class="ss">%"</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>, color<span class="op">=</span><span class="st">"white"</span> <span class="cf">if</span> i <span class="op">==</span> <span class="dv">3</span> <span class="cf">else</span> <span class="st">"0.1"</span>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>        left <span class="op">+=</span> v</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    ax.text(<span class="dv">101</span>, yi, <span class="ss">f"</span><span class="sc">{</span>shares[<span class="dv">2</span>:]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.1f}</span><span class="ss">% walk 1.5× or more"</span>, va<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>, color<span class="op">=</span><span class="st">"#143c70"</span>)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>ax.set_yticks([<span class="dv">0</span>, <span class="dv">1</span>], [<span class="st">"Work end"</span>, <span class="st">"Home end"</span>])</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>ax.set_xticks([])</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>ax.spines[<span class="st">"bottom"</span>].set_visible(<span class="va">False</span>)</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>n) <span class="cf">for</span> c, n <span class="kw">in</span> <span class="bu">zip</span>(SEG, NAMES)], ncol<span class="op">=</span><span class="dv">4</span>, frameon<span class="op">=</span><span class="va">False</span>, loc<span class="op">=</span><span class="st">"lower center"</span>,</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>          bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>), fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Walk to the stop compared with the straight line"</span>, pad<span class="op">=</span><span class="dv">28</span>)</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04_access_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="figures" class="level2">
+<h2 class="anchored" data-anchor-id="figures">6. Figures</h2>
+<p><strong>Figures 4A-1 and 4A-2.</strong> Commuter-weighted mean access time (walk + schedule delay) by tract, where night-shift commuters live (4A-1) and where they work (4A-2, pums). Gray tracts: no night stop within 1,600 m. The outlined areas are described below each map.</p>
+<div id="136a7832" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:33.739377Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:33.739240Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:34.016271Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:34.015598Z&quot;}}" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>tracts <span class="op">=</span> gpd.read_parquet(OUT[<span class="st">"02_place"</span>][<span class="st">"tract_bivariate"</span>])[[<span class="st">"tract_geoid"</span>, <span class="st">"geometry"</span>]]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>nbh <span class="op">=</span> gpd.read_file(config.RAW <span class="op">/</span> <span class="st">"neighborhoods"</span> <span class="op">/</span> <span class="st">"philadelphia-neighborhoods.geojson"</span>).to_crs(config.CRS)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>node_tract <span class="op">=</span> gpd.sjoin(nodes[[<span class="st">"node_id"</span>, <span class="st">"geometry"</span>]], tracts, predicate<span class="op">=</span><span class="st">"within"</span>).set_index(<span class="st">"node_id"</span>).tract_geoid</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>city_hall <span class="op">=</span> gpd.GeoSeries(gpd.points_from_xy([<span class="op">-</span><span class="fl">75.1636</span>], [<span class="fl">39.9524</span>]), crs<span class="op">=</span>config.CRS_WGS84).to_crs(config.CRS).iloc[<span class="dv">0</span>]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>CENTER_CITY <span class="op">=</span> [<span class="st">"Logan Square"</span>, <span class="st">"Rittenhouse"</span>, <span class="st">"Center City East"</span>, <span class="st">"Society Hill"</span>, <span class="st">"Old City"</span>, <span class="st">"Chinatown"</span>, <span class="st">"Fitler Square"</span>]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>RAMP <span class="op">=</span> [<span class="st">"#8db5e8"</span>, <span class="st">"#5f9be0"</span>, <span class="st">"#2a78d6"</span>, <span class="st">"#1f5ba6"</span>, <span class="st">"#143c70"</span>]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>BREAKS <span class="op">=</span> [<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>LABELS <span class="op">=</span> [<span class="st">"Under 15 min"</span>, <span class="st">"15–20"</span>, <span class="st">"20–30"</span>, <span class="st">"30–40"</span>, <span class="st">"40 min or more"</span>]</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tract_table(end, w):</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Per tract: commuter-weighted mean access time, commuters, OpenDataPhilly neighbourhood and position from City Hall (km)."""</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> res[end][res[end].access_min.notna()]</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> r.assign(t<span class="op">=</span>node_tract, aw<span class="op">=</span>r.access_min <span class="op">*</span> r[w])</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> r.groupby(<span class="st">"t"</span>)[[<span class="st">"aw"</span>, w]].<span class="bu">sum</span>()</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> tracts.set_index(<span class="st">"tract_geoid"</span>).assign(mean<span class="op">=</span>g.aw <span class="op">/</span> g[w], commuters<span class="op">=</span>g[w])</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    pt <span class="op">=</span> t.representative_point()</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    t[<span class="st">"nbh"</span>] <span class="op">=</span> gpd.sjoin(gpd.GeoDataFrame(geometry<span class="op">=</span>pt), nbh[[<span class="st">"MAPNAME"</span>, <span class="st">"geometry"</span>]], predicate<span class="op">=</span><span class="st">"within"</span>) <span class="op">\</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        .MAPNAME.groupby(level<span class="op">=</span><span class="dv">0</span>).first()</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    t[<span class="st">"dx_km"</span>], t[<span class="st">"dy_km"</span>] <span class="op">=</span> (pt.x <span class="op">-</span> city_hall.x) <span class="op">/</span> config.FT_PER_M <span class="op">/</span> <span class="dv">1000</span>, (pt.y <span class="op">-</span> city_hall.y) <span class="op">/</span> config.FT_PER_M <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    t[<span class="st">"dist_km"</span>] <span class="op">=</span> np.hypot(t.dx_km, t.dy_km)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> t</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> area_stats(end, w, area):</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Commuter-weighted walk, schedule delay and access minutes over the nodes of a set of tracts."""</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> res[end][res[end].access_min.notna() <span class="op">&amp;</span> res[end].index.<span class="bu">map</span>(node_tract).isin(area.index)]</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.Series({<span class="st">"tracts"</span>: <span class="bu">len</span>(area), <span class="st">"commuters"</span>: r[w].<span class="bu">sum</span>(),</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>                      <span class="op">**</span>{c: (r[c] <span class="op">*</span> r[w]).<span class="bu">sum</span>() <span class="op">/</span> r[w].<span class="bu">sum</span>() <span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"walk_min"</span>, <span class="st">"delay_min"</span>, <span class="st">"access_min"</span>]}})</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> access_map(t, title, notes):</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Tract map of mean access time; notes = [(tracts, text, text position in axes fraction)], each outlined with a callout."""</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">8.5</span>))</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> t[<span class="st">"mean"</span>]</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    t.plot(ax<span class="op">=</span>ax, color<span class="op">=</span>[RAMP[i] <span class="cf">if</span> np.isfinite(v) <span class="cf">else</span> <span class="st">"#e9e8e4"</span> <span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">zip</span>(np.digitize(m.fillna(<span class="dv">0</span>), BREAKS), m)],</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>           edgecolor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.35</span>), linewidth<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    xmin, ymin, xmax, ymax <span class="op">=</span> t.total_bounds</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(xmin <span class="op">-</span> <span class="fl">0.45</span> <span class="op">*</span> (xmax <span class="op">-</span> xmin), xmax <span class="op">+</span> <span class="fl">0.45</span> <span class="op">*</span> (xmax <span class="op">-</span> xmin))</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> area, text, pos <span class="kw">in</span> notes:</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>        shape <span class="op">=</span> area.geometry.union_all()</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>        gpd.GeoSeries([shape], crs<span class="op">=</span>config.CRS).boundary.plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">"0.1"</span>, linewidth<span class="op">=</span><span class="fl">1.6</span>)</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>        anchor <span class="op">=</span> shape.representative_point()</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>        ax.annotate(text, xy<span class="op">=</span>(anchor.x, anchor.y), xytext<span class="op">=</span>pos, textcoords<span class="op">=</span><span class="st">"axes fraction"</span>, ha<span class="op">=</span><span class="st">"left"</span>, va<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="fl">9.5</span>,</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>                    color<span class="op">=</span><span class="st">"0.1"</span>, arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">"-"</span>, color<span class="op">=</span><span class="st">"0.3"</span>, lw<span class="op">=</span><span class="fl">0.9</span>, shrinkA<span class="op">=</span><span class="dv">2</span>, shrinkB<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>    ax.plot(city_hall.x, city_hall.y, marker<span class="op">=</span><span class="st">"*"</span>, ms<span class="op">=</span><span class="dv">11</span>, color<span class="op">=</span><span class="st">"white"</span>, mec<span class="op">=</span><span class="st">"0.1"</span>, mew<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="st">"City Hall"</span>, (city_hall.x, city_hall.y), xytext<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>, color<span class="op">=</span><span class="st">"0.1"</span>)</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>    ax.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>l) <span class="cf">for</span> c, l <span class="kw">in</span> <span class="bu">zip</span>(RAMP, LABELS)] <span class="op">+</span> [Patch(color<span class="op">=</span><span class="st">"#e9e8e4"</span>, label<span class="op">=</span><span class="st">"No night stop nearby"</span>)],</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>              title<span class="op">=</span><span class="st">"Mean access time"</span>, loc<span class="op">=</span><span class="st">"lower right"</span>, frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title)</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>    fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="e355284b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:34.018340Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:34.018127Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:34.648488Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:34.647938Z&quot;}}" data-execution_count="9">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>th <span class="op">=</span> tract_table(<span class="st">"home"</span>, <span class="st">"w_total"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>areas_h <span class="op">=</span> {<span class="st">"Northwest cluster"</span>: th[(th[<span class="st">"mean"</span>] <span class="op">&gt;=</span> <span class="dv">40</span>) <span class="op">&amp;</span> (th.dx_km <span class="op">&lt;</span> <span class="op">-</span><span class="dv">3</span>) <span class="op">&amp;</span> (th.dy_km <span class="op">&gt;</span> <span class="dv">4</span>)],</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Center City"</span>: th[th.nbh.isin(CENTER_CITY)],</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Southwest island"</span>: th[(th.dx_km <span class="op">&lt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (th.dy_km <span class="op">&lt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (th.dist_km <span class="op">&lt;</span> <span class="dv">4</span>) <span class="op">&amp;</span> (th[<span class="st">"mean"</span>] <span class="op">&gt;=</span> <span class="dv">30</span>) <span class="op">&amp;</span> (th.commuters <span class="op">&gt;=</span> <span class="dv">5</span>)],</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Southeast of City Hall"</span>: th[(th.dx_km <span class="op">&gt;=</span> <span class="dv">0</span>) <span class="op">&amp;</span> (th.dy_km <span class="op">&lt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (th.dist_km <span class="op">&lt;</span> <span class="dv">4</span>) <span class="op">&amp;</span> th[<span class="st">"mean"</span>].notna()]}</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>stats_h <span class="op">=</span> pd.DataFrame({k: area_stats(<span class="st">"home"</span>, <span class="st">"w_total"</span>, a) <span class="cf">for</span> k, a <span class="kw">in</span> areas_h.items()}).T</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>nw, cc, isl, se <span class="op">=</span> (stats_h.loc[k] <span class="cf">for</span> k <span class="kw">in</span> areas_h)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>access_map(th, <span class="st">"Night access time where night-shift commuters live (walk + schedule delay)"</span>, [</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    (areas_h[<span class="st">"Northwest cluster"</span>],</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"Longer time: </span><span class="sc">{</span>nw<span class="sc">.</span>access_min <span class="op">/</span> cc<span class="sc">.</span>access_min<span class="sc">:.1f}</span><span class="ss"> times the Center City average (</span><span class="sc">{</span>cc<span class="sc">.</span>access_min<span class="sc">:.0f}</span><span class="ss"> min)</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"Farther stop: </span><span class="sc">{</span>nw<span class="sc">.</span>walk_min<span class="sc">:.0f}</span><span class="ss"> min walk on average (Center City </span><span class="sc">{</span>cc<span class="sc">.</span>walk_min<span class="sc">:.0f}</span><span class="ss"> min)"</span>, (<span class="fl">0.02</span>, <span class="fl">0.86</span>)),</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    (areas_h[<span class="st">"Southwest island"</span>],</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"Isolated part near Center City</span><span class="ch">\n</span><span class="sc">{</span>isl<span class="sc">.</span>tracts<span class="sc">:.0f}</span><span class="ss"> tracts averaging </span><span class="sc">{</span>isl<span class="sc">.</span>access_min<span class="sc">:.0f}</span><span class="ss"> min (up to </span><span class="sc">{</span>areas_h[<span class="st">'Southwest island'</span>][<span class="st">'mean'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0f}</span><span class="ss">)</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"</span><span class="sc">{</span>isl<span class="sc">.</span>access_min <span class="op">/</span> se<span class="sc">.</span>access_min<span class="sc">:.1f}</span><span class="ss"> times the area southeast of City Hall (</span><span class="sc">{</span>se<span class="sc">.</span>access_min<span class="sc">:.0f}</span><span class="ss"> min)"</span>, (<span class="fl">0.6</span>, <span class="fl">0.42</span>))])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04_access_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Outlined areas. <strong>Northwest:</strong> every tract at 40 minutes or more in Roxborough, Manayunk, Mount Airy, Andorra, Chestnut Hill and Wissahickon, compared with Center City (Logan Square, Rittenhouse, Center City East, Society Hill, Old City, Chinatown and Fitler Square). The northwest is slow for two reasons at once: its night routes run rarely, and its stops are far away (about a 12-minute walk on average, against 2 minutes in Center City). <strong>Southwest of City Hall:</strong> tracts within 4 km of City Hall to the southwest with a mean of 30 minutes or more (Graduate Hospital, Point Breeze, Grays Ferry, Newbold and the edge of Rittenhouse and Fitler Square), compared with all tracts within 4 km to the southeast. This island is not about distance: stops there are as close as southeast of City Hall, but the night routes nearby run less often, so the schedule delay is about twice as long.</p>
+<div id="f4c44973" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:34.650687Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:34.650560Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:34.655252Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:34.654710Z&quot;}}" data-execution_count="10">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>stats_h.<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">tracts</th>
+<th data-quarto-table-cell-role="th">commuters</th>
+<th data-quarto-table-cell-role="th">walk_min</th>
+<th data-quarto-table-cell-role="th">delay_min</th>
+<th data-quarto-table-cell-role="th">access_min</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Northwest cluster</th>
+<td>11.0</td>
+<td>494.7</td>
+<td>11.8</td>
+<td>37.2</td>
+<td>49.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Center City</th>
+<td>21.0</td>
+<td>1055.8</td>
+<td>1.9</td>
+<td>19.6</td>
+<td>21.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Southwest island</th>
+<td>13.0</td>
+<td>1072.9</td>
+<td>1.8</td>
+<td>32.5</td>
+<td>34.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Southeast of City Hall</th>
+<td>25.0</td>
+<td>2336.9</td>
+<td>1.7</td>
+<td>16.8</td>
+<td>18.6</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="ffaa6261" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:34.656692Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:34.656604Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:35.163106Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:35.162490Z&quot;}}" data-execution_count="11">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>tw <span class="op">=</span> tract_table(<span class="st">"work"</span>, <span class="st">"w_pums"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>areas_w <span class="op">=</span> {<span class="st">"Northwest cluster"</span>: tw[(tw[<span class="st">"mean"</span>] <span class="op">&gt;=</span> <span class="dv">40</span>) <span class="op">&amp;</span> (tw.dx_km <span class="op">&lt;</span> <span class="op">-</span><span class="dv">3</span>) <span class="op">&amp;</span> (tw.dy_km <span class="op">&gt;</span> <span class="dv">4</span>)],</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Airport"</span>: tw[(tw[<span class="st">"mean"</span>] <span class="op">&gt;=</span> <span class="dv">40</span>) <span class="op">&amp;</span> (tw.dy_km <span class="op">&lt;</span> <span class="op">-</span><span class="dv">4</span>)],</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Center City"</span>: tw[tw.nbh.isin(CENTER_CITY)]}</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>stats_w <span class="op">=</span> pd.DataFrame({k: area_stats(<span class="st">"work"</span>, <span class="st">"w_pums"</span>, a) <span class="cf">for</span> k, a <span class="kw">in</span> areas_w.items()}).T</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>nw, ap, cc <span class="op">=</span> (stats_w.loc[k] <span class="cf">for</span> k <span class="kw">in</span> areas_w)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>access_map(tw, <span class="st">"Night access time where night-shift workers work (walk + schedule delay)"</span>, [</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    (areas_w[<span class="st">"Northwest cluster"</span>],</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"Longer time: </span><span class="sc">{</span>nw<span class="sc">.</span>access_min <span class="op">/</span> cc<span class="sc">.</span>access_min<span class="sc">:.1f}</span><span class="ss"> times the Center City average (</span><span class="sc">{</span>cc<span class="sc">.</span>access_min<span class="sc">:.0f}</span><span class="ss"> min)</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"Farther stop: </span><span class="sc">{</span>nw<span class="sc">.</span>walk_min<span class="sc">:.0f}</span><span class="ss"> min walk on average (Center City </span><span class="sc">{</span>cc<span class="sc">.</span>walk_min<span class="sc">:.0f}</span><span class="ss"> min)"</span>, (<span class="fl">0.02</span>, <span class="fl">0.86</span>)),</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    (areas_w[<span class="st">"Airport"</span>],</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"Airport area: </span><span class="sc">{</span>ap<span class="sc">.</span>commuters<span class="sc">:,.0f}</span><span class="ss"> night-shift workers in one tract</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>     <span class="ss">f"</span><span class="sc">{</span>ap<span class="sc">.</span>access_min<span class="sc">:.0f}</span><span class="ss"> min on average, </span><span class="sc">{</span>ap<span class="sc">.</span>access_min <span class="op">/</span> cc<span class="sc">.</span>access_min<span class="sc">:.1f}</span><span class="ss"> times Center City"</span>, (<span class="fl">0.55</span>, <span class="fl">0.32</span>))])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04_access_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Outlined areas. <strong>Northwest:</strong> the same neighbourhoods as at the home end; night-shift workplaces there are even slower to reach. <strong>Airport:</strong> the tract with mean access of 40 minutes or more more than 4 km south of City Hall is tract 9809.01, which covers Philadelphia International Airport (two thirds of its 20,478 jobs are in transportation and warehousing). It holds about 2.5% of all work-end night-shift workers in one place, and they face a long walk as well as a long wait.</p>
+<div id="254f1c2c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:35.164857Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:35.164759Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:35.168854Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:35.168393Z&quot;}}" data-execution_count="12">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>stats_w.<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">tracts</th>
+<th data-quarto-table-cell-role="th">commuters</th>
+<th data-quarto-table-cell-role="th">walk_min</th>
+<th data-quarto-table-cell-role="th">delay_min</th>
+<th data-quarto-table-cell-role="th">access_min</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Northwest cluster</th>
+<td>7.0</td>
+<td>286.0</td>
+<td>14.7</td>
+<td>37.5</td>
+<td>52.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Airport</th>
+<td>1.0</td>
+<td>1188.6</td>
+<td>9.7</td>
+<td>38.5</td>
+<td>48.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Center City</th>
+<td>21.0</td>
+<td>11753.0</td>
+<td>1.3</td>
+<td>15.6</td>
+<td>16.9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>Figure 4B.</strong> Share of night-shift commuters within an 800 m walk of a stop, day stops vs night stops.</p>
+<div id="96dac51f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:35.170280Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:35.170168Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:35.222196Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:35.221620Z&quot;}}" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> cov[cov.weight.isin([<span class="st">"w_total"</span>, <span class="st">"w_pums"</span>])].set_index(<span class="st">"end"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.8</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">2</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dx, col, color, label <span class="kw">in</span> [(<span class="op">-</span><span class="fl">0.19</span>, <span class="st">"day_%"</span>, <span class="st">"#bdbcb7"</span>, <span class="st">"Day stops"</span>), (<span class="fl">0.19</span>, <span class="st">"night_%"</span>, <span class="st">"#2a78d6"</span>, <span class="st">"Night stops"</span>)]:</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> c.loc[[<span class="st">"home"</span>, <span class="st">"work"</span>], col]</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    ax.bar(x <span class="op">+</span> dx, v, <span class="fl">0.36</span>, color<span class="op">=</span>color, label<span class="op">=</span>label)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> xi, vi <span class="kw">in</span> <span class="bu">zip</span>(x <span class="op">+</span> dx, v):</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        ax.text(xi, vi <span class="op">+</span> <span class="dv">1</span>, <span class="ss">f"</span><span class="sc">{</span>vi<span class="sc">:.0f}</span><span class="ss">%"</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"bottom"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(x, [<span class="st">"Home end"</span>, <span class="st">"Work end"</span>])</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>ax.set_yticks([])</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>ax.spines[<span class="st">"left"</span>].set_visible(<span class="va">False</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">115</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>, loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.02</span>), ncol<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Night-shift commuters within 800 m of a stop"</span>, pad<span class="op">=</span><span class="dv">22</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04_access_files/figure-html/cell-14-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Figure 4C.</strong> Detour hotspots: share of night-shift commuters in each hexagon (about 800 m across) whose walk to the chosen stop is at least 1.5 times the straight line. Only hexagons with commuters whose stop is over 100 m away are drawn.</p>
+<div id="9a48c486" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:35.223909Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:35.223795Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:35.643981Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:35.643396Z&quot;}}" data-execution_count="14">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>xmin, ymin, xmax, ymax <span class="op">=</span> tracts.total_bounds</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> <span class="bu">dict</span>(gridsize<span class="op">=</span><span class="bu">int</span>((xmax <span class="op">-</span> xmin) <span class="op">/</span> config.m_to_ft(<span class="dv">800</span>)), extent<span class="op">=</span>(xmin, xmax, ymin, ymax), reduce_C_function<span class="op">=</span>np.<span class="bu">sum</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>SHARE_RAMP, SHARE_BREAKS <span class="op">=</span> [<span class="st">"#d6e6f8"</span>, <span class="st">"#8db5e8"</span>, <span class="st">"#2a78d6"</span>, <span class="st">"#143c70"</span>], [<span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>]</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>SHARE_LABELS <span class="op">=</span> [<span class="st">"Under 10%"</span>, <span class="st">"10–25%"</span>, <span class="st">"25–50%"</span>, <span class="st">"50</span><span class="sc">% o</span><span class="st">r more"</span>]</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (end, w, title) <span class="kw">in</span> <span class="bu">zip</span>(axes, [(<span class="st">"home"</span>, <span class="st">"w_total"</span>, <span class="st">"Home end"</span>), (<span class="st">"work"</span>, <span class="st">"w_pums"</span>, <span class="st">"Work end"</span>)]):</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> res[end][res[end].detour.notna() <span class="op">&amp;</span> (res[end][w] <span class="op">&gt;</span> <span class="dv">0</span>)]</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    px, py <span class="op">=</span> xy.x.reindex(r.index), xy.y.reindex(r.index)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    den <span class="op">=</span> plt.figure().add_subplot().hexbin(px, py, C<span class="op">=</span>r[w], <span class="op">**</span>grid)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    plt.close(den.figure)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    hb <span class="op">=</span> ax.hexbin(px, py, C<span class="op">=</span>r[w] <span class="op">*</span> r.detour_hotspot, linewidths<span class="op">=</span><span class="fl">0.2</span>, edgecolors<span class="op">=</span><span class="st">"white"</span>, <span class="op">**</span>grid)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    share <span class="op">=</span> hb.get_array() <span class="op">/</span> den.get_array()</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    hb.set_array(<span class="va">None</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    hb.set_facecolor([SHARE_RAMP[i] <span class="cf">for</span> i <span class="kw">in</span> np.digitize(share, SHARE_BREAKS)])</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    tracts.dissolve().boundary.plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">"0.6"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title)</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>l) <span class="cf">for</span> c, l <span class="kw">in</span> <span class="bu">zip</span>(SHARE_RAMP, SHARE_LABELS)],</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>               title<span class="op">=</span><span class="st">"Walk ≥ 1.5 × straight line"</span>, loc<span class="op">=</span><span class="st">"lower right"</span>, frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Detour hotspots: where the street grid makes night stops hard to reach"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.95</span>))<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04_access_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="validation" class="level2">
+<h2 class="anchored" data-anchor-id="validation">7. Validation</h2>
+<p><code>access_min</code> is never negative; the chosen walk distances of 20 random served nodes match networkx shortest paths on the same network (stops attached to their nearest node, as pandana does).</p>
+<div id="1233e39c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:35.645856Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:35.645752Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:36.405483Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:36.404829Z&quot;}}" data-execution_count="15">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> end <span class="kw">in</span> [<span class="st">"home"</span>, <span class="st">"work"</span>]:</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> (res[end].access_min.dropna() <span class="op">&gt;=</span> <span class="dv">0</span>).<span class="bu">all</span>()</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> res[end].no_service.eq(res[end].access_min.isna()).<span class="bu">all</span>()</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> nx.Graph()</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> edges.loc[edges.u <span class="op">!=</span> edges.v, [<span class="st">"u"</span>, <span class="st">"v"</span>, <span class="st">"length_m"</span>]].sort_values(<span class="st">"length_m"</span>).drop_duplicates([<span class="st">"u"</span>, <span class="st">"v"</span>])</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>G.add_weighted_edges_from(e.itertuples(index<span class="op">=</span><span class="va">False</span>), weight<span class="op">=</span><span class="st">"length_m"</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>stop_node <span class="op">=</span> pd.Series(net.get_node_ids(owl_stops.geometry.x, owl_stops.geometry.y).to_numpy(), index<span class="op">=</span>owl_stops.stop_id)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> res[<span class="st">"home"</span>][<span class="op">~</span>res[<span class="st">"home"</span>].no_service].sample(<span class="dv">20</span>, random_state<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>nx_m <span class="op">=</span> [nx.shortest_path_length(G, n, stop_node[s], weight<span class="op">=</span><span class="st">"length_m"</span>) <span class="cf">for</span> n, s <span class="kw">in</span> <span class="bu">zip</span>(sample.index, sample.stop_id)]</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>gap <span class="op">=</span> np.<span class="bu">abs</span>(np.array(nx_m) <span class="op">-</span> sample.walk_m.to_numpy())</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"networkx vs pandana, 20 nodes: largest difference </span><span class="sc">{</span>gap<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss"> m"</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> gap.<span class="bu">max</span>() <span class="op">&lt;</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>networkx vs pandana, 20 nodes: largest difference 0.02 m</code></pre>
+</div>
+</div>
+</section>
+<section id="save" class="level2">
+<h2 class="anchored" data-anchor-id="save">8. Save</h2>
+<div id="78f4f3b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:21:36.407383Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:21:36.407151Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:21:36.929051Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:21:36.928384Z&quot;}}" data-execution_count="16">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>res[<span class="st">"home"</span>].reset_index().to_parquet(OUT[<span class="st">"04_access"</span>][<span class="st">"home"</span>])</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>res[<span class="st">"work"</span>].reset_index().to_parquet(OUT[<span class="st">"04_access"</span>][<span class="st">"work"</span>])</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>cands[<span class="st">"home"</span>].to_parquet(OUT[<span class="st">"04_access"</span>][<span class="st">"candidates_home"</span>])</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>cands[<span class="st">"work"</span>].to_parquet(OUT[<span class="st">"04_access"</span>][<span class="st">"candidates_work"</span>])</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>cov.merge(ns, on<span class="op">=</span>[<span class="st">"end"</span>, <span class="st">"weight"</span>]).to_csv(OUT[<span class="st">"04_access"</span>][<span class="st">"coverage"</span>], index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> OUT[<span class="st">"04_access"</span>].values():</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(f.name, <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>stat()<span class="sc">.</span>st_size <span class="op">/</span> <span class="fl">1e6</span><span class="sc">:.1f}</span><span class="ss"> MB"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>04_access_home.parquet 7.4 MB
+04_access_work.parquet 6.6 MB
+04_coverage_day_vs_night.csv 0.0 MB
+04_candidates_home.parquet 10.6 MB
+04_candidates_work.parquet 9.4 MB</code></pre>
+</div>
+</div>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">9. Summary</h2>
+<p><strong>Waiting for the bus, not walking, is the cost (section 2).</strong> For the median night-shift commuter with a night stop nearby, getting onto a night route costs 23.6 minutes at the home end and 18.3 minutes at the work end. Almost all of it is schedule delay (half the headway): the median walk is only 2.4 and 1.7 minutes, and delay makes up 87% of the total. Night access is limited by how often the buses run, not by how far the stops are.</p>
+<p><strong>Few commuters have no night stop at all (section 3).</strong> 2.1% of home-end commuters (about 1,100 people) and 4.5% of work-end workers (about 2,100) have no night stop within a 1,600 m walk. Without health care, the work-end share rises to 6.0%: non-hospital night jobs sit more often away from night routes.</p>
+<p><strong>Night coverage is a little below day coverage (section 4).</strong> 93.5% of home-end commuters live within an 800 m walk of a night stop, against 99.5% for day stops; at the work end the shares are 89.2% and 97.1%. The gap of 6–8 points is small next to the gap in frequency: night stops are nearby, but their buses come every 50 minutes instead of every 18 (step 3).</p>
+<p><strong>Where access is worst (figures 4A-1 and 4A-2).</strong> Overall, access time is shortest along Broad Street and Market Street and grows away from them. The gradient is clear at the work end; at the home end, access time changes more gently across the city. In the Northeast, the side north of Roosevelt Boulevard is slower than the rest of the city at both ends: 35 minutes at the home end and 34 at the work end, against 24 and 21 elsewhere in the city. Within this pattern, three places stand out. Where night-shift commuters live, access is slowest in the northwest: 11 tracts in Roxborough, Manayunk, Mount Airy, Andorra, Chestnut Hill and Wissahickon all take 40 minutes or more (up to 56), 2.3 times the Center City average of 21 minutes. There both problems add up: the night routes run rarely and the stops are far, about a 12-minute walk against 2 minutes in Center City. Close to Center City, 13 tracts southwest of City Hall (Graduate Hospital, Point Breeze, Grays Ferry, Newbold) form an island averaging 34 minutes, 1.8 times the 19 minutes southeast of City Hall: their stops are just as close, but the night routes there run less often. Where night-shift workers work, the same northwest neighbourhoods are slowest (52 minutes, 3.1 times Center City’s 17), and the airport tract stands out: about 1,200 night-shift workers in one place with a mean of 48 minutes.</p>
+<p><strong>Detours are rare (section 5, figure 4C).</strong> The median walk is only 11% (home) and 15% (work) longer than the straight line. 3.8% of home-end commuters and 8.4% of work-end workers walk at least 1.5 times the straight line; the hexagons where this is common are scattered, with the largest clusters at the work end in the far Northeast and the southwest corner of the city.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Daisy91222\.github\.io\/Night-Shift-Philly\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

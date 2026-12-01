@@ -1,0 +1,37 @@
+variant,measure,jaccard,spearman,min_jaccard,main_order_unchanged,robust
+cand_5,baseline access,0.8605,0.9549,0.7021,True,True
+cand_5,Headways doubled,0.7391,0.9393,0.7021,True,True
+cand_5,No B1 OWL,0.8182,0.9888,0.7021,True,True
+cand_5,No L1 OWL,0.9048,0.9559,0.7021,True,True
+cand_5,30/60-min tiers,0.7021,0.963,0.7021,True,True
+cand_5,Cap 15 min,0.7778,0.9546,0.7021,True,True
+cand_5,Top 10 routes doubled,0.9048,0.9941,0.7021,True,True
+cand_5,Least-loss cuts 20%,0.7778,0.8895,0.7021,True,True
+cand_5,Cuts reallocated,0.7021,0.9622,0.7021,True,True
+cand_10,baseline access,0.6667,0.8333,0.4815,True,False
+cand_10,Headways doubled,0.4815,0.7399,0.4815,True,False
+cand_10,No B1 OWL,0.8605,0.9462,0.4815,True,False
+cand_10,No L1 OWL,0.8605,0.9084,0.4815,True,False
+cand_10,30/60-min tiers,0.5385,0.8694,0.4815,True,False
+cand_10,Cap 15 min,0.5385,0.819,0.4815,True,False
+cand_10,Top 10 routes doubled,0.7778,0.9679,0.4815,True,False
+cand_10,Least-loss cuts 20%,0.6667,0.8493,0.4815,True,False
+cand_10,Cuts reallocated,0.4815,0.872,0.4815,True,False
+delay_1x,baseline access,0.7778,0.9905,0.7778,True,True
+delay_1x,Headways doubled,1.0,1.0,0.7778,True,True
+delay_1x,No B1 OWL,1.0,1.0,0.7778,True,True
+delay_1x,No L1 OWL,1.0,1.0,0.7778,True,True
+delay_1x,30/60-min tiers,0.9512,0.9998,0.7778,True,True
+delay_1x,Cap 15 min,1.0,0.9998,0.7778,True,True
+delay_1x,Top 10 routes doubled,1.0,1.0,0.7778,True,True
+delay_1x,Least-loss cuts 20%,0.9048,0.9756,0.7778,True,True
+delay_1x,Cuts reallocated,1.0,0.9999,0.7778,True,True
+delay_cap30,baseline access,0.5686,0.9631,0.0,True,False
+delay_cap30,Headways doubled,0.0,-0.9188,0.0,True,False
+delay_cap30,No B1 OWL,1.0,0.9999,0.0,True,False
+delay_cap30,No L1 OWL,1.0,0.9999,0.0,True,False
+delay_cap30,30/60-min tiers,0.4035,0.6484,0.0,True,False
+delay_cap30,Cap 15 min,0.5686,0.9652,0.0,True,False
+delay_cap30,Top 10 routes doubled,0.9048,0.999,0.0,True,False
+delay_cap30,Least-loss cuts 20%,0.3559,0.6342,0.0,True,False
+delay_cap30,Cuts reallocated,0.5686,0.7704,0.0,True,False
