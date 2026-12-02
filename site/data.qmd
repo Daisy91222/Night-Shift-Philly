@@ -1,0 +1,64 @@
+---
+title: Data
+subtitle: Sources, cleaning rules and the files behind this site
+execute:
+  echo: false
+---
+
+Every input is public and downloaded unchanged by `src/fetch.py`. Cleaning happens in the notebook that uses each source.
+
+## Datasets
+
+| Dataset | Source | What we use | Period | Unit |
+|---|---|---|---|---|
+| ACS 5-year tables | Census Bureau | Departure time, vehicles, poverty, race, income | 2020–2024 | Tract |
+| ACS PUMS | Census Bureau | Departure and arrival time, industry, income, mode | 2020–2024 | PUMA |
+| Block population | Census Bureau | Population per block | 2020 | Block |
+| LODES WAC and OD | Census Bureau | Jobs by industry; home–work pairs | 2024 | Block |
+| TIGER boundaries | Census Bureau | City, tracts, PUMAs | 2020 | Polygon |
+| ATUS | Bureau of Labor Statistics | Night-work share by industry (alternative only) | 2024–2025 | Industry |
+| SEPTA GTFS | SEPTA | Stops, routes, trips, times | 18 Nov 2026 | Stop × route |
+| OpenStreetMap | OSM contributors | Walk and drive networks | 2026 | Street segment |
+| Street poles | City of Philadelphia | Pole locations and lamp counts | Current | Pole |
+| 311 outages | City of Philadelphia | Street light outage requests | Nov 2025 – Oct 2026 | Request |
+| Neighbourhoods | OpenDataPhilly | Neighbourhood names | Current | Polygon |
+
+## Cleaning rules and pitfalls
+
+| Source | Rule | Pitfall |
+|---|---|---|
+| ACS | Evening commuters = 4–11:59 p.m. departures × the PUMS share leaving 4–9 p.m. | Departure time and vehicles are separate tables, so they show overlap only |
+| PUMS | Banded departure times summed into 30-minute slots; weighted, replicate-weight errors | Pennsylvania residents only |
+| LODES | Small industries' night shares shrunk toward the city average | OD home locations are synthetic; report by tract |
+| GTFS | After-midnight trips (24:00+) counted for the previous service day | Times past 24:00 look invalid if read as clock times |
+| OpenStreetMap | Largest connected part, one edge per street segment | EPSG:2272 is in feet; convert metres first |
+| Street poles | Missing lamp count = dark; counts above 2 capped | About a fifth of wood poles have no lamp count |
+| 311 outages | "Street Light Outage" only; overlapping reports within 15 m merged | A closed case is not always a repaired lamp |
+| Lighting overall | Service roads and paths below the threshold flagged as a data gap | Park, campus and private lights are missing |
+
+## Files in `data/web/`
+
+The site reads only these files, written by `scripts/export_web.py`.
+
+```{ojs}
+meta = FileAttachment("../data/web/meta.json").json()
+desc = ({
+  "tracts.geojson": "Tracts: baseline access, connectivity, change under every scenario",
+  "stops.geojson": "Night stops: routes, headway, lighting, users",
+  "routes.geojson": "Night routes and their status under every scenario",
+  "catchments.geojson": "800 m walk areas: day stops, night stops, OWL lines",
+  "blocks.geojson": "Street blocks: night walkers and lighting",
+  "coverage.json": "Share within 800 m of each stop set",
+  "baseline.json": "Citywide baseline numbers",
+  "scenarios.json": "Impact of every scenario",
+  "equity.json": "Scenario outcomes by car-free quartile",
+  "or_table.csv": "Q4 vs Q1 model estimates",
+  "sensitivity.csv": "Scenarios under each alternative assumption",
+  "hotspots.csv": "Hotspot overlap under each alternative assumption",
+  "profile.json": "Night-shift vs daytime commuter profile"
+})
+Inputs.table(Object.entries(meta.files).map(([file, mb]) => ({file, mb, what: desc[file] ?? ""})), {
+  columns: ["file", "what", "mb"], header: {file: "File", what: "Contents", mb: "MB"},
+  width: {file: 170, mb: 60}, format: {mb: (x) => x.toFixed(2)}, rows: 20, layout: "auto"
+})
+```

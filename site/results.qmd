@@ -1,0 +1,217 @@
+---
+title: Results
+subtitle: What changes when night service is cut, improved or reorganised
+execute:
+  echo: false
+---
+
+```{ojs}
+//| output: false
+Plot = import("https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm")
+scen = FileAttachment("../data/web/scenarios.json").json()
+base = FileAttachment("../data/web/baseline.json").json()
+equity = FileAttachment("../data/web/equity.json").json()
+orTable = FileAttachment("../data/web/or_table.csv").csv({typed: true})
+sens = FileAttachment("../data/web/sensitivity.csv").csv({typed: true})
+hot = FileAttachment("../data/web/hotspots.csv").csv({typed: true})
+  .then((rows) => rows.map((d) => ({...d, robust: String(d.robust) === "True", main_order_unchanged: String(d.main_order_unchanged) === "True"})))
+S = Object.fromEntries(scen.map((d) => [d.id, d]))
+f = (x, d = 1) => Math.abs(x).toFixed(d)
+sgn = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "−" : "") + f(x, d)
+C = ({wait: "#4cc9f0", walk: "#9aa3b5", faster: "#2ec4a6", slower: "#ff6b6b", realloc: "#b388ff", muted: "#9aa3b5"})
+groupColor = ({increase: C.faster, decrease: C.slower, realloc: C.realloc})
+eqRow = (s, q) => equity.rows.find((r) => r.scenario === s && r.q === q)
+// value labels at bar ends: right of positive bars, left of negative ones (Plot needs constant textAnchor/dx)
+endLabels = (data, x, y, opts = {}) => [
+  Plot.text(data.filter((d) => x(d) >= 0), {x, y, text: (d) => sgn(x(d), opts.digits ?? 2), textAnchor: "start", dx: 4, fill: "currentColor", ...opts.mark}),
+  Plot.text(data.filter((d) => x(d) < 0), {x, y, text: (d) => sgn(x(d), opts.digits ?? 2), textAnchor: "end", dx: -4, fill: "currentColor", ...opts.mark})]
+source = (t) => html`<p class="figure-source">Source: ${t}</p>`
+```
+
+## Key findings
+
+```{ojs}
+md`**Night access is set by how often the buses come, and which routes run matters more than how many trips.** The median night-shift commuter needs ${f(base.home.median_access_min)} minutes to get onto a night route from home, and ${f(base.home.delay_share_pct, 0)}% of that is waiting; the walk is only ${f(base.home.median_walk_m, 0)} m. Doubling every headway adds ${f(S.headway_x2.d_home)} minutes per commuter. Removing one OWL line affects only ${f(S.no_b1_owl.affected_home)}% (B1) or ${f(S.no_l1_owl.affected_home)}% (L1) of commuters, but they lose a lot of time, while cutting the ${f(-S.trim_greedy10.trips_pct, 0)}% of night trips that cost the least access ${Math.abs(S.trim_greedy10.d_home) < 0.005 ? "leaves mean access unchanged" : `changes mean access by ${f(S.trim_greedy10.d_home, 2)} minutes`}.`
+```
+
+### Policy suggestions
+
+```{ojs}
+md`1. **To cut cost, use least-loss cuts.** Dropping the routes that cost the least access per trip saved can remove ${f(-S.trim_greedy20.trips_pct, 0)}% of night trips, the largest saving tested, while mean access rises by only ${f(S.trim_greedy20.d_home, 2)} minutes and ${f(S.trim_greedy20.worse10_home)}% of commuters lose 10 minutes or more. A smaller ${f(-S.trim_greedy10.trips_pct, 0)}% cut costs no access at all.
+
+2. **To raise efficiency, use 30/60-minute tiers.** Bringing every route to at least half-hourly service, or hourly for the slowest, adds ${f(S.improve_tiers.trips_pct, 0)}% more night trips and saves ${f(-S.improve_tiers.d_home)} minutes per commuter; ${f(S.improve_tiers.better10_home, 0)}% save 10 minutes or more. It saves the most per added trip of the improvements tested.
+
+3. **Target lighting at the last mile to work.** Lighting is good overall: only ${f(base.home.exposed_pct)}% of commuters walk 50 m or more on poorly lit streets from home. Walks to work are darker (${f(base.work.exposed_pct)}%), and the ${base.priority_blocks} busy, poorly lit blocks sit mostly on large work sites such as the Navy Yard, the airport and Franklin Mills.`
+```
+
+## Scenarios compared
+
+Each scenario changes only the table of night stops and routes, then the access model is run again for every commuter. The bars show the mean change in access time per commuter, split into waiting and walking.
+
+```{ojs}
+viewof end6a = Inputs.radio(new Map([["Home end", "home"], ["Work end", "work"]]), {value: "home", label: "Commuters at"})
+```
+
+```{ojs}
+{
+  const rows = scen.flatMap((d) => [
+    {label: d.label, part: "Wait", v: d[`d_delay_${end6a}`], total: d[`d_${end6a}`]},
+    {label: d.label, part: "Walk", v: d[`d_walk_${end6a}`], total: d[`d_${end6a}`]}]);
+  return Plot.plot({
+    title: `Doubling every headway costs ${f(S.headway_x2[`d_${end6a}`])} minutes; almost every change is waiting time`,
+    marginLeft: 150, marginRight: 20, height: 380, width: 760, insetLeft: 40, insetRight: 45,
+    x: {label: "Change in mean access time (minutes; negative = faster)", grid: true},
+    y: {label: null, domain: d3.sort(scen, (d) => d[`d_${end6a}`]).map((d) => d.label)},
+    color: {domain: ["Wait", "Walk"], range: [C.wait, C.walk], legend: true},
+    marks: [
+      Plot.barX(rows, {x: "v", y: "label", fill: "part", tip: true}),
+      Plot.ruleX([0]),
+      endLabels(scen, (d) => d[`d_${end6a}`], "label")
+    ]
+  });
+}
+```
+
+```{ojs}
+source("data/web/scenarios.json (notebook 06, Figure 6A). Home end weighted by all night-shift commuters; work end by the PUMS industry weights.")
+```
+
+## Cost vs. access
+
+The dashed line joins the baseline with the two across-the-board references: halving and doubling every headway. Points below the line buy more access per trip than scaling every route up or down evenly.
+
+```{ojs}
+{
+  const ref = ["headway_x2", "headway_half"].map((s) => S[s]);
+  const line = d3.sort([...ref, {trips_pct: 0, d_home: 0}], (d) => d.trips_pct);
+  const cluster = ["no_b1_owl", "no_l1_owl", "trim_zero", "trim_greedy10", "trim_greedy20"];
+  return Plot.plot({
+    title: "Reallocating the cheapest 10% of cuts sits furthest below the line",
+    width: 760, height: 440, marginRight: 30, inset: 20,
+    x: {label: "Change in night trips (%)", grid: true},
+    y: {label: "Change in mean access time, home end (minutes)", grid: true},
+    marks: [
+      Plot.ruleX([0], {stroke: C.muted, strokeOpacity: 0.4}),
+      Plot.ruleY([0], {stroke: C.muted, strokeOpacity: 0.4}),
+      Plot.line(line, {x: "trips_pct", y: "d_home", stroke: C.muted, strokeDasharray: "4 4"}),
+      Plot.dot([{trips_pct: 0, d_home: 0}], {x: "trips_pct", y: "d_home", fill: "currentColor", r: 4}),
+      Plot.text([{trips_pct: 0, d_home: 0}], {x: "trips_pct", y: "d_home", text: () => "Baseline", dx: 8, dy: 10, textAnchor: "start", fill: C.muted}),
+      Plot.dot(scen, {x: "trips_pct", y: "d_home", fill: (d) => groupColor[d.group], r: 6,
+        channels: {Scenario: "label", "Trips %": "trips_pct", "Δ minutes": "d_home"}, tip: true}),
+      Plot.text(scen.filter((d) => !cluster.includes(d.id)), {x: "trips_pct", y: "d_home", text: "label", dx: 9, textAnchor: "start", fill: "currentColor"}),
+      Plot.text([S.trim_greedy20], {x: "trips_pct", y: "d_home", dy: -26, textAnchor: "middle", fill: C.slower, lineWidth: 14,
+        text: () => "Route cuts and least-loss cuts: almost no change (hover)"})
+    ]
+  });
+}
+```
+
+```{ojs}
+html`<p class="legend-inline"><span style="color:${C.faster}">●</span> more service &nbsp; <span style="color:${C.slower}">●</span> less service &nbsp; <span style="color:${C.realloc}">●</span> cuts reallocated (same budget)</p>`
+```
+
+```{ojs}
+source("data/web/scenarios.json (notebook 06, Figure 6F). Night trips counted per route × direction at its busiest stop, 00:00–05:00.")
+```
+
+## Who bears it
+
+Tracts are split into four equal groups by the share of commuters without a car. Each dot is the most car-free quarter (Q4); point at a chart to compare with the least car-free quarter (Q1).
+
+```{ojs}
+// Q1 marks carry class "q1": dimmed until the pointer is on the chart (custom.scss)
+dumbbell = (ids, key, color, title, xlabel) => {
+  const rows = ids.map((id) => ({label: S[id].label, q1: eqRow(id, 1)[key], q4: eqRow(id, 4)[key]}));
+  return Plot.plot({
+    title, width: 760, height: 46 * rows.length + 60, marginLeft: 160, marginRight: 40, insetLeft: 10, insetRight: 30,
+    x: {label: xlabel, grid: true}, y: {label: null, domain: rows.map((d) => d.label)},
+    color: {domain: ["Q1 · fewest car-free", "Q4 · most car-free"], range: [C.muted, color], legend: true},
+    marks: [
+      Plot.link(rows, {x1: "q1", x2: "q4", y1: "label", y2: "label", stroke: C.muted, strokeOpacity: 0.6, strokeWidth: 2, className: "q1"}),
+      Plot.dot(rows, {x: "q1", y: "label", r: 6, fill: () => "Q1 · fewest car-free", className: "q1"}),
+      Plot.dot(rows, {x: "q4", y: "label", r: 6, fill: () => "Q4 · most car-free"}),
+      Plot.text(rows, {x: "q1", y: "label", text: (d) => f(d.q1), dy: -13, fill: C.muted, className: "q1"}),
+      Plot.text(rows, {x: "q4", y: "label", text: (d) => f(d.q4), dy: 15, fill: color})
+    ]
+  });
+}
+```
+
+```{ojs}
+dumbbell(["no_b1_owl", "no_l1_owl", "trim_zero", "trim_greedy10", "trim_greedy20"], "affected_pct", C.slower,
+  "Cutting an OWL line falls on car-free tracts", "Commuters affected (%)")
+```
+
+```{ojs}
+dumbbell(["improve_tiers", "improve_cap15", "improve_top10", "headway_half", "realloc10"], "better_pct", C.faster,
+  "Every improvement helps car-owning tracts more", "Commuters saving 10 min or more (%)")
+```
+
+```{ojs}
+md`Doubling every headway is the exception: it adds ${f(eqRow("headway_x2", 1).mean_d_min)} minutes per commuter in the least car-free quarter and ${f(eqRow("headway_x2", 4).mean_d_min)} in the most, because car-free tracts sit on the more frequent routes.`
+```
+
+The models below compare the most and least car-free quarters directly: odds ratios for the share affected, or the difference in minutes for doubled headways. Residuals cluster in space, so read the direction, not the size.
+
+```{ojs}
+Inputs.table(orTable.filter((d) => d.variable === "car_free" && d.quartile === 4).map((d) => ({...d, label: S[d.scenario].label})), {
+  columns: ["label", "method", "estimate", "ci_low", "ci_high"],
+  header: {label: "Scenario", method: "Measure (Q4 vs Q1)", estimate: "Estimate", ci_low: "95% CI low", ci_high: "95% CI high"},
+  format: {estimate: d3.format(",.2f"), ci_low: d3.format(",.2f"), ci_high: d3.format(",.2f")}
+})
+```
+
+```{ojs}
+source("data/web/equity.json, data/web/or_table.csv (notebook 06b). Home end; tracts with no night stop within 1,600 m left out.")
+```
+
+## Sensitivity
+
+```{ojs}
+//| output: false
+variantLabel = ({baseline: "Baseline: 3 candidate stops, delay = ½ headway", cand_5: "5 candidate stops", cand_10: "10 candidate stops",
+                 delay_1x: "Delay = full headway", delay_cap30: "Delay capped at 30 min"})
+MAIN = ["headway_x2", "no_b1_owl", "no_l1_owl", "improve_tiers", "improve_cap15", "improve_top10"]
+sensMain = sens.filter((d) => MAIN.includes(d.scenario)).map((d) => ({...d, label: S[d.scenario].label, assumption: variantLabel[d.variant]}))
+// a scenario "holds" when its change keeps the baseline's sign under every alternative assumption
+holds = MAIN.filter((s) => { const r = sensMain.filter((d) => d.scenario === s), b = r.find((d) => d.variant === "baseline").d_home_access_min;
+  return r.every((d) => Math.sign(d.d_home_access_min) === Math.sign(b)); })
+orderKept = [...new Set(hot.map((d) => d.variant))].every((v) => hot.find((d) => d.variant === v).main_order_unchanged)
+```
+
+```{ojs}
+md`<span class="big-n">${holds.length} / ${MAIN.length}</span> main scenarios keep their direction under every assumption tested, and their order from best to worst ${orderKept ? "never changes" : "changes under at least one assumption"}.`
+```
+
+```{ojs}
+{
+  const order = d3.sort(sensMain.filter((d) => d.variant === "baseline"), (d) => d.d_home_access_min).map((d) => d.label);
+  return Plot.plot({
+    title: "The minutes move with the assumptions; the direction does not",
+    width: 760, height: 340, marginLeft: 160, marginRight: 30, insetLeft: 10, insetRight: 10,
+    x: {label: "Change in mean walk + wait, home end (minutes)", grid: true}, y: {label: null, domain: order},
+    color: {domain: ["Baseline assumption", "Alternative assumptions"], range: [C.wait, C.muted], legend: true},
+    marks: [
+      Plot.ruleX([0]),
+      Plot.dot(sensMain.filter((d) => d.variant !== "baseline"), {x: "d_home_access_min", y: "label", r: 4.5, fill: () => "Alternative assumptions",
+        fillOpacity: 0.6, channels: {Assumption: "assumption", Minutes: "d_home_access_min"}, tip: true}),
+      Plot.dot(sensMain.filter((d) => d.variant === "baseline"), {x: "d_home_access_min", y: "label", r: 7, fill: () => "Baseline assumption"}),
+      Plot.text(sensMain.filter((d) => d.variant === "baseline"), {x: "d_home_access_min", y: "label", text: (d) => sgn(d.d_home_access_min), dy: -13, fill: C.wait})
+    ]
+  });
+}
+```
+
+```{ojs}
+html`<table class="robust"><tr><th>Assumption</th><th>Order unchanged</th><th>Lowest hotspot overlap</th><th>Robust</th></tr>${
+  Object.entries(variantLabel).slice(1).map(([v, name]) => { const h = hot.filter((d) => d.variant === v);
+    return html`<tr><td>${name}</td><td>${h[0].main_order_unchanged ? "✓" : "✗"}</td><td>${h[0].min_jaccard.toFixed(2)}</td>
+      <td class=${h.every((d) => d.robust) ? "yes" : "no"}>${h.every((d) => d.robust) ? "✓" : "✗"}</td></tr>`; })
+}</table>`
+```
+
+The minutes depend on how waiting is counted, but every scenario keeps its direction and order. Two assumptions fail the hotspot test: with 10 candidate stops, tracts near the top-10% cut-off swap in and out; under the 30-minute cap, the places where doubled headways hurt most move from the outer hourly routes to the frequent corridors.
+
+```{ojs}
+source("data/web/sensitivity.csv, data/web/hotspots.csv (notebook 06c). Robust: hotspot overlap (Jaccard) of at least 0.6 and the same order.")
+```

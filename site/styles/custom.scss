@@ -1,0 +1,45 @@
+/*-- scss:defaults --*/
+// Palette shared with site/js/map-core.js (site/PLAN.md §9)
+$body-bg: #0b1020;
+$body-color: #e6e8ef;
+$text-muted: #9aa3b5;
+$navbar-bg: #151b2e;
+$footer-bg: #151b2e;
+$card-bg: #151b2e;
+$link-color: #4cc9f0;
+$primary: #4cc9f0;
+
+$lit: #f2b84b;
+$poorly-lit: #5b6b8c;
+$night: #4cc9f0;
+$owl: #b388ff;
+$faster: #2ec4a6;
+$slower: #ff6b6b;
+$neutral: #3a4052;
+$priority: #f72585;
+
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap";
+
+/*-- scss:rules --*/
+body { font-variant-numeric: tabular-nums; }
+.figure-source, .legend-inline { color: $text-muted; font-size: 0.85rem; }
+.figure-source { margin-top: -0.25rem; }
+figure svg, .cell-output-display svg { max-width: 100%; height: auto; }
+.cell-output-display h2 { font-size: 1.05rem; font-weight: 600; margin: 1rem 0 0.25rem; }
+:root { --plot-background: transparent; }
+svg[class^="plot"], figure[class^="plot"] { background: transparent !important; color: $body-color; }
+/* Results "Who bears it": Q1 marks dimmed until the pointer is on the chart */
+.q1 { opacity: .12; transition: opacity .2s ease; }
+figure:hover .q1 { opacity: 1; }
+/* Results: key number leading a paragraph (as on the Story page) */
+.big-n { display: block; font-size: 2.6rem; font-weight: 700; line-height: 1.1; color: $night; margin-bottom: .3rem; }
+/* Results "Sensitivity": robustness table */
+table.robust { width: 100%; max-width: 760px; border-collapse: collapse; font-size: .92rem; margin: .5rem 0 1rem; }
+table.robust th { color: $text-muted; font-weight: 400; text-align: left; padding: 6px 8px; border-bottom: 1px solid #2a3150; }
+table.robust td { padding: 6px 8px; border-bottom: 1px solid #1f263b; }
+table.robust td + td, table.robust th + th { text-align: center; }
+table.robust td.yes { color: $faster; font-weight: 700; } table.robust td.no { color: $slower; font-weight: 700; }
+/* Limitations: which part of the site each limitation affects */
+.affects { display: block; margin-top: .15rem; color: $text-muted; font-size: .82rem; }
+.affects::before { content: "Affects: "; }

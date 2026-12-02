@@ -1,0 +1,38 @@
+project:
+  type: website
+  render:
+    - index.qmd
+    - site/*.qmd
+    - notebooks/*.ipynb
+  resources:
+    - data/web/
+    - site/js/
+    - site/figures/
+
+website:
+  title: "How to Keep Philadelphia Running Well After Dark?"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Story
+      - text: Method & Data
+        menu:
+          - href: site/data.qmd
+            text: Data
+          - href: site/methods.qmd
+            text: Methods
+      - href: site/explore.qmd
+        text: Explore
+      - href: site/results.qmd
+        text: Results
+      - href: site/limitations.qmd
+        text: Limitations
+    right:
+      - icon: github
+        href: https://github.com/Daisy91222/Night-Shift-Philly
+
+format:
+  html:
+    theme: [darkly, site/styles/custom.scss]
+    toc: true
+    code-fold: true

@@ -1,0 +1,91 @@
+---
+title: Methods
+subtitle: How access, lighting and service changes are measured
+mermaid:
+  theme: dark
+---
+
+One notebook per step; every parameter is set in `config.py`. Each step reads only the outputs of earlier steps, and each scenario changes only the table of night stops and routes before re-running the same functions.
+
+## Pipeline
+
+```{mermaid}
+flowchart LR
+  A["1 · Data<br/>ACS, PUMS, LODES,<br/>GTFS, OSM, lights"] --> B["2 · Commuters<br/>home and work<br/>on the walk network"]
+  B --> C["3 · Night service<br/>stops, routes,<br/>headways"]
+  C --> D["4 · Access<br/>walk + wait,<br/>lighting"]
+  D --> E["5 · Scenarios<br/>11 service changes"]
+  E --> F["6 · Equity and<br/>sensitivity"]
+```
+
+## Steps
+
+| Step | What it does | Used on this site |
+|---|---|---|
+| **1 · Data** | | |
+| `src/fetch.py` | Downloads every source unchanged to `data/raw/` (see the Data page) | Data |
+| **2 · Commuters** | | |
+| [00 Walk network](../notebooks/00_network.ipynb) | Builds the OpenStreetMap walk network that every later step uses | All |
+| [01 Profile](../notebooks/01_profile.ipynb) | Compares night-shift and daytime commuters in PUMS and estimates each industry's night share | Story 1 |
+| [02 Place commuters](../notebooks/02_place_on_network.ipynb) | Places home ends (ACS tracts) and work ends (LODES jobs × night shares) on walk-network nodes | Story 2 |
+| **3 · Night service** | | |
+| [03 Night service](../notebooks/03_night_service.ipynb) | Counts boardings 00:00–05:00 per stop × route × direction and turns them into headways | Story 3, Explore |
+| **4 · Access** | | |
+| [04 Access](../notebooks/04_access.ipynb) | Picks the best route at each commuter's three nearest night stops by walk + ½ headway; 800 m coverage | Story 3–4, Explore baseline |
+| [04b OD connectivity](../notebooks/04b_od_connectivity.ipynb) | Classes home–work flows as direct, one transfer or not connected | Story 6 |
+| [05a Lighting](../notebooks/05a_lighting.ipynb) | Rates every street and stop by working lamps per 100 m, net of 311 outages | Story 5 |
+| [05b Corridors](../notebooks/05b_corridors.ipynb) | Traces each walk to the stop, sums walkers on street blocks and finds busy, poorly lit blocks | Story 5, Policy suggestions |
+| **5 · Scenarios** | | |
+| [06 Scenarios](../notebooks/06_scenarios.ipynb) | Runs 11 changes to night service and compares every commuter with today | Story 7–8, Explore, Results |
+| **6 · Equity and sensitivity** | | |
+| [06b Who bears it](../notebooks/06b_regression.ipynb) | Compares outcomes across car-free, poverty, race and income quartiles of tracts | Explore, Results › Who bears it |
+| [06c Sensitivity](../notebooks/06c_sensitivity.ipynb) | Re-runs everything with 5 or 10 candidate stops, a full-headway wait or a 30-minute cap | Results › Sensitivity |
+
+## Definitions
+
+| Term | Definition |
+|---|---|
+| Night-shift commuter | Leaves home 00:00–04:59, or 16:00–20:59 so the trip home is after midnight |
+| Night service | A stop × route with at least 3 trips in 00:00–05:00 and 2 in 01:00–04:00 |
+| Headway | Minutes between buses: 300 ÷ night trips |
+| Walk + wait (access time) | Walk to the stop at 1.3 m/s + ½ headway, for the best route at the 3 nearest night stops |
+| Coverage | Within an 800 m walk of a night stop |
+| Poorly lit | Fewer than 1 working lamp per 100 m |
+| Exposed | 50 m or more of the walk on poorly lit streets |
+| Priority block | Top 10% of night walking flow and poorly lit |
+| Affected | Route cut: 10+ min slower or no stop left; doubled headways: 1.5 × slower; improvement: 10+ min faster |
+| Direct / one transfer | A night route near home serves the workplace / two routes share a stop or have stops within 100 m |
+
+## Key parameters
+
+| Parameter | Value |
+|---|---|
+| Night window <small>`NIGHT_START_S`–`NIGHT_END_S`</small> | 00:00–05:00 |
+| Night service <small>`OWL_MIN_TRIPS` / `OWL_MIN_DEEP_TRIPS`</small> | 3 trips in 00:00–05:00, 2 in 01:00–04:00 |
+| Walking speed <small>`WALK_SPEED_MPS`</small> | 1.3 m/s |
+| Candidate stops <small>`N_CANDIDATE_STOPS`</small> | 3 nearest night stops |
+| Search / coverage radius <small>`SEARCH_RADIUS_M` / `COVERAGE_RADIUS_M`</small> | 1,600 m / 800 m walk |
+| Schedule delay <small>`SCHEDULE_DELAY_FACTOR`</small> | ½ × headway, no cap |
+| Transfer distance <small>`TRANSFER_RADIUS_M`</small> | 100 m |
+| Poorly lit <small>`POORLY_LIT_PER_100M`</small> | fewer than 1 working lamp per 100 m |
+| Exposed walk <small>`EXPOSED_MIN_POORLY_LIT_M`</small> | 50 m or more on poorly lit streets |
+| Priority block <small>`PRIORITY_FLOW_TOP`</small> | top 10% of walking flow and poorly lit |
+| Affected <small>`AFFECTED_DELTA_MIN` / `AFFECTED_RATIO`</small> | 10 min slower (route cut), 1.5 × (doubled headways), 10 min faster (improvement) |
+
+## Changes from the proposal
+
+::: {.callout-note collapse="true" appearance="simple" title="Show the comparison"}
+| Aspect | Proposal | Final approach |
+|---|---|---|
+| Efficiency and safety | Safety included waiting time | Efficiency = walk + schedule delay; safety = poorly lit walk + stop lighting, no waiting |
+| Dependency measure | B25044 car-free households | B08141 car-free commuters, shown as an overlap with night-shift density |
+| Work end | Three night-heavy sectors | All 20 LODES sectors × PUMS industry night shares; three alternatives kept |
+| Poorly lit | Pole density or unrepaired outages | Fewer than 1 working lamp per 100 m, net of 311 outage lamp-days |
+| Headway | Per stop | Per stop × route × direction |
+| Night service | No explicit threshold | At least 3 trips in 00:00–05:00 and 2 in 01:00–04:00, independent of the official Owl list |
+| Scenarios | Doubled headways, no B1 OWL, no L1 OWL | 11 scenarios: the three cuts, a halving reference, three improvements, and four cost-saving options (no-rider routes, least-loss cuts of 10% and 20%, reallocation) |
+| Connectivity | Not planned | Step 4b: OD route-topology check (direct, one transfer, not connected) |
+| Equity test | Comparison of affected shares | Step 6b: grouped binomial and weighted linear models by car-free quartile, plus poverty, race, ethnicity, income deciles and distance to City Hall |
+| Sensitivity | Lighting threshold, work proxy and "affected" thresholds | Step 6c: number of candidate stops (3, 5, 10) and the waiting assumption (½ headway, full headway, cap of 30 minutes) |
+| Deliverable | Quarto report + Panel dashboard | Multi-page Quarto website with hand-written MapLibre maps; the Explore page replaces the dashboard |
+:::

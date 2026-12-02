@@ -1,0 +1,68 @@
+---
+title: Limitations & Reproduce
+---
+
+## Limitations
+
+### The three that matter most
+
+- **Waits are averages.** Trips are spread evenly over the night, so a missed bus on an uneven timetable can cost far more than half a headway. The minutes depend on how waiting is counted, but the direction and order of every scenario hold under every assumption tested. [Every minute on the site; see Results › Sensitivity]{.affects}
+- **Access stops at the first night route.** Walk plus wait measures how quickly a commuter gets onto a night bus, not the whole trip to work. The transfer check uses route maps only, with no timetables, direction or in-vehicle time. [Story 4 and 6, Explore]{.affects}
+- **Equity is measured by place, not by person.** Car-free, poverty and race shares describe tracts, not the night-shift commuters in them, and who loses depends mostly on where routes run. Read the direction of the quartile comparisons, not the size. [Explore equity panel, Results › Who bears it]{.affects}
+
+### Other limitations
+
+**The model**
+
+- Each commuter compares only the three nearest night stops. [All minutes; Results › Sensitivity also tests 5 and 10]{.affects}
+- Riders switch at once to the best remaining route; habits and safety preferences are ignored. [Explore]{.affects}
+- Costs count night trips only, and riders from outside the city are not modelled. [Policy suggestions, Explore cost-saving]{.affects}
+- One weekday in November 2026 stands in for all weekday service; weekends are not modelled. [All results]{.affects}
+
+**Who is counted**
+
+- PUMS covers Pennsylvania residents only, so New Jersey and Delaware commuters are missing. [Story 1]{.affects}
+- Industry night shares and the evening share of late departures are citywide values. [Story 2]{.affects}
+- Night-shift density and car-free share come from separate tables, so the map shows overlap, not car-free night workers. [Story 2]{.affects}
+- LODES home locations are synthetic, so connectivity is reported by home tract only. [Story 6]{.affects}
+
+**Lighting**
+
+- Park, campus and private lights are not in the city's data, so some priority blocks on large sites may be lit. [Story 5, Policy suggestions]{.affects}
+- Poles with no lamp count are treated as dark, and a closed 311 case is not always a repaired lamp. [Story 5]{.affects}
+
+**Equity models**
+
+- Median income is suppressed for some tracts, and each sensitivity test changes one assumption at a time. [Results › Who bears it, Sensitivity]{.affects}
+
+## Reproduce
+
+**1. Environment** (pandana installs most reliably from conda-forge)
+
+```bash
+conda env create -f environment.yml
+conda activate night-shift
+cp .env.example .env        # add a Census API key
+```
+
+**2. Raw data.** Run the `fetch_*` functions in `src/fetch.py`; files over 50 MB are not in git.
+
+**3. Notebooks**, in this order. Each writes to `data/processed/`.
+
+| Order | Notebook | Needs |
+|---|---|---|
+| 1 | `00_network`, `01_profile`, `03_night_service` | raw data only |
+| 2 | `02_place_on_network` | 00, 01 |
+| 3 | `04_access`, `05a_lighting` | 02, 03 |
+| 4 | `04b_od_connectivity`, `05b_corridors` | 04, 05a |
+| 5 | `06_scenarios` | all of the above |
+| 6 | `06b_regression`, `06c_sensitivity` | 06 |
+
+**4. Web export and site**
+
+```bash
+python scripts/export_web.py   # writes data/web/ and prints checks
+quarto render                  # writes _site/
+```
+
+All parameters are in `config.py`.

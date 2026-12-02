@@ -23,3 +23,7 @@ site/node_modules/
 .quarto/
 
 .DS_Store
+_site/
+
+/.quarto/
+**/*.quarto_ipynb

@@ -1,0 +1,15 @@
+---
+title: Explore
+page-layout: custom
+toc: false
+include-in-header:
+  - text: |
+      <link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
+      <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+      <link href="styles/explore.css" rel="stylesheet">
+---
+
+```{=html}
+<div id="explore"></div>
+<script type="module" src="js/explore.js"></script>
+```

@@ -1,0 +1,237 @@
+---
+title: "How to Keep Philadelphia Running Well After Dark?"
+subtitle: "Night-shift commuters, overnight buses, and what service cuts would cost them"
+page-layout: full
+toc: false
+include-in-header:
+  - text: |
+      <link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
+      <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+      <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
+      <link href="site/styles/story.css" rel="stylesheet">
+---
+
+::: {#question}
+[Research question]{.q-label}
+
+[How easily can Philadelphia's night-shift commuters reach overnight transit, how much of the walk is in the dark, and who loses most when night service is cut or changed?]{.q-text}
+:::
+
+::::::: {#story}
+
+:::: {#graphic}
+```{=html}
+<div id="map"></div>
+<div id="chart"></div>
+<div id="diagram">
+<svg viewBox="0 0 600 560" role="img" aria-labelledby="dg-t dg-d" font-family="Inter, system-ui, sans-serif">
+<title id="dg-t">How access is measured</title>
+<desc id="dg-d">Step 1: a commuter compares the three nearest night stops and takes the route with the lowest walk plus wait (efficiency). Step 2: safety is measured along that chosen walk: metres on poorly lit streets and whether the stop is poorly lit. Scenarios re-run both; efficiency moves a lot, safety barely changes.</desc>
+<style>
+  .t { fill: #e6e8ef; font-size: 15px; } .m { fill: #9aa3b5; font-size: 12.5px; } .h { fill: #e6e8ef; font-size: 18px; font-weight: 600; }
+  .b { fill: #e6e8ef; font-size: 14px; font-weight: 600; } .c { fill: #4cc9f0; font-size: 13px; font-weight: 600; } .s { fill: #e6e8ef; font-size: 15px; font-weight: 600; }
+</style>
+<text class="h" x="0" y="22">How access is measured for each commuter</text>
+<text class="m" x="0" y="48">At home and at work: the lowest walk + wait among the three nearest night stops (1,600 m)</text>
+
+<!-- routes through the three candidate stops -->
+<line x1="270" y1="110" x2="590" y2="110" stroke="#3a4052" stroke-width="4"/>
+<line x1="270" y1="200" x2="590" y2="200" stroke="#4cc9f0" stroke-width="5"/>
+<line x1="270" y1="290" x2="590" y2="290" stroke="#3a4052" stroke-width="4"/>
+<text class="m" x="300" y="100">Route A · infrequent bus</text>
+<text class="c" x="300" y="190">Route B · frequent bus</text>
+<text class="m" x="300" y="280">Route C · infrequent bus</text>
+
+<!-- walks: dotted to the stops not chosen, lit / poorly lit segments to the chosen one -->
+<path d="M78 200 L262 112" stroke="#5b6b8c" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/>
+<path d="M78 200 L262 288" stroke="#5b6b8c" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/>
+<line x1="78" y1="200" x2="135" y2="200" stroke="#f2b84b" stroke-width="5" stroke-linecap="round"/>
+<line x1="135" y1="200" x2="195" y2="200" stroke="#5b6b8c" stroke-width="5" stroke-dasharray="7 5"/>
+<line x1="195" y1="200" x2="258" y2="200" stroke="#f2b84b" stroke-width="5" stroke-linecap="round"/>
+
+<!-- home -->
+<path d="M30 200 L54 178 L78 200 L78 226 L30 226 Z" fill="#151b2e" stroke="#e6e8ef" stroke-width="2"/>
+<text class="m" x="54" y="246" text-anchor="middle">home</text>
+
+<!-- stops -->
+<circle cx="270" cy="110" r="9" fill="#0b1020" stroke="#9aa3b5" stroke-width="2.5"/>
+<circle cx="270" cy="200" r="11" fill="#4cc9f0" stroke="#e6e8ef" stroke-width="2.5"/>
+<circle cx="270" cy="290" r="9" fill="#0b1020" stroke="#9aa3b5" stroke-width="2.5"/>
+<text class="c" x="300" y="222">chosen: lowest walk + wait</text>
+
+<!-- street legend -->
+<line x1="0" y1="338" x2="26" y2="338" stroke="#f2b84b" stroke-width="5" stroke-linecap="round"/>
+<text class="m" x="34" y="342">lit street</text>
+<line x1="110" y1="338" x2="136" y2="338" stroke="#5b6b8c" stroke-width="5" stroke-dasharray="7 5"/>
+<text class="m" x="144" y="342">poorly lit street (&lt; 1 working lamp per 100 m)</text>
+
+<!-- 1 efficiency (used to choose) and 2 safety (measured on the chosen walk) -->
+<rect x="0" y="372" width="290" height="96" rx="8" fill="#151b2e" stroke="#4cc9f0" stroke-width="1.5"/>
+<text class="s" x="16" y="402">1 · Choose the route by efficiency</text>
+<text class="t" x="16" y="440">walk time + ½ × headway</text>
+
+<rect x="310" y="372" width="290" height="96" rx="8" fill="#151b2e" stroke="#f2b84b" stroke-width="1.5"/>
+<text class="s" x="326" y="402">2 · Then measure safety</text>
+<text class="t" x="326" y="430">metres on poorly lit streets</text>
+<text class="t" x="326" y="454">+ is the stop poorly lit?</text>
+
+<!-- scenarios -->
+<rect x="0" y="484" width="600" height="72" rx="8" fill="none" stroke="#3a4052" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="b" x="16" y="511">Scenarios</text>
+<text class="m" x="16" y="534">Change only the stop × route table (cut a route, change headways), then re-run 1 and 2</text>
+<text class="m" x="16" y="550">for every commuter. Efficiency moves a lot; safety barely changes.</text>
+</svg>
+</div>
+<div id="swipe">
+  <div id="map2"></div>
+  <div class="swipe-line"></div><div class="swipe-knob"></div>
+  <span class="swipe-tag l">OWL lines only</span><span class="swipe-tag r">All night routes</span>
+  <input id="swipe-range" type="range" min="0" max="100" value="50" aria-label="Compare OWL lines only (left) with all night routes (right)">
+</div>
+<div id="legend" class="off"></div>
+```
+::::
+
+:::: {#steps}
+
+::: {.step data-step="open"}
+### Map: Philadelphia's night bus network
+
+[About [–]{data-k="n_night_k"}]{.big-n} workers commute between midnight and 5 a.m., including evening-shift workers returning home late (ACS PUMS, 2020–2024 5-year sample). Defined by industry rather than travel time, Philadelphia's night economy employs about 94,000 people directly, including 33,600 in night-shift industries ([City of Philadelphia](https://phila.gov/media/20250404102259/Summary-Impact-Study-Philadelphia-Nighttime-Economy-Year-2025.pdf){target="_blank"}). The city's nighttime economy director calls third-shift workers "instrumental in making sure the city hums 24 hours a day" ([Philadelphia Inquirer](https://www.inquirer.com/news/philadelphia-nighttime-economy-report-20250609.html){target="_blank"}).
+
+The transit they rely on is fragile. SEPTA's 2025 plan to close a $213 million deficit would have cut 45% of service, imposed a 9 p.m. rail curfew and eliminated the B1 and L1 OWL ([SEPTA](https://www.septa.org/news/septa-budget-service-cut-fare-increase-workforce-reductions-to-fill-deficit/){target="_blank"}; [SEPTA](https://www.rtands.com/wp-content/uploads/2025/08/SEPTA-FundingCrisis_MethodologyReport_NoPct.pdf){target="_blank"}). A two-year, $394 million transfer of capital funds reversed the first round of cuts within weeks and halted the rest, but overnight service has still eroded: Route 73 lost its Owl service in August 2026 ([Billy Penn](https://billypenn.com/2026/08/19/septa-new-bus-network-revolution-routes-phase-one-changes/){target="_blank"}), and PATCO's weekday overnight suspension continues into 2027 ([PATCO](https://www.ridepatco.org/news/PATCO-to-Continue-Current-Weekday-Overnight-Service-Schedule.html){target="_blank"}). With the transfer ending in July 2027 and no state solution yet, SEPTA calls its future "uncertain" ([SEPTA](https://www.septa.org/news/fy27-operating-capital-budgets/){target="_blank"}).
+:::
+
+::: {.step data-step="profile"}
+### 1. Who rides at night
+
+[Chart: Night-shift vs daytime commuters]{.fig-name}
+
+[[–]{data-k="inc_night"}]{.big-n} is the median household income of night-shift commuters, against [–]{data-k="inc_day"} for daytime commuters. They are not daytime commuters on a later clock: they are more often Black ([–]{data-k="black_night"}% vs [–]{data-k="black_day"}%), and about twice as likely to work in transportation and warehousing ([–]{data-k="tw_night"}% vs [–]{data-k="tw_day"}%) or in hotels and restaurants ([–]{data-k="af_night"}% vs [–]{data-k="af_day"}%).
+
+As a group, they are about as likely to live without a car ([–]{data-k="cf_night"}% vs [–]{data-k="cf_day"}%). For those who do, the night bus is often the only way to work.
+:::
+
+::: {.step data-step="measured"}
+### How we measured
+
+[Diagram: How access is measured]{.fig-name}
+
+Every night-shift commuter is placed on the city's walk network, at home and at work. For each one we find the best night route at the three nearest night stops, and measure two things:
+
+- **Efficiency:** the walk to the stop, plus half the time between buses (the average wait).
+- **Safety:** how much of the walk is on poorly lit streets, and whether the stop itself is poorly lit.
+
+Each scenario changes only the table of stops and routes, then re-runs the same model. The details are on the [Methods](site/methods.qmd) page.
+:::
+
+::: {.step data-step="bivar"}
+### 2. Where night workers live
+
+[Map: Night-shift density and car-free share by tract]{.fig-name}
+
+[[–]{data-k="biv_n"} tracts]{.big-n} are in the top third on both night-shift density and car-free share, the darkest blue on the map. They are home to [–]{data-k="biv_share"}% of night-shift commuters, mostly in North Philadelphia, West Philadelphia and parts of the lower Northeast and Southwest. Lighter blue marks tracts high on one and middle on the other.
+
+The overlap sits close to the centre. Almost all of the darkest tracts lie in the inner city, in a band running north along Broad Street and west along Market Street. The far Northeast and the northwest, where most commuters have a car, are almost entirely gray. On their own, the two measures look different: high night-shift density is spread widely, reaching well into the Northeast, while high car-free shares are concentrated in North and West Philadelphia.
+
+The census does not cross the two counts, so the map shows where they overlap, not how many night workers are car-free.
+
+```{=html}
+<div id="bivtoggle" role="group" aria-label="Map variable">
+  <button data-m="both" class="on">Both</button><button data-m="night">Night-shift density</button><button data-m="carfree">Car-free share</button>
+</div>
+```
+:::
+
+::: {.step data-step="owl"}
+### 3. Two OWL lines are not the night network
+
+[Map: Within an 800 m walk of a night stop, OWL lines only (left) vs all night routes (right)]{.fig-name}
+
+[[–]{data-k="cov_owl"}%]{.big-n} of night-shift commuters would live within an 800 m walk of a stop if only the two OWL lines ran at night. Those [–]{data-k="owl_stops"} stops form a narrow cross along Broad and Market Streets.
+
+[[–]{data-k="cov_night"}%]{.big-n} of night-shift commuters live within an 800 m walk of a night stop, close to the [–]{data-k="cov_day"}% for daytime stops. Many ordinary routes keep running all night: counting every route with at least three trips between midnight and 5 a.m., there are [–]{data-k="night_stops"} night stops.
+
+The question is not whether a stop is nearby. It is how often the bus comes.
+:::
+
+
+::: {.step data-step="wait"}
+### 4. Waiting is the cost
+
+[Map: Mean walk + wait to a night route, by home tract]{.fig-name}
+
+[[–]{data-k="delay_share"}%]{.big-n} of the time it takes to get onto a night route from home is spent waiting for the bus. For the median night-shift commuter, the whole trip to a night route takes [–]{data-k="med_access"} minutes.
+
+Access is slowest in the northwest, where buses are rare *and* stops are far, and in the Northeast beyond Roosevelt Boulevard.
+:::
+
+::: {.step data-step="walk"}
+### 5. The last block or two
+
+[Map: Night walking and street lighting, Navy Yard]{.fig-name}
+
+[[–]{data-k="med_walk"} m]{.big-n} is the median walk from home to the night stop, mostly on well-lit streets. Only [–]{data-k="exp_home"}% of commuters walk 50 m or more on poorly lit streets from home.
+
+Walks to work are darker ([–]{data-k="exp_work"}%). Night jobs cluster on large sites such as the Navy Yard, where the Broad Street night bus ends and workers walk the last stretch on roads with almost no city lamps. [–]{data-k="priority"} busy, poorly lit blocks stand out, most of them on sites like this.
+:::
+
+::: {.step data-step="transfer"}
+### 6. Transfers and dead ends
+
+[Map: Night trips to work reachable directly or with one transfer]{.fig-name}
+
+[[–]{data-k="od_direct"}%]{.big-n} of night-shift trips within the city can ride straight through to work. Reaching a night route is not the same as reaching work: [–]{data-k="od_transfer"}% need one transfer, which can add a long wait with buses this infrequent, and [–]{data-k="od_none"}% cannot get there with at most one transfer.
+
+Connectivity falls from the centre to the edges. Shares are highest in Center City and along Market Street into West Philadelphia, and stay high down Broad Street into South Philadelphia, where many night routes cross. The farther a tract is from Center City, the fewer of its trips can reach work within one transfer. The lowest shares are at the edges of the city: the northwest, the far Northeast and the southwest corner.
+:::
+
+::: {.step data-step="cut"}
+### 7. Cutting an OWL line
+
+[Map: Change in access time without B1 OWL]{.fig-name}
+
+[[–]{data-k="b1_q4"}%]{.big-n} of commuters in the most car-free quarter of tracts would be affected by removing B1 OWL, against [–]{data-k="b1_q1"}% in the least car-free quarter.
+
+Overall, the cut affects only [–]{data-k="b1_aff"}% of night-shift commuters, but those riders have no equally frequent bus to fall back on.
+:::
+
+::: {.step data-step="realloc"}
+### 8. Which routes matter more than how many trips
+
+[Map: Change in access time when cuts are reallocated]{.fig-name}
+
+[−[–]{data-k="re_d"} min]{.big-n} per commuter, at no extra cost. Spending the trips from the cheapest [–]{data-k="trim_trips"}% of cuts on the slowest well-used routes keeps the budget flat ([–]{data-k="re_trips"}% trips). That is close to the [–]{data-k="tiers_d"} minutes from upgrading every route to at least half-hourly service, which needs [–]{data-k="tiers_trips"}% more trips.
+
+Night service is spread unevenly: cutting those [–]{data-k="trim_trips"}% of night trips on their own changes mean access by [–]{data-k="trim_d"} minutes.
+
+The gains spread across most of the city, and are largest in the Northeast, the northwest and parts of North and South Philadelphia, where the upgraded routes had run every 40 minutes or less often. No tract ends up slower than today.
+:::
+
+::: {.step data-step="end"}
+### Explore the map
+
+See every scenario, stop and street block for yourself, or read the full results.
+
+[Explore the map →](site/explore.qmd){.btn .btn-primary} [Results](site/results.qmd){.btn .btn-outline-light}
+:::
+
+::::
+
+:::::::
+
+::: {#sources}
+### Sources
+
+1. City of Philadelphia, Department of Commerce (2025). *Philadelphia After Dark: Key Drivers and Trends in the Nighttime Economy*. [phila.gov](https://phila.gov/media/20250404102259/Summary-Impact-Study-Philadelphia-Nighttime-Economy-Year-2025.pdf){target="_blank"}
+2. *Philadelphia Inquirer* (9 June 2025). "Philadelphia's nighttime economy is $26B industry, report says." [inquirer.com](https://www.inquirer.com/news/philadelphia-nighttime-economy-report-20250609.html){target="_blank"}
+3. SEPTA (10 April 2025). "SEPTA Budget: 45% Service Cut, 21.5% Fare Increase & Workforce Reductions to Fill Deficit." [septa.org](https://www.septa.org/news/septa-budget-service-cut-fare-increase-workforce-reductions-to-fill-deficit/){target="_blank"}
+4. SEPTA (August 2025). *Service Reduction Proposal: Funding Crisis Methodology Report*. [rtands.com](https://www.rtands.com/wp-content/uploads/2025/08/SEPTA-FundingCrisis_MethodologyReport_NoPct.pdf){target="_blank"}
+5. *Billy Penn* (19 August 2026). "SEPTA's bus network changes: What to know about Phase 1." [billypenn.com](https://billypenn.com/2026/08/19/septa-new-bus-network-revolution-routes-phase-one-changes/){target="_blank"}
+6. PATCO (25 August 2026). "PATCO to Continue Current Weekday Overnight Service Schedule." [ridepatco.org](https://www.ridepatco.org/news/PATCO-to-Continue-Current-Weekday-Overnight-Service-Schedule.html){target="_blank"}
+7. SEPTA (25 June 2026). "SEPTA Board Approves Fiscal Year 2027 Operating & Capital Budgets." [septa.org](https://www.septa.org/news/fy27-operating-capital-budgets/){target="_blank"}
+:::
+
+```{=html}
+<script type="module" src="site/js/story.js"></script>
+```

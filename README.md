@@ -2,6 +2,8 @@
 
 Transit access and vulnerability of Philadelphia's night-shift commuters, and how cuts to Owl service affect efficiency and safety. MUSA 5500 final project.
 
+**Website:** https://Daisy91222.github.io/Night-Shift-Philly/
+
 Design details and decisions are in the project's engineering log. This README only explains how the code is organized and the order to run it in.
 
 ## Run order
@@ -40,7 +42,7 @@ data/raw/        Raw downloads, read-only; files over 50 MB are not in git
 data/processed/  Outputs of each step, the only hand-off point between steps
 data/web/        Lightweight files exported for the website and dashboard
 dashboard/       Panel dashboard
-site/            Website (Quarto or Vite, to be decided)
+site/            Website pages, JS and styles (Quarto + MapLibre; plan in site/PLAN.md)
 ```
 
 ## Three conventions
