@@ -136,7 +136,8 @@ md("""
   Kensington and Frankford, West Philadelphia along Market Street), where many people depend on the one frequent night line.
 - **Doubling headways** adds slightly less time in car-free tracts (20.9 against 24.4 minutes; 3.5 minutes less in quartile 4).
   Car-free neighbourhoods are served by more frequent routes, and doubling adds the most where headways were already long, in the
-  car-owning outer neighbourhoods.
+  car-owning outer neighbourhoods. This rests on waits that keep growing with the headway: if waits are capped at 30 minutes, the
+  most car-free quartile loses 2.3 minutes more instead (step 6c).
 - **Every improvement helps car-owning tracts more.** The share of commuters saving 10 minutes or more falls from the least to the
   most car-free quartile under all three options: 30/60-min tiers 34% to 23% (odds ratio 0.56), cap 15 min 70% to 38%, top 10 routes doubled 33% to 3%. Car-free
   neighbourhoods already sit on the most frequent routes (often 30 minutes or better, which the tiers leave unchanged), so the minutes to
@@ -306,6 +307,7 @@ md("""
 - ACS shares cover all commuters (car-free) or all residents (poverty, race), not night-shift workers alone.
 - Route-cut outcomes are driven by geography (who lives along Broad Street or the Market–Frankford corridor), which the quartiles
   only partly capture; residual clustering (section 5) is a sign of this.
+- The direction for doubled headways depends on the waiting assumption: it reverses when waits are capped at 30 minutes (step 6c).
 - Distance to City Hall is a simple ring measure: it does not separate the Northeast from North Philadelphia at the same distance.
 - Median household income is missing for 28 of the 397 tracts in the models (ACS suppression), so the income results use fewer tracts.
 """)

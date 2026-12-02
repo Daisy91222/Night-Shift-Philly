@@ -148,7 +148,7 @@ dumbbell(["improve_tiers", "improve_cap15", "improve_top10", "headway_half", "re
 ```
 
 ```{ojs}
-md`Doubling every headway is the exception: it adds ${f(eqRow("headway_x2", 1).mean_d_min)} minutes per commuter in the least car-free quarter and ${f(eqRow("headway_x2", 4).mean_d_min)} in the most, because car-free tracts sit on the more frequent routes.`
+md`Doubling every headway is the exception: it adds ${f(eqRow("headway_x2", 1).mean_d_min)} minutes per commuter in the least car-free quarter and ${f(eqRow("headway_x2", 4).mean_d_min)} in the most, because car-free tracts sit on the more frequent routes. This direction rests on waits that grow with the headway: if long waits are capped at 30 minutes, the most car-free tracts lose more instead (see Sensitivity).`
 ```
 
 The models below compare the most and least car-free quarters directly: odds ratios for the share affected, or the difference in minutes for doubled headways. Residuals cluster in space, so read the direction, not the size.
@@ -210,7 +210,7 @@ html`<table class="robust"><tr><th>Assumption</th><th>Order unchanged</th><th>Lo
 }</table>`
 ```
 
-The minutes depend on how waiting is counted, but every scenario keeps its direction and order. Two assumptions fail the hotspot test: with 10 candidate stops, tracts near the top-10% cut-off swap in and out; under the 30-minute cap, the places where doubled headways hurt most move from the outer hourly routes to the frequent corridors.
+The minutes depend on how waiting is counted, but every scenario keeps its direction and order. Two assumptions fail the hotspot test: with 10 candidate stops, tracts near the top-10% cut-off swap in and out; under the 30-minute cap, the places where doubled headways hurt most move from the outer hourly routes to the frequent corridors, and the most car-free tracts then lose more than the least.
 
 ```{ojs}
 source("data/web/sensitivity.csv, data/web/hotspots.csv (notebook 06c). Robust: hotspot overlap (Jaccard) of at least 0.6 and the same order.")

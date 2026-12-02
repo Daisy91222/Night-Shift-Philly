@@ -546,8 +546,8 @@ as_pct(si, ["p", "se"]).round(1)
 md("""
 ## 11. D. Industry night shares
 
-Left: bars are the shrunk share p̃ₖ that step 2 multiplies by LODES jobs, sorted. Black ticks are the ATUS 2024–2025 national share
-used in the step 6c sensitivity version (ATUS counts anyone who usually works evening, night or rotating shifts, a wider definition,
+Left: bars are the shrunk share p̃ₖ that step 2 multiplies by LODES jobs, sorted. Black ticks are the ATUS 2024–2025 national share,
+shown for comparison (ATUS counts anyone who usually works evening, night or rotating shifts, a wider definition,
 so its level is higher; compare the ordering, not the level). ATUS is published only by BLS supersector, so industries in the same
 supersector share one value (e.g. arts and entertainment inherits leisure and hospitality's 40%). The dashed line is the all-industry
 share. Industries with fewer than 100 records are left out of the figure (their raw share pₖ is unreliable); their values, and

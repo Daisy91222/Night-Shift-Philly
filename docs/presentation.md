@@ -91,7 +91,7 @@ Finally, a cost-neutral option. We drop the routes that cost the least access pe
 
 *[Open Results, scroll to "Who bears it", hover the first chart]*
 
-Across all scenarios, the pattern is consistent. Cutting an OWL line falls on car-free tracts. *[hover the second chart]* Every improvement helps car-owning tracts more. Doubling headways is the exception: it hurts the outer, car-owning areas slightly more, because their buses were already infrequent.
+Across all scenarios, the pattern is consistent. Cutting an OWL line falls on car-free tracts. *[hover the second chart]* Every improvement helps car-owning tracts more. Doubling headways is the exception: it hurts the outer, car-owning areas slightly more, because their buses were already infrequent. That one depends on how we count waiting: if long waits are capped at 30 minutes, it reverses.
 
 *[Scroll to Sensitivity]*
 

@@ -136,7 +136,8 @@ LODES is already at block level, so the tract step is skipped. Block value = Σ�
 | three_sector | 1 for CNS08, 16, 18 and nothing else (original plan; measured in jobs, not night-shift workers) |
 | pums_no_cns16 | p̃ₖ without healthcare CNS16 |
 
-The four versions have different totals; step 6c compares only rankings and hotspots, not absolute numbers.
+The four versions have different totals, so only their rankings, not absolute numbers, should be compared; the main results use
+pums, and step 6 tables list the other three for reference.
 """)
 code("""
 atus = pd.read_csv(config.RAW / "atus" / "atus_night_share.csv").set_index("CNS")
@@ -313,7 +314,8 @@ input totals.
 
 **Work end (section 5).** Weighting LODES jobs by the step 1 industry night shares p̃ₖ gives about 47,400 night-shift workers at
 Philadelphia workplaces, 6.2% of 762,500 jobs (PUMS: 6.0%). The three other versions have different totals (ATUS 14.5%, the three-sector
-jobs count 39.4%, p̃ₖ without health care 4.2%), so step 6c compares their rankings and hotspots, not their totals.
+jobs count 39.4%, p̃ₖ without health care 4.2%), so only their rankings, not their totals, should be compared;
+the main results use the PUMS version, and step 6 tables list the others for reference.
 
 **Where they live and work (section 6).** Night-shift commuters live across a wide area, densest in North, West and Southwest
 Philadelphia and the lower Northeast; the 20 densest tracts hold 13% of them. Their workplaces are far more concentrated, in Center City,

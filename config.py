@@ -90,7 +90,7 @@ BLOCK_NODE_BUFFER_M = 15
 
 # All 20 LODES WAC industries enter the work end: block value = Σₖ CNSk jobs × p̃ₖ (p̃ₖ from step 1, 01_industry_night_share.csv)
 WORK_SECTORS = [f"CNS{i:02d}" for i in range(1, 21)]
-WORK_VERSIONS = {  # Work-end methods compared in the step 6c sensitivity analysis
+WORK_VERSIONS = {  # Work-end weightings; pums is the main one, the others are listed in step 6 tables for reference
     "pums": "PUMS-weighted, all industries (main result)",
     "atus": "Weighted by national ATUS shares (data/raw/atus/atus_night_share.csv)",
     "three_sector": "Original 3 sectors CNS08/16/18, unweighted",
