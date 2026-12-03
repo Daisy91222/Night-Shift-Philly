@@ -148,9 +148,9 @@ The census does not cross the two counts, so the map shows where they overlap, n
 
 [Map: Within an 800 m walk of a night stop, OWL lines only (left) vs all night routes (right)]{.fig-name}
 
-[[–]{data-k="cov_owl"}%]{.big-n} of night-shift commuters would live within an 800 m walk of a stop if only the two OWL lines ran at night. Those [–]{data-k="owl_stops"} stops form a narrow cross along Broad and Market Streets.
-
 [[–]{data-k="cov_night"}%]{.big-n} of night-shift commuters live within an 800 m walk of a night stop, close to the [–]{data-k="cov_day"}% for daytime stops. Many ordinary routes keep running all night: counting every route with at least three trips between midnight and 5 a.m., there are [–]{data-k="night_stops"} night stops.
+
+[[–]{data-k="cov_owl"}%]{.big-n} is all the two OWL lines would reach on their own. Their [–]{data-k="owl_stops"} stops form a narrow cross along Broad and Market Streets; the rest of the night network comes from ordinary routes. At the work end the share is higher, [–]{data-k="cov_owl_work"}%, because night jobs cluster along those two streets, but most night-shift workers live far from them.
 
 The question is not whether a stop is nearby. It is how often the bus comes.
 :::
