@@ -3,7 +3,7 @@
 How well Philadelphia's night-shift commuters can reach overnight transit, how much of that walk is poorly lit, and how cuts,
 improvements or a reallocation of night service would change it. MUSA 5500 final project.
 
-**Website:** https://Daisy91222.github.io/Night-Shift-Philly/ (story, interactive scenario maps, results and methods)
+**[See results here](https://Daisy91222.github.io/Night-Shift-Philly/)**
 
 ## Why it matters
 
