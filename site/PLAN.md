@@ -76,7 +76,7 @@ data/web/                   前端唯一数据源
 notebooks/*.ipynb           渲染成 /notebooks/*.html，Methods 页链接过去
 ```
 
-`docs/` 里已有 `technical_documentation.ipynb`，不要用 `docs/` 作输出目录。输出用默认 `_site/`。
+`docs/` 里放演讲稿，不要用 `docs/` 作输出目录。输出用默认 `_site/`。
 
 ---
 
