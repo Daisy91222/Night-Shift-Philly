@@ -25,22 +25,15 @@ changes would hurt or help them most.
 *Every scenario modelled: change in night trips (x) against change in the time to get onto a night bus (y). Points below the
 dashed line do better than scaling all service up or down evenly.*
 
-- **The cost of night transit is the wait, not the walk.** 93.5% of night-shift commuters live within an 800 m walk of a night
-  stop, almost as many as for daytime stops. But most night routes come every hour or less often, so getting onto a bus takes a
-  median of 23.6 minutes from home, and 87% of that is waiting.
-- **The walk is short and mostly lit.** The median walk to a night stop is under 200 m, and only 8.5% of the city's street length
-  is poorly lit. Dark walks are concentrated at the city's edges and on large work sites such as the Navy Yard.
-- **Reaching a bus is not reaching work.** Only 16.5% of night trips can ride straight through to work; about a quarter cannot get
-  there with one transfer.
-- **Cutting an OWL line is small for the city and large for its riders.** Removing B1 OWL adds half a minute on average, but 26
-  minutes for the commuters who use it, and it falls on the most car-free neighbourhoods.
-- **Which routes run matters more than how many trips.** About 10% of night trips can be cut with no loss of access. Spending those
-  trips on the slowest well-used routes saves 5.3 minutes per commuter at no extra cost, close to the 6 minutes that raising every
-  route to at least half-hourly or hourly service would save with 28% more trips.
-- **Frequency improvements help car-owning, outer neighbourhoods most**, because car-free neighbourhoods already sit on the most
-  frequent routes.
-- **The conclusions are robust.** With more candidate stops or other ways of counting the wait, the minutes change but every
-  scenario keeps its direction and its rank.
+- **The cost of night transit is waiting at the stop instead of walking to the stop.** 93.5% of night-shift commuters live within an 800 m walk of a night
+  stop, and the walk is short and mostly lit; dark walks are mostly at the city's edges and on large job sites. But most night
+  routes come every hour or less often, so getting onto a bus takes a median of 23.6 minutes from home, 87% of it waiting.
+- **Cutting service hurts the people who depend on transit most, while adding service mainly helps those who depend on it less.** Doubling every headway adds 23 minutes per
+  commuter. Removing B1 OWL adds only half a minute on average but 26 minutes for its riders, who live in the most car-free
+  neighbourhoods. Raising every route to at least half-hourly or hourly service saves 6 minutes for 28% more trips, and a 15-minute
+  cap saves 15.6 minutes but nearly triples night trips. All three improvements help car-owning outer neighbourhoods most.
+- **Which routes run matters more than how many trips.** About 10% of night trips can be cut with no loss of access, and spending
+  them on the slowest well-used routes saves 5.3 minutes per commuter at no extra cost, nearly as much as the half-hourly upgrade.
 
 ## What it means
 
@@ -54,8 +47,9 @@ dashed line do better than scaling all service up or down evenly.*
 
 ACS and PUMS (2020–2024), LODES jobs and commuting flows, SEPTA GTFS, the OpenStreetMap walk network, city streetlight poles and
 311 outage reports. Night-shift commuters are placed on the walk network at home and at work. Each takes the night stop and route
-with the shortest walk plus wait, and each scenario changes the night timetable and re-runs the same model. Details are on the
-website's [Methods](https://Daisy91222.github.io/Night-Shift-Philly/site/methods.html) page and in the notebooks.
+with the shortest walk plus wait, and each scenario changes the night timetable and re-runs the same model. The findings hold with
+more candidate stops and other ways of counting the wait; only the minutes change. Details are on the website's
+[Methods](https://Daisy91222.github.io/Night-Shift-Philly/site/methods.html) page and in the notebooks.
 
 ## Reproduce
 
