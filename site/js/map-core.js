@@ -45,7 +45,7 @@ export function addLayers(map, d) {
   const add = (l) => map.addLayer({ ...l, layout: { visibility: "none", ...(l.layout || {}) } }, before);
 
   add({ id: "tracts-fill", type: "fill", source: "tracts", paint: { "fill-color": COLORS.neutral, "fill-opacity": 0.78 } });
-  add({ id: "tracts-line", type: "line", source: "tracts", paint: { "line-color": COLORS.bg, "line-width": 0.4, "line-opacity": 0.6 } });
+  add({ id: "tracts-line", type: "line", source: "tracts", paint: { "line-color": COLORS.bg, "line-width": 0.3, "line-opacity": 0.2 } });
   add({ id: "catch-day", type: "fill", source: "catchments", filter: ["==", ["get", "kind"], "day"],
         paint: { "fill-color": COLORS.day, "fill-opacity": 0.13 } });
   add({ id: "catch-main", type: "fill", source: "catchments", filter: ["==", ["get", "kind"], "night"],
@@ -96,7 +96,7 @@ export function styleRoutes(map, scenario) {
 
 /** Sequential ramps shared by Story and Explore: [value, colour] stops. */
 export const RAMPS = {
-  access: [[15, "#243050"], [30, "#6c7aa0"], [45, "#dde2f0"]],            // minutes, walk + wait: neutral blue-gray, lighter = slower
+  access: [[15, "#dde2f0"], [30, "#6c7aa0"], [45, "#243050"]],            // minutes, walk + wait: neutral blue-gray, lighter = faster
   connect: [[20, COLORS.slower], [60, COLORS.neutral], [100, COLORS.faster]], // % of night trips reachable (higher = better)
 };
 

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Data – Who Keeps Philadelphia Running After Dark?</title>
+<title>Data – How to Keep Philadelphia Running Well After Dark?</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bde9d9dc7f05fbf0066382f15f6f9525.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-edc5957dcd34679a288e5b186446f5d3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,10 +111,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
-<meta name="mermaid-theme" content="dark">
-<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -127,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Who Keeps Philadelphia Running After Dark?</span>
+    <span class="navbar-title">How to Keep Philadelphia Running Well After Dark?</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -191,7 +187,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#datasets" id="toc-datasets" class="nav-link active" data-scroll-target="#datasets">Datasets</a></li>
-  <li><a href="#data-flow" id="toc-data-flow" class="nav-link" data-scroll-target="#data-flow">Data flow</a></li>
   <li><a href="#cleaning-rules-and-pitfalls" id="toc-cleaning-rules-and-pitfalls" class="nav-link" data-scroll-target="#cleaning-rules-and-pitfalls">Cleaning rules and pitfalls</a></li>
   <li><a href="#files-in-dataweb" id="toc-files-in-dataweb" class="nav-link" data-scroll-target="#files-in-dataweb">Files in <code>data/web/</code></a></li>
   </ul>
@@ -220,17 +215,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Every input is public. Each source has one download function in <code>src/fetch.py</code>, which saves the file unchanged to <code>data/raw/</code>. Cleaning happens in the notebook of the step that uses the source, and <code>data/raw/</code> is never edited.</p>
+<p>Every input is public and downloaded unchanged by <code>src/fetch.py</code>. Cleaning happens in the notebook that uses each source.</p>
 <section id="datasets" class="level2">
 <h2 class="anchored" data-anchor-id="datasets">Datasets</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -239,192 +233,174 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th>What we use</th>
 <th>Period</th>
 <th>Unit</th>
-<th>Used in</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>ACS 5-year tables</td>
-<td>US Census Bureau</td>
-<td>B08302 time leaving home; B08141 vehicles available; B17001 poverty; B03002 race and ethnicity; B19013 median household income</td>
+<td>Census Bureau</td>
+<td>Departure time, vehicles, poverty, race, income</td>
 <td>2020–2024</td>
-<td>Census tract</td>
-<td>02, 06b</td>
+<td>Tract</td>
 </tr>
 <tr class="even">
-<td>ACS PUMS 5-year</td>
-<td>US Census Bureau</td>
-<td>Person and housing records: departure and arrival time, industry, income, vehicles, mode, commute time</td>
+<td>ACS PUMS</td>
+<td>Census Bureau</td>
+<td>Departure and arrival time, industry, income, mode</td>
 <td>2020–2024</td>
-<td>PUMA (Pennsylvania residents)</td>
-<td>01</td>
+<td>PUMA</td>
 </tr>
 <tr class="odd">
-<td>Census block population</td>
-<td>US Census Bureau (PL 94-171)</td>
-<td>Population per block, used to split tract counts to blocks</td>
+<td>Block population</td>
+<td>Census Bureau</td>
+<td>Population per block</td>
 <td>2020</td>
-<td>Census block</td>
-<td>02</td>
+<td>Block</td>
 </tr>
 <tr class="even">
-<td>LODES8 WAC and OD</td>
-<td>US Census Bureau (LEHD)</td>
-<td>Jobs by workplace block and 20 industries (WAC); home–work block pairs in 3 industry groups (OD)</td>
+<td>LODES WAC and OD</td>
+<td>Census Bureau</td>
+<td>Jobs by industry; home–work pairs</td>
 <td>2024</td>
-<td>Census block</td>
-<td>02, 04b</td>
+<td>Block</td>
 </tr>
 <tr class="odd">
 <td>TIGER boundaries</td>
-<td>US Census Bureau</td>
-<td>City boundary, tracts, PUMAs, tract → PUMA relationship file</td>
-<td>2020 geographies</td>
+<td>Census Bureau</td>
+<td>City, tracts, PUMAs</td>
+<td>2020</td>
 <td>Polygon</td>
-<td>00, 02</td>
 </tr>
 <tr class="even">
-<td>ATUS night-work shares</td>
+<td>ATUS</td>
 <td>Bureau of Labor Statistics</td>
-<td>National share of evening, night or rotating shifts by industry (USDL-26-1533, Table 7)</td>
+<td>Night-work share by industry (alternative only)</td>
 <td>2024–2025</td>
-<td>Supersector</td>
-<td>01, 02 (alternative weighting)</td>
+<td>Industry</td>
 </tr>
 <tr class="odd">
 <td>SEPTA GTFS</td>
 <td>SEPTA</td>
-<td>Bus, trolley and subway stops, routes, trips and stop times; weekday of 18 November 2026</td>
-<td>Feed valid Nov 2026 – Feb 2027</td>
-<td>Stop × route × direction</td>
-<td>03</td>
+<td>Stops, routes, trips, times</td>
+<td>18 Nov 2026</td>
+<td>Stop × route</td>
 </tr>
 <tr class="even">
 <td>OpenStreetMap</td>
-<td>OpenStreetMap contributors (OSMnx)</td>
-<td>Walk network (city + 1.6 km); drive network for street blocks</td>
-<td>Snapshot, 2026</td>
-<td>Edge, node</td>
-<td>00, 05b</td>
+<td>OSM contributors</td>
+<td>Walk and drive networks</td>
+<td>2026</td>
+<td>Street segment</td>
 </tr>
 <tr class="odd">
 <td>Street poles</td>
-<td>City of Philadelphia (OpenDataPhilly)</td>
-<td>Pole locations, type and number of luminaires (<code>nlumin</code>)</td>
+<td>City of Philadelphia</td>
+<td>Pole locations and lamp counts</td>
 <td>Current</td>
 <td>Pole</td>
-<td>05a</td>
 </tr>
 <tr class="even">
-<td>311 street light outages</td>
-<td>City of Philadelphia (OpenDataPhilly)</td>
-<td>“Street Light Outage” requests with open and close dates</td>
-<td>1 Nov 2025 – 31 Oct 2026</td>
+<td>311 outages</td>
+<td>City of Philadelphia</td>
+<td>Street light outage requests</td>
+<td>Nov 2025 – Oct 2026</td>
 <td>Request</td>
-<td>05a</td>
 </tr>
 <tr class="odd">
 <td>Neighbourhoods</td>
 <td>OpenDataPhilly</td>
-<td>Neighbourhood names for maps and tables</td>
+<td>Neighbourhood names</td>
 <td>Current</td>
 <td>Polygon</td>
-<td>05a, 05b</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="data-flow" class="level2">
-<h2 class="anchored" data-anchor-id="data-flow">Data flow</h2>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart LR
-  subgraph Sources
-    ACS[ACS tables]
-    PUMS[PUMS]
-    BLK[Block population]
-    LODES[LODES WAC / OD]
-    GTFS[SEPTA GTFS]
-    OSM[OpenStreetMap]
-    POLE[Street poles + 311 outages]
-  end
-  OSM --&gt; N00[00 Walk network]
-  PUMS --&gt; N01[01 Profile]
-  ACS --&gt; N02[02 Place commuters]
-  BLK --&gt; N02
-  LODES --&gt; N02
-  N01 --&gt; N02
-  N00 --&gt; N02
-  GTFS --&gt; N03[03 Night service]
-  N02 --&gt; N04[04 Access]
-  N03 --&gt; N04
-  N04 --&gt; N04b[04b OD connectivity]
-  LODES --&gt; N04b
-  POLE --&gt; N05a[05a Lighting]
-  N00 --&gt; N05a
-  N04 --&gt; N05b[05b Corridors]
-  N05a --&gt; N05b
-  N04b --&gt; N06[06 Scenarios]
-  N05b --&gt; N06
-  N06 --&gt; N06b[06b Who bears it]
-  ACS --&gt; N06b
-  N06 --&gt; N06c[06c Sensitivity]
-  N06b --&gt; WEB[(data/web/)]
-  N06c --&gt; WEB
-  WEB --&gt; SITE[This website]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Every step reads only files in <code>data/processed/</code> and writes its own outputs there, so any step can be re-run on its own. <code>scripts/export_web.py</code> turns those outputs into the small files in <code>data/web/</code>, the only data this site reads.</p>
-</section>
 <section id="cleaning-rules-and-pitfalls" class="level2">
 <h2 class="anchored" data-anchor-id="cleaning-rules-and-pitfalls">Cleaning rules and pitfalls</h2>
-<p><strong>ACS tables.</strong> Columns are renamed to readable names and GEOIDs are kept as strings. Margin-of-error columns get a <code>_moe</code> suffix. B08302_015 counts departures from 4:00 to 11:59 p.m. It is multiplied by the PUMS share of those departures that leave between 4:00 and 9:00 p.m., so only evening-shift commuters, whose trip home falls after midnight, are counted. B08302 (departure time) and B08141 (vehicles) cannot be cross-tabulated. The two-colour map therefore shows where the two conditions overlap, not a count of car-free night-shift commuters.</p>
-<p><strong>PUMS.</strong> Departure (<code>JWDP</code>) and arrival (<code>JWAP</code>) times are banded codes of 5, 10 or 30 minutes. Every time window used here starts and ends on a band boundary, and charts sum the bands into 30-minute slots. Income is converted to 2024 dollars with <code>ADJINC</code>. Military records and people who have not worked in five years have no industry. Only Pennsylvania residents are included, so out-of-state commuters into Philadelphia are missing. All statistics are weighted, with standard errors from the 80 replicate weights.</p>
-<p><strong>LODES.</strong> Industry (CNS01–20) and earnings are separate marginals in WAC and cannot be crossed. OD reports industry only in three broad groups, and its home locations are noise-infused synthetic data, so OD results are reported by home tract, never by block.</p>
-<p><strong>Small industries.</strong> Each industry’s night share is shrunk toward the citywide share, p̃ₖ = (nₖ·pₖ + 30·p_all) ÷ (nₖ + 30), so industries with few PUMS records do not swing too far.</p>
-<p><strong>GTFS.</strong> Trips after midnight are written as 24:00:00 or later and belong to the previous service day. Night boardings therefore combine that day’s trips at 0–5 h with the previous day’s trips at 24–29 h. Stops where boarding is not allowed (<code>pickup_type = 1</code>) are dropped. Only stops inside the walk network’s area are kept.</p>
-<p><strong>OpenStreetMap.</strong> Only the largest connected part of the walk network is kept. It is made undirected, with one edge per street segment, so lights and walking flows attach to segments. Edge lengths stay in metres. Geometry is projected to EPSG:2272, which is in US feet, so every buffer is converted from metres first.</p>
-<p><strong>Street poles.</strong> Poles with no luminaire count (<code>nlumin</code>) are counted as dark. These are mostly signal and utility poles, plus about a fifth of wood poles. Counts above 2 are data errors and are capped at 2. Rear-alley lights are not on the walk network and count for no street.</p>
-<p><strong>311 outages.</strong> Only “Street Light Outage” requests are used, and cases closed as “Service Not Needed” are dropped. Reports within 15 m whose open periods overlap are merged into one outage. Open cases run to the end of the window. A closed case does not always mean the lamp was repaired.</p>
-<p><strong>Missing lighting.</strong> Service roads and paths below the lighting threshold are flagged as a data gap rather than as dark. Park, campus and private lights are not in the city’s pole data. Streets outside the city have no pole data and are not rated.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Rule</th>
+<th>Pitfall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ACS</td>
+<td>Evening commuters = 4–11:59 p.m. departures × the PUMS share leaving 4–9 p.m.</td>
+<td>Departure time and vehicles are separate tables, so they show overlap only</td>
+</tr>
+<tr class="even">
+<td>PUMS</td>
+<td>Banded departure times summed into 30-minute slots; weighted, replicate-weight errors</td>
+<td>Pennsylvania residents only</td>
+</tr>
+<tr class="odd">
+<td>LODES</td>
+<td>Small industries’ night shares shrunk toward the city average</td>
+<td>OD home locations are synthetic; report by tract</td>
+</tr>
+<tr class="even">
+<td>GTFS</td>
+<td>After-midnight trips (24:00+) counted for the previous service day</td>
+<td>Times past 24:00 look invalid if read as clock times</td>
+</tr>
+<tr class="odd">
+<td>OpenStreetMap</td>
+<td>Largest connected part, one edge per street segment</td>
+<td>EPSG:2272 is in feet; convert metres first</td>
+</tr>
+<tr class="even">
+<td>Street poles</td>
+<td>Missing lamp count = dark; counts above 2 capped</td>
+<td>About a fifth of wood poles have no lamp count</td>
+</tr>
+<tr class="odd">
+<td>311 outages</td>
+<td>“Street Light Outage” only; overlapping reports within 15 m merged</td>
+<td>A closed case is not always a repaired lamp</td>
+</tr>
+<tr class="even">
+<td>Lighting overall</td>
+<td>Service roads and paths below the threshold flagged as a data gap</td>
+<td>Park, campus and private lights are missing</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="files-in-dataweb" class="level2">
 <h2 class="anchored" data-anchor-id="files-in-dataweb">Files in <code>data/web/</code></h2>
+<p>The site reads only these files, written by <code>scripts/export_web.py</code>.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="92" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 91;"><span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"../data/web/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> ({</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tracts.geojson"</span><span class="op">:</span> <span class="st">"Census tracts: night-shift density, car-free share, baseline access, OD connectivity, change under every scenario"</span><span class="op">,</span></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>  <span class="st">"stops.geojson"</span><span class="op">:</span> <span class="st">"Night stops: routes, best headway, lighting, users at baseline and under every scenario"</span><span class="op">,</span></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>  <span class="st">"day_stops.geojson"</span><span class="op">:</span> <span class="st">"Daytime stops (points only), for the coverage comparison"</span><span class="op">,</span></span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  <span class="st">"routes.geojson"</span><span class="op">:</span> <span class="st">"Night route shapes, one per route × direction, with status under every scenario (dropped / upgraded / none)"</span><span class="op">,</span></span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="st">"catchments.geojson"</span><span class="op">:</span> <span class="st">"Areas within an 800 m walk of day stops, night stops and the two OWL lines"</span><span class="op">,</span></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="st">"blocks.geojson"</span><span class="op">:</span> <span class="st">"Street blocks with night walking flow (home and work end), lighting and priority flag"</span><span class="op">,</span></span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>  <span class="st">"coverage.json"</span><span class="op">:</span> <span class="st">"Share of night-shift commuters within an 800 m walk of each stop set"</span><span class="op">,</span></span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>  <span class="st">"baseline.json"</span><span class="op">:</span> <span class="st">"Citywide baseline numbers: access, wait share, walk, exposure, OD connectivity"</span><span class="op">,</span></span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>  <span class="st">"scenarios.json"</span><span class="op">:</span> <span class="st">"One row per scenario: change in night trips, access, wait and walk; shares better or worse off"</span><span class="op">,</span></span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>  <span class="st">"equity.json"</span><span class="op">:</span> <span class="st">"Scenario outcomes by car-free quartile of tracts"</span><span class="op">,</span></span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>  <span class="st">"or_table.csv"</span><span class="op">:</span> <span class="st">"Model estimates by quartile for car-free share, poverty, race, ethnicity and income"</span><span class="op">,</span></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  <span class="st">"continuous.csv"</span><span class="op">:</span> <span class="st">"Rank correlations and income-vs-distance fits per scenario"</span><span class="op">,</span></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>  <span class="st">"sensitivity.csv"</span><span class="op">:</span> <span class="st">"Every scenario under each alternative assumption"</span><span class="op">,</span></span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>  <span class="st">"hotspots.csv"</span><span class="op">:</span> <span class="st">"Overlap of hotspot tracts with the baseline under each alternative assumption"</span><span class="op">,</span></span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  <span class="st">"route_rank.csv"</span><span class="op">:</span> <span class="st">"Access lost per night trip saved, route by route"</span><span class="op">,</span></span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  <span class="st">"priority_blocks.csv"</span><span class="op">:</span> <span class="st">"Priority blocks grouped by street and neighbourhood"</span><span class="op">,</span></span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>  <span class="st">"profile.json"</span><span class="op">:</span> <span class="st">"Night-shift vs daytime commuter profile (PUMS) and citywide parameters"</span></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(meta<span class="op">.</span><span class="at">files</span>)<span class="op">.</span><span class="fu">map</span>(([file<span class="op">,</span> mb]) <span class="kw">=&gt;</span> ({file<span class="op">,</span> mb<span class="op">,</span> <span class="dt">what</span><span class="op">:</span> desc[file] <span class="op">??</span> <span class="st">""</span>}))<span class="op">,</span> {</span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"file"</span><span class="op">,</span> <span class="st">"what"</span><span class="op">,</span> <span class="st">"mb"</span>]<span class="op">,</span> <span class="dt">header</span><span class="op">:</span> {<span class="dt">file</span><span class="op">:</span> <span class="st">"File"</span><span class="op">,</span> <span class="dt">what</span><span class="op">:</span> <span class="st">"Contents"</span><span class="op">,</span> <span class="dt">mb</span><span class="op">:</span> <span class="st">"MB"</span>}<span class="op">,</span></span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> {<span class="dt">file</span><span class="op">:</span> <span class="dv">170</span><span class="op">,</span> <span class="dt">mb</span><span class="op">:</span> <span class="dv">60</span>}<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> {<span class="dt">mb</span><span class="op">:</span> (x) <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)}<span class="op">,</span> <span class="dt">rows</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="44" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 43;"><span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"../data/web/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> ({</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tracts.geojson"</span><span class="op">:</span> <span class="st">"Tracts: baseline access, connectivity, change under every scenario"</span><span class="op">,</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="st">"stops.geojson"</span><span class="op">:</span> <span class="st">"Night stops: routes, headway, lighting, users"</span><span class="op">,</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="st">"routes.geojson"</span><span class="op">:</span> <span class="st">"Night routes and their status under every scenario"</span><span class="op">,</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"catchments.geojson"</span><span class="op">:</span> <span class="st">"800 m walk areas: day stops, night stops, OWL lines"</span><span class="op">,</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="st">"blocks.geojson"</span><span class="op">:</span> <span class="st">"Street blocks: night walkers and lighting"</span><span class="op">,</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  <span class="st">"coverage.json"</span><span class="op">:</span> <span class="st">"Share within 800 m of each stop set"</span><span class="op">,</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="st">"baseline.json"</span><span class="op">:</span> <span class="st">"Citywide baseline numbers"</span><span class="op">,</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="st">"scenarios.json"</span><span class="op">:</span> <span class="st">"Impact of every scenario"</span><span class="op">,</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="st">"equity.json"</span><span class="op">:</span> <span class="st">"Scenario outcomes by car-free quartile"</span><span class="op">,</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="st">"or_table.csv"</span><span class="op">:</span> <span class="st">"Q4 vs Q1 model estimates"</span><span class="op">,</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  <span class="st">"sensitivity.csv"</span><span class="op">:</span> <span class="st">"Scenarios under each alternative assumption"</span><span class="op">,</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="st">"hotspots.csv"</span><span class="op">:</span> <span class="st">"Hotspot overlap under each alternative assumption"</span><span class="op">,</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="st">"profile.json"</span><span class="op">:</span> <span class="st">"Night-shift vs daytime commuter profile"</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(meta<span class="op">.</span><span class="at">files</span>)<span class="op">.</span><span class="fu">map</span>(([file<span class="op">,</span> mb]) <span class="kw">=&gt;</span> ({file<span class="op">,</span> mb<span class="op">,</span> <span class="dt">what</span><span class="op">:</span> desc[file] <span class="op">??</span> <span class="st">""</span>}))<span class="op">,</span> {</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"file"</span><span class="op">,</span> <span class="st">"what"</span><span class="op">,</span> <span class="st">"mb"</span>]<span class="op">,</span> <span class="dt">header</span><span class="op">:</span> {<span class="dt">file</span><span class="op">:</span> <span class="st">"File"</span><span class="op">,</span> <span class="dt">what</span><span class="op">:</span> <span class="st">"Contents"</span><span class="op">,</span> <span class="dt">mb</span><span class="op">:</span> <span class="st">"MB"</span>}<span class="op">,</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> {<span class="dt">file</span><span class="op">:</span> <span class="dv">170</span><span class="op">,</span> <span class="dt">mb</span><span class="op">:</span> <span class="dv">60</span>}<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> {<span class="dt">mb</span><span class="op">:</span> (x) <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)}<span class="op">,</span> <span class="dt">rows</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -448,24 +424,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div class="cell">
-<details class="code-fold hidden">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="118" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 117;"><span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`Generated </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">generated</span><span class="sc">}</span><span class="vs"> by </span><span class="sc">\`</span><span class="vs">scripts/export_web.py</span><span class="sc">\`</span><span class="vs">. All geometry is in EPSG:4326 with 5 decimals; lines and polygons are simplified in EPSG:2272 first. Home-end results are weighted by all night-shift commuters (</span><span class="sc">\`${</span>meta<span class="op">.</span><span class="at">weights</span><span class="op">.</span><span class="at">home</span><span class="sc">}\`</span><span class="vs">), work-end results by the PUMS industry weights (</span><span class="sc">\`${</span>meta<span class="op">.</span><span class="at">weights</span><span class="op">.</span><span class="at">work</span><span class="sc">}\`</span><span class="vs">). </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">notes</span><span class="op">.</span><span class="at">blocks</span>[<span class="dv">0</span>]<span class="op">.</span><span class="fu">toUpperCase</span>() <span class="op">+</span> meta<span class="op">.</span><span class="at">notes</span><span class="op">.</span><span class="at">blocks</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">.`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-display">
-<div id="ojs-cell-2" data-nodetype="expression">
-
-</div>
-</div>
-</div>
 
 
 </section>
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1ldGEgPSBGaWxlQXR0YWNobWVudChcIi4uL2RhdGEvd2ViL21ldGEuanNvblwiKS5qc29uKClcbmRlc2MgPSAoe1xuICBcInRyYWN0cy5nZW9qc29uXCI6IFwiQ2Vuc3VzIHRyYWN0czogbmlnaHQtc2hpZnQgZGVuc2l0eSwgY2FyLWZyZWUgc2hhcmUsIGJhc2VsaW5lIGFjY2VzcywgT0QgY29ubmVjdGl2aXR5LCBjaGFuZ2UgdW5kZXIgZXZlcnkgc2NlbmFyaW9cIixcbiAgXCJzdG9wcy5nZW9qc29uXCI6IFwiTmlnaHQgc3RvcHM6IHJvdXRlcywgYmVzdCBoZWFkd2F5LCBsaWdodGluZywgdXNlcnMgYXQgYmFzZWxpbmUgYW5kIHVuZGVyIGV2ZXJ5IHNjZW5hcmlvXCIsXG4gIFwiZGF5X3N0b3BzLmdlb2pzb25cIjogXCJEYXl0aW1lIHN0b3BzIChwb2ludHMgb25seSksIGZvciB0aGUgY292ZXJhZ2UgY29tcGFyaXNvblwiLFxuICBcInJvdXRlcy5nZW9qc29uXCI6IFwiTmlnaHQgcm91dGUgc2hhcGVzLCBvbmUgcGVyIHJvdXRlIMOXIGRpcmVjdGlvbiwgd2l0aCBzdGF0dXMgdW5kZXIgZXZlcnkgc2NlbmFyaW8gKGRyb3BwZWQgLyB1cGdyYWRlZCAvIG5vbmUpXCIsXG4gIFwiY2F0Y2htZW50cy5nZW9qc29uXCI6IFwiQXJlYXMgd2l0aGluIGFuIDgwMCBtIHdhbGsgb2YgZGF5IHN0b3BzLCBuaWdodCBzdG9wcyBhbmQgdGhlIHR3byBPV0wgbGluZXNcIixcbiAgXCJibG9ja3MuZ2VvanNvblwiOiBcIlN0cmVldCBibG9ja3Mgd2l0aCBuaWdodCB3YWxraW5nIGZsb3cgKGhvbWUgYW5kIHdvcmsgZW5kKSwgbGlnaHRpbmcgYW5kIHByaW9yaXR5IGZsYWdcIixcbiAgXCJjb3ZlcmFnZS5qc29uXCI6IFwiU2hhcmUgb2YgbmlnaHQtc2hpZnQgY29tbXV0ZXJzIHdpdGhpbiBhbiA4MDAgbSB3YWxrIG9mIGVhY2ggc3RvcCBzZXRcIixcbiAgXCJiYXNlbGluZS5qc29uXCI6IFwiQ2l0eXdpZGUgYmFzZWxpbmUgbnVtYmVyczogYWNjZXNzLCB3YWl0IHNoYXJlLCB3YWxrLCBleHBvc3VyZSwgT0QgY29ubmVjdGl2aXR5XCIsXG4gIFwic2NlbmFyaW9zLmpzb25cIjogXCJPbmUgcm93IHBlciBzY2VuYXJpbzogY2hhbmdlIGluIG5pZ2h0IHRyaXBzLCBhY2Nlc3MsIHdhaXQgYW5kIHdhbGs7IHNoYXJlcyBiZXR0ZXIgb3Igd29yc2Ugb2ZmXCIsXG4gIFwiZXF1aXR5Lmpzb25cIjogXCJTY2VuYXJpbyBvdXRjb21lcyBieSBjYXItZnJlZSBxdWFydGlsZSBvZiB0cmFjdHNcIixcbiAgXCJvcl90YWJsZS5jc3ZcIjogXCJNb2RlbCBlc3RpbWF0ZXMgYnkgcXVhcnRpbGUgZm9yIGNhci1mcmVlIHNoYXJlLCBwb3ZlcnR5LCByYWNlLCBldGhuaWNpdHkgYW5kIGluY29tZVwiLFxuICBcImNvbnRpbnVvdXMuY3N2XCI6IFwiUmFuayBjb3JyZWxhdGlvbnMgYW5kIGluY29tZS12cy1kaXN0YW5jZSBmaXRzIHBlciBzY2VuYXJpb1wiLFxuICBcInNlbnNpdGl2aXR5LmNzdlwiOiBcIkV2ZXJ5IHNjZW5hcmlvIHVuZGVyIGVhY2ggYWx0ZXJuYXRpdmUgYXNzdW1wdGlvblwiLFxuICBcImhvdHNwb3RzLmNzdlwiOiBcIk92ZXJsYXAgb2YgaG90c3BvdCB0cmFjdHMgd2l0aCB0aGUgYmFzZWxpbmUgdW5kZXIgZWFjaCBhbHRlcm5hdGl2ZSBhc3N1bXB0aW9uXCIsXG4gIFwicm91dGVfcmFuay5jc3ZcIjogXCJBY2Nlc3MgbG9zdCBwZXIgbmlnaHQgdHJpcCBzYXZlZCwgcm91dGUgYnkgcm91dGVcIixcbiAgXCJwcmlvcml0eV9ibG9ja3MuY3N2XCI6IFwiUHJpb3JpdHkgYmxvY2tzIGdyb3VwZWQgYnkgc3RyZWV0IGFuZCBuZWlnaGJvdXJob29kXCIsXG4gIFwicHJvZmlsZS5qc29uXCI6IFwiTmlnaHQtc2hpZnQgdnMgZGF5dGltZSBjb21tdXRlciBwcm9maWxlIChQVU1TKSBhbmQgY2l0eXdpZGUgcGFyYW1ldGVyc1wiXG59KVxuSW5wdXRzLnRhYmxlKE9iamVjdC5lbnRyaWVzKG1ldGEuZmlsZXMpLm1hcCgoW2ZpbGUsIG1iXSkgPT4gKHtmaWxlLCBtYiwgd2hhdDogZGVzY1tmaWxlXSA/PyBcIlwifSkpLCB7XG4gIGNvbHVtbnM6IFtcImZpbGVcIiwgXCJ3aGF0XCIsIFwibWJcIl0sIGhlYWRlcjoge2ZpbGU6IFwiRmlsZVwiLCB3aGF0OiBcIkNvbnRlbnRzXCIsIG1iOiBcIk1CXCJ9LFxuICB3aWR0aDoge2ZpbGU6IDE3MCwgbWI6IDYwfSwgZm9ybWF0OiB7bWI6ICh4KSA9PiB4LnRvRml4ZWQoMil9LCByb3dzOiAyMCwgbGF5b3V0OiBcImF1dG9cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYEdlbmVyYXRlZCAke21ldGEuZ2VuZXJhdGVkfSBieSBcXGBzY3JpcHRzL2V4cG9ydF93ZWIucHlcXGAuIEFsbCBnZW9tZXRyeSBpcyBpbiBFUFNHOjQzMjYgd2l0aCA1IGRlY2ltYWxzOyBsaW5lcyBhbmQgcG9seWdvbnMgYXJlIHNpbXBsaWZpZWQgaW4gRVBTRzoyMjcyIGZpcnN0LiBIb21lLWVuZCByZXN1bHRzIGFyZSB3ZWlnaHRlZCBieSBhbGwgbmlnaHQtc2hpZnQgY29tbXV0ZXJzIChcXGAke21ldGEud2VpZ2h0cy5ob21lfVxcYCksIHdvcmstZW5kIHJlc3VsdHMgYnkgdGhlIFBVTVMgaW5kdXN0cnkgd2VpZ2h0cyAoXFxgJHttZXRhLndlaWdodHMud29ya31cXGApLiAke21ldGEubm90ZXMuYmxvY2tzWzBdLnRvVXBwZXJDYXNlKCkgKyBtZXRhLm5vdGVzLmJsb2Nrcy5zbGljZSgxKX0uYFxuIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1ldGEgPSBGaWxlQXR0YWNobWVudChcIi4uL2RhdGEvd2ViL21ldGEuanNvblwiKS5qc29uKClcbmRlc2MgPSAoe1xuICBcInRyYWN0cy5nZW9qc29uXCI6IFwiVHJhY3RzOiBiYXNlbGluZSBhY2Nlc3MsIGNvbm5lY3Rpdml0eSwgY2hhbmdlIHVuZGVyIGV2ZXJ5IHNjZW5hcmlvXCIsXG4gIFwic3RvcHMuZ2VvanNvblwiOiBcIk5pZ2h0IHN0b3BzOiByb3V0ZXMsIGhlYWR3YXksIGxpZ2h0aW5nLCB1c2Vyc1wiLFxuICBcInJvdXRlcy5nZW9qc29uXCI6IFwiTmlnaHQgcm91dGVzIGFuZCB0aGVpciBzdGF0dXMgdW5kZXIgZXZlcnkgc2NlbmFyaW9cIixcbiAgXCJjYXRjaG1lbnRzLmdlb2pzb25cIjogXCI4MDAgbSB3YWxrIGFyZWFzOiBkYXkgc3RvcHMsIG5pZ2h0IHN0b3BzLCBPV0wgbGluZXNcIixcbiAgXCJibG9ja3MuZ2VvanNvblwiOiBcIlN0cmVldCBibG9ja3M6IG5pZ2h0IHdhbGtlcnMgYW5kIGxpZ2h0aW5nXCIsXG4gIFwiY292ZXJhZ2UuanNvblwiOiBcIlNoYXJlIHdpdGhpbiA4MDAgbSBvZiBlYWNoIHN0b3Agc2V0XCIsXG4gIFwiYmFzZWxpbmUuanNvblwiOiBcIkNpdHl3aWRlIGJhc2VsaW5lIG51bWJlcnNcIixcbiAgXCJzY2VuYXJpb3MuanNvblwiOiBcIkltcGFjdCBvZiBldmVyeSBzY2VuYXJpb1wiLFxuICBcImVxdWl0eS5qc29uXCI6IFwiU2NlbmFyaW8gb3V0Y29tZXMgYnkgY2FyLWZyZWUgcXVhcnRpbGVcIixcbiAgXCJvcl90YWJsZS5jc3ZcIjogXCJRNCB2cyBRMSBtb2RlbCBlc3RpbWF0ZXNcIixcbiAgXCJzZW5zaXRpdml0eS5jc3ZcIjogXCJTY2VuYXJpb3MgdW5kZXIgZWFjaCBhbHRlcm5hdGl2ZSBhc3N1bXB0aW9uXCIsXG4gIFwiaG90c3BvdHMuY3N2XCI6IFwiSG90c3BvdCBvdmVybGFwIHVuZGVyIGVhY2ggYWx0ZXJuYXRpdmUgYXNzdW1wdGlvblwiLFxuICBcInByb2ZpbGUuanNvblwiOiBcIk5pZ2h0LXNoaWZ0IHZzIGRheXRpbWUgY29tbXV0ZXIgcHJvZmlsZVwiXG59KVxuSW5wdXRzLnRhYmxlKE9iamVjdC5lbnRyaWVzKG1ldGEuZmlsZXMpLm1hcCgoW2ZpbGUsIG1iXSkgPT4gKHtmaWxlLCBtYiwgd2hhdDogZGVzY1tmaWxlXSA/PyBcIlwifSkpLCB7XG4gIGNvbHVtbnM6IFtcImZpbGVcIiwgXCJ3aGF0XCIsIFwibWJcIl0sIGhlYWRlcjoge2ZpbGU6IFwiRmlsZVwiLCB3aGF0OiBcIkNvbnRlbnRzXCIsIG1iOiBcIk1CXCJ9LFxuICB3aWR0aDoge2ZpbGU6IDE3MCwgbWI6IDYwfSwgZm9ybWF0OiB7bWI6ICh4KSA9PiB4LnRvRml4ZWQoMil9LCByb3dzOiAyMCwgbGF5b3V0OiBcImF1dG9cIlxufSlcbiJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

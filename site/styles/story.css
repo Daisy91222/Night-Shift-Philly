@@ -1,18 +1,19 @@
 /* Story: steps on the left, sticky map / chart on the right (site/PLAN.md §6) */
 #story { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 2rem; max-width: 1400px; margin: 0 auto; }
-#steps { grid-column: 1; grid-row: 1; padding: 30vh 0 40vh; }
+#steps { grid-column: 1; grid-row: 1; padding: 8vh 0 40vh; }
 #graphic { grid-column: 2; grid-row: 1; position: sticky; top: 70px; height: calc(100vh - 90px); border-radius: 8px; overflow: hidden; background: #0b1020; }
-#map, #chart { position: absolute; inset: 0; }
-#chart { display: none; padding: 1.5rem; overflow: auto; background: #0b1020; }
-#graphic.show-chart #chart { display: block; }
+#map, #chart, #diagram { position: absolute; inset: 0; }
+#chart { padding: 1.5rem; overflow: auto; background: #0b1020; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+#graphic.show-chart #chart { opacity: 1; visibility: visible; }
 #chart h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.75rem; }
 .story-source { color: #9aa3b5; font-size: 0.8rem; }
-.step { margin-bottom: 60vh; padding: 1.25rem 1.4rem; background: #151b2e; border: 1px solid #262e47; border-radius: 8px; opacity: 0.45; transition: opacity 0.3s; }
+.step { margin-bottom: 60vh; padding: 1.25rem 1.4rem; background: #151b2e; border: 1px solid #262e47; border-radius: 8px; opacity: 0.45; transition: opacity 0.4s ease; }
 .step.is-active { opacity: 1; }
 .step h3 { margin-top: 0; font-size: 1.2rem; }
 .step p:last-child, .step ul:last-child { margin-bottom: 0; }
 #legend { position: absolute; left: 12px; bottom: 12px; max-width: 300px; padding: 0.6rem 0.8rem; background: rgba(21, 27, 46, 0.92);
-  border-radius: 6px; font-size: 0.8rem; color: #e6e8ef; }
+  border-radius: 6px; font-size: 0.8rem; color: #e6e8ef; transition: opacity .3s ease; }
+#legend.off { opacity: 0; pointer-events: none; }
 #legend .sw { display: flex; align-items: center; gap: 0.5rem; margin: 0.15rem 0; }
 #legend .sw i { flex: none; width: 18px; height: 12px; border-radius: 2px; }
 #legend .ramp { height: 10px; border-radius: 2px; margin: 0.25rem 0; }
@@ -24,3 +25,63 @@
   #steps { position: relative; z-index: 1; padding: 0 0 30vh; margin-top: -20vh; }
   .step { margin-bottom: 70vh; opacity: 1; background: rgba(21, 27, 46, 0.86); }
 }
+/* research-question banner between the title and the story */
+#question { max-width: 1400px; margin: 0.5rem auto 2.5rem; padding: 1.4rem 1.8rem; background: #151b2e;
+  border: 1px solid #262e47; border-left: 4px solid #4cc9f0; border-radius: 8px; }
+#question p { margin: 0; }
+#question .q-label { display: block; color: #4cc9f0; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem; }
+#question .q-text { display: block; font-size: 1.45rem; font-weight: 600; line-height: 1.35; color: #e6e8ef; }
+@media (max-width: 860px) { #question { padding: 1rem 1.1rem; } #question .q-text { font-size: 1.15rem; } }
+/* name of the map / chart shown on the right, under each step heading */
+.step .fig-name { display: block; margin: -0.35rem 0 0.75rem; color: #4cc9f0; font-size: .85rem; font-weight: 600; }
+#sources { max-width: 1400px; margin: 0 auto 3rem; padding-top: 1rem; border-top: 1px solid #262e47; color: #9aa3b5; font-size: .85rem; }
+#sources h3 { font-size: 1rem; color: #e6e8ef; }
+/* profile chart: day bars dimmed until hovered (or the "Day" legend swatch is hovered) */
+#chart .day { opacity: .2; transition: opacity .2s ease; }
+#chart:has(.day:hover, [class$="-swatch"]:last-child:hover) .day { opacity: 1; }
+#chart [class$="-swatch"]:last-child { cursor: default; }
+#diagram { display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: #0b1020;
+  opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+#diagram svg { width: 100%; max-width: 600px; max-height: 100%; }
+#graphic.show-diagram #diagram { opacity: 1; visibility: visible; }
+/* bivariate legend: 3 × 3 matrix, density left → right, car-free bottom → top */
+#legend .biv { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: center; gap: 4px 6px; }
+#legend .biv-y { grid-row: 1; grid-column: 1; writing-mode: vertical-rl; transform: rotate(180deg); color: #9aa3b5; font-size: .72rem; }
+#legend .biv-grid { grid-row: 1; grid-column: 2; display: grid; grid-template-columns: repeat(3, 22px); grid-auto-rows: 22px; gap: 2px; }
+#legend .biv-x { grid-row: 2; grid-column: 2; color: #9aa3b5; font-size: .72rem; }
+#legend .biv-note { color: #9aa3b5; font-size: .72rem; margin-top: 4px; }
+/* trial: step text without the card box, looser lines, first-line indent (phones keep the card so text stays readable over the map) */
+@media (min-width: 861px) {
+  .step { background: none; border: 0; padding: 0 0.5rem 0 0; }
+}
+.step p { line-height: 1.75; text-indent: 1.5em; }
+.step .fig-name { text-indent: 0; }
+/* key number at the start of each section's first paragraph */
+.step .big-n { display: block; font-size: 2.6rem; font-weight: 700; line-height: 1.1; color: #4cc9f0; margin-bottom: .35rem;
+  text-indent: 0; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.step p:has(.big-n) { text-indent: 0; }
+/* step 2: buttons under the text switch between the bivariate map and each variable on its own */
+#bivtoggle { display: inline-flex; margin-top: .25rem; background: #151b2e; border: 1px solid #2a3150; border-radius: 6px; overflow: hidden; }
+#bivtoggle button { background: none; border: 0; color: #9aa3b5; font-size: .85rem; padding: .45rem .8rem; cursor: pointer; }
+#bivtoggle button + button { border-left: 1px solid #2a3150; }
+#bivtoggle button.on { background: #24304f; color: #e6e8ef; }
+#legend .one { display: flex; gap: .7rem; margin-top: .3rem; }
+#legend .one span { display: flex; align-items: center; gap: .3rem; white-space: nowrap; }
+#legend .one i { width: 14px; height: 14px; border-radius: 2px; }
+/* step 3 swipe comparison: #map2 (OWL only) is clipped to the left of the handle at --x */
+#swipe { position: absolute; inset: 0; --x: 50%; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+#graphic.show-swipe #swipe { opacity: 1; visibility: visible; }
+#map2 { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+#swipe .swipe-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #e6e8ef; pointer-events: none; }
+#swipe .swipe-tag { position: absolute; top: 12px; padding: .25rem .55rem; border-radius: 4px; background: rgba(21, 27, 46, 0.92);
+  font-size: .8rem; font-weight: 600; pointer-events: none; }
+#swipe .swipe-tag.l { right: calc(100% - var(--x) + 10px); color: #b388ff; white-space: nowrap; }
+#swipe .swipe-tag.r { left: calc(var(--x) + 10px); color: #4cc9f0; white-space: nowrap; }
+#swipe-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: ew-resize; }
+#swipe-range::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+#swipe-range::-moz-range-track { height: 100%; background: transparent; }
+/* the native thumb is an invisible full-height strip; the visible knob is a div on the line, so it centres at any map height */
+#swipe-range::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 200vh; margin-top: -50vh; opacity: 0; }
+#swipe-range::-moz-range-thumb { width: 40px; height: 200vh; opacity: 0; border: 0; }
+#swipe .swipe-knob { position: absolute; top: 50%; left: var(--x); width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  background: #e6e8ef; border: 3px solid #0b1020; box-shadow: 0 0 0 1px #e6e8ef; pointer-events: none; z-index: 1; }

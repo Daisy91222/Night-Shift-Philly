@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Methods – Who Keeps Philadelphia Running After Dark?</title>
+<title>Methods – How to Keep Philadelphia Running Well After Dark?</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bde9d9dc7f05fbf0066382f15f6f9525.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-edc5957dcd34679a288e5b186446f5d3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -90,7 +90,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Who Keeps Philadelphia Running After Dark?</span>
+    <span class="navbar-title">How to Keep Philadelphia Running Well After Dark?</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -153,9 +153,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#definitions" id="toc-definitions" class="nav-link active" data-scroll-target="#definitions">Definitions</a></li>
-  <li><a href="#pipeline" id="toc-pipeline" class="nav-link" data-scroll-target="#pipeline">Pipeline</a></li>
-  <li><a href="#steps-06c" id="toc-steps-06c" class="nav-link" data-scroll-target="#steps-06c">Steps 0–6c</a></li>
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link active" data-scroll-target="#pipeline">Pipeline</a></li>
+  <li><a href="#steps" id="toc-steps" class="nav-link" data-scroll-target="#steps">Steps</a></li>
+  <li><a href="#definitions" id="toc-definitions" class="nav-link" data-scroll-target="#definitions">Definitions</a></li>
   <li><a href="#key-parameters" id="toc-key-parameters" class="nav-link" data-scroll-target="#key-parameters">Key parameters</a></li>
   <li><a href="#changes-from-the-proposal" id="toc-changes-from-the-proposal" class="nav-link" data-scroll-target="#changes-from-the-proposal">Changes from the proposal</a></li>
   </ul>
@@ -184,19 +184,134 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The analysis runs as one notebook per step. Reusable calculations live in <code>src/</code>, and every parameter is set in <code>config.py</code>. Each step reads only the outputs of earlier steps, so any step can be re-run on its own. Each scenario changes only the table of night stops and routes, then runs the same functions again.</p>
+<p>One notebook per step; every parameter is set in <code>config.py</code>. Each step reads only the outputs of earlier steps, and each scenario changes only the table of night stops and routes before re-running the same functions.</p>
+<section id="pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+  A["1 · Data&lt;br/&gt;ACS, PUMS, LODES,&lt;br/&gt;GTFS, OSM, lights"] --&gt; B["2 · Commuters&lt;br/&gt;home and work&lt;br/&gt;on the walk network"]
+  B --&gt; C["3 · Night service&lt;br/&gt;stops, routes,&lt;br/&gt;headways"]
+  C --&gt; D["4 · Access&lt;br/&gt;walk + wait,&lt;br/&gt;lighting"]
+  D --&gt; E["5 · Scenarios&lt;br/&gt;11 service changes"]
+  E --&gt; F["6 · Equity and&lt;br/&gt;sensitivity"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="steps" class="level2">
+<h2 class="anchored" data-anchor-id="steps">Steps</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What it does</th>
+<th>Used on this site</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1 · Data</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>src/fetch.py</code></td>
+<td>Downloads every source unchanged to <code>data/raw/</code> (see the Data page)</td>
+<td>Data</td>
+</tr>
+<tr class="odd">
+<td><strong>2 · Commuters</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><a href="../notebooks/00_network.html">00 Walk network</a></td>
+<td>Builds the OpenStreetMap walk network that every later step uses</td>
+<td>All</td>
+</tr>
+<tr class="odd">
+<td><a href="../notebooks/01_profile.html">01 Profile</a></td>
+<td>Compares night-shift and daytime commuters in PUMS and estimates each industry’s night share</td>
+<td>Story 1</td>
+</tr>
+<tr class="even">
+<td><a href="../notebooks/02_place_on_network.html">02 Place commuters</a></td>
+<td>Places home ends (ACS tracts) and work ends (LODES jobs × night shares) on walk-network nodes</td>
+<td>Story 2</td>
+</tr>
+<tr class="odd">
+<td><strong>3 · Night service</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><a href="../notebooks/03_night_service.html">03 Night service</a></td>
+<td>Counts boardings 00:00–05:00 per stop × route × direction and turns them into headways</td>
+<td>Story 3, Explore</td>
+</tr>
+<tr class="odd">
+<td><strong>4 · Access</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><a href="../notebooks/04_access.html">04 Access</a></td>
+<td>Picks the best route at each commuter’s three nearest night stops by walk + ½ headway; 800 m coverage</td>
+<td>Story 3–4, Explore baseline</td>
+</tr>
+<tr class="odd">
+<td><a href="../notebooks/04b_od_connectivity.html">04b OD connectivity</a></td>
+<td>Classes home–work flows as direct, one transfer or not connected</td>
+<td>Story 6</td>
+</tr>
+<tr class="even">
+<td><a href="../notebooks/05a_lighting.html">05a Lighting</a></td>
+<td>Rates every street and stop by working lamps per 100 m, net of 311 outages</td>
+<td>Story 5</td>
+</tr>
+<tr class="odd">
+<td><a href="../notebooks/05b_corridors.html">05b Corridors</a></td>
+<td>Traces each walk to the stop, sums walkers on street blocks and finds busy, poorly lit blocks</td>
+<td>Story 5, Policy suggestions</td>
+</tr>
+<tr class="even">
+<td><strong>5 · Scenarios</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><a href="../notebooks/06_scenarios.html">06 Scenarios</a></td>
+<td>Runs 11 changes to night service and compares every commuter with today</td>
+<td>Story 7–8, Explore, Results</td>
+</tr>
+<tr class="even">
+<td><strong>6 · Equity and sensitivity</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><a href="../notebooks/06b_regression.html">06b Who bears it</a></td>
+<td>Compares outcomes across car-free, poverty, race and income quartiles of tracts</td>
+<td>Explore, Results › Who bears it</td>
+</tr>
+<tr class="even">
+<td><a href="../notebooks/06c_sensitivity.html">06c Sensitivity</a></td>
+<td>Re-runs everything with 5 or 10 candidate stops, a full-headway wait or a 30-minute cap</td>
+<td>Results › Sensitivity</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="definitions" class="level2">
 <h2 class="anchored" data-anchor-id="definitions">Definitions</h2>
-<div class="callout callout-style-simple callout-note no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Efficiency</strong> = walking time to the stop + schedule delay (half the headway of the chosen route). <strong>Safety</strong> = metres of the walk on poorly lit streets + whether the stop is poorly lit. Waiting time is part of efficiency only.</p>
-</div>
-</div>
-</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -211,233 +326,122 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Night-shift commuter</td>
-<td>Leaves home 00:00–04:59 (<strong>overnight</strong>: the trip to work is in night hours), or 16:00–20:59 (<strong>evening</strong>: the trip home falls after midnight)</td>
+<td>Leaves home 00:00–04:59, or 16:00–20:59 so the trip home is after midnight</td>
 </tr>
 <tr class="even">
 <td>Night service</td>
-<td>A stop × route × direction with at least 3 boardings between 00:00 and 05:00, and at least 2 between 01:00 and 04:00, on a representative weekday. Defined from the timetable, not SEPTA’s official Owl list</td>
+<td>A stop × route with at least 3 trips in 00:00–05:00 and 2 in 01:00–04:00</td>
 </tr>
 <tr class="odd">
-<td>OWL lines</td>
-<td>B1 OWL and L1 OWL, the buses that replace the Broad Street and Market–Frankford subway lines overnight</td>
-</tr>
-<tr class="even">
 <td>Headway</td>
-<td>300 minutes ÷ night trips of one route and direction at one stop</td>
-</tr>
-<tr class="odd">
-<td>Access time</td>
-<td>Walk (network distance at 1.3 m/s) + ½ × headway, for the best route at a commuter’s 3 nearest night stops within a 1,600 m walk</td>
+<td>Minutes between buses: 300 ÷ night trips</td>
 </tr>
 <tr class="even">
-<td>No service</td>
-<td>No night stop within a 1,600 m walk</td>
+<td>Walk + wait (access time)</td>
+<td>Walk to the stop at 1.3 m/s + ½ headway, for the best route at the 3 nearest night stops</td>
 </tr>
 <tr class="odd">
 <td>Coverage</td>
-<td>Share of commuters within an 800 m network walk of a stop (not a circular buffer)</td>
+<td>Within an 800 m walk of a night stop</td>
 </tr>
 <tr class="even">
 <td>Poorly lit</td>
-<td>Fewer than 1 working lamp per 100 m. Lamps within 20 m count; lamp-days lost to 311 outages are subtracted. A stop is rated by the streets within 50 m</td>
+<td>Fewer than 1 working lamp per 100 m</td>
 </tr>
 <tr class="odd">
 <td>Exposed</td>
-<td>The walk to the stop has at least 50 m on poorly lit streets</td>
+<td>50 m or more of the walk on poorly lit streets</td>
 </tr>
 <tr class="even">
 <td>Priority block</td>
-<td>A street block in the top 10% of night walking flow that is also poorly lit</td>
+<td>Top 10% of night walking flow and poorly lit</td>
 </tr>
 <tr class="odd">
 <td>Affected</td>
-<td>Route cut: the chosen route is removed and access time rises by 10 minutes or more (or no stop is left). Doubled headways: new access time at least 1.5 × baseline. Improvement: access time falls by 10 minutes or more</td>
+<td>Route cut: 10+ min slower or no stop left; doubled headways: 1.5 × slower; improvement: 10+ min faster</td>
 </tr>
 <tr class="even">
-<td>OD connectivity</td>
-<td>Whether a night route near home serves the workplace (direct), a route near home and one near work share a stop or have stops within 100 m (one transfer), or neither (not connected)</td>
+<td>Direct / one transfer</td>
+<td>A night route near home serves the workplace / two routes share a stop or have stops within 100 m</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="pipeline" class="level2">
-<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart TD
-  L0[L0 Data acquisition] --&gt; L1[L1 Data cleaning]
-  L1 --&gt; L2[L2 Walk network · 00]
-  L1 --&gt; L3[L3 Commuter profile · 01]
-  L1 --&gt; L5[L5 Night service · 03]
-  L3 --&gt; L4[L4 Placing commuters · 02]
-  L2 --&gt; L4
-  L4 --&gt; L6[L6 Access and coverage · 04]
-  L5 --&gt; L6
-  L6 --&gt; L6b[L6b OD connectivity · 04b]
-  L2 --&gt; L7a[L7a Lighting · 05a]
-  L5 --&gt; L7a
-  L6 --&gt; L7b[L7b Corridors · 05b]
-  L7a --&gt; L7b
-  L6b --&gt; L8[L8 Service scenarios · 06]
-  L7b --&gt; L8
-  L8 --&gt; L9[L9 Who bears it · 06b]
-  L8 --&gt; L10[L10 Sensitivity · 06c]
-  L9 --&gt; L11[L11 Web export · data/web]
-  L10 --&gt; L11
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Steps 00, 01 and 03 do not depend on each other. Step 05a needs only the network and the stops.</p>
-</section>
-<section id="steps-06c" class="level2">
-<h2 class="anchored" data-anchor-id="steps-06c">Steps 0–6c</h2>
-<p><strong><a href="../notebooks/00_network.html">Step 0: walk network</a>.</strong> OpenStreetMap’s walk network for the city plus a 1.6 km buffer, so commuters near the city line can reach stops beyond it. The network keeps its largest connected part and is made undirected, with one edge per street segment. These node and edge IDs are shared by every later step.</p>
-<p><strong><a href="../notebooks/01_profile.html">Step 1: commuter profile</a>.</strong> PUMS records compare overnight and evening commuters with daytime commuters on income, race, industry, vehicles, mode and commute time, with replicate-weight standard errors. The step also produces the evening share of late departures and each industry’s night share, which step 2 uses.</p>
-<p><strong><a href="../notebooks/02_place_on_network.html">Step 2: placing commuters</a>.</strong> Home end: ACS tract counts of night departures are split to blocks by population, then evenly to the network nodes within 15 m of each block. Work end: LODES jobs per block are weighted by each industry’s night share and placed the same way. A PUMA-level check compares the home-end totals with PUMS.</p>
-<p><strong><a href="../notebooks/03_night_service.html">Step 3: night service</a>.</strong> From SEPTA’s GTFS, boardings between midnight and 5 a.m. are counted for every stop × route × direction. After-midnight trips from the previous service day are included. Routes are kept separate at each stop, so a scenario can change them one by one.</p>
-<p><strong><a href="../notebooks/04_access.html">Step 4: access</a>.</strong> Each home and work node looks at its 3 nearest night stops within a 1,600 m walk and every route serving them. It picks the route with the lowest walk + half-headway cost. Coverage within an 800 m walk is compared for day and night stops.</p>
-<p><strong><a href="../notebooks/04b_od_connectivity.html">Step 4b: OD connectivity</a>.</strong> LODES home–work flows, weighted to night-shift workers, are classed as direct, one transfer, not connected, or no night stop. Direction, timetables and in-vehicle time are not modelled, so this checks route topology only.</p>
-<p><strong><a href="../notebooks/05a_lighting.html">Step 5a: lighting</a>.</strong> Every walk edge and night stop gets an effective streetlight density: working lamps within 20 m per 100 m, net of a year of 311 outages. Below 1 working lamp per 100 m is poorly lit.</p>
-<p><strong><a href="../notebooks/05b_corridors.html">Step 5b: corridors</a>.</strong> Each node’s shortest walk to its chosen stop is traced, and commuters are added to every street on the way. The flows are moved onto street blocks to find the busiest and the darkest walks. For each commuter, the metres walked on poorly lit streets are measured.</p>
-<p><strong><a href="../notebooks/06_scenarios.html">Step 6: scenarios</a>.</strong> Eleven scenarios change the stop × route table:</p>
-<ul>
-<li>doubling or halving every headway;</li>
-<li>removing B1 OWL or L1 OWL;</li>
-<li>three improvements (30/60-min tiers, a 15-minute cap, doubling the top 10 feeder routes);</li>
-<li>four cost-saving options (dropping no-rider routes, least-loss cuts of 10% and 20%, and reallocating the 10% cuts).</li>
-</ul>
-<p>Steps 4, 4b and 5b are re-run for each scenario and compared with the baseline node by node.</p>
-<p><strong><a href="../notebooks/06b_regression.html">Step 6b: who bears it</a>.</strong> Scenario results are summed to tracts and compared across car-free quartiles. Cuts and improvements use a grouped binomial model of the share affected (odds ratios). Doubled headways use a weighted linear model of the minutes added. Supplementary models use poverty, Black share, Hispanic share and income. Spatial clustering of residuals is checked with Moran’s I.</p>
-<p><strong><a href="../notebooks/06c_sensitivity.html">Step 6c: sensitivity</a>.</strong> One assumption changes at a time: 5 or 10 candidate stops instead of 3, a delay of the full headway, or a delay capped at 30 minutes. Steps 4–6b are re-run for each variant, and the results are compared on access, scenario order, odds ratios and hotspot overlap.</p>
 </section>
 <section id="key-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="key-parameters">Key parameters</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Parameter (<code>config.py</code>)</th>
+<th>Parameter</th>
 <th>Value</th>
-<th>Step</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>NIGHT_START_S</code> – <code>NIGHT_END_S</code></td>
+<td>Night window <small><code>NIGHT_START_S</code>–<code>NIGHT_END_S</code></small></td>
 <td>00:00–05:00</td>
-<td>01–06</td>
 </tr>
 <tr class="even">
-<td><code>EVENING_DEPART</code></td>
-<td>16:00–21:00</td>
-<td>01, 02</td>
+<td>Night service <small><code>OWL_MIN_TRIPS</code> / <code>OWL_MIN_DEEP_TRIPS</code></small></td>
+<td>3 trips in 00:00–05:00, 2 in 01:00–04:00</td>
 </tr>
 <tr class="odd">
-<td><code>GTFS_SERVICE_DATE</code></td>
-<td>Wednesday 18 November 2026</td>
-<td>03</td>
-</tr>
-<tr class="even">
-<td><code>OWL_MIN_TRIPS</code> / <code>OWL_MIN_DEEP_TRIPS</code></td>
-<td>3 trips in 00:00–05:00 / 2 in 01:00–04:00</td>
-<td>03</td>
-</tr>
-<tr class="odd">
-<td><code>BLOCK_NODE_BUFFER_M</code></td>
-<td>15 m</td>
-<td>02</td>
-</tr>
-<tr class="even">
-<td><code>SHRINK_M</code></td>
-<td>30 records</td>
-<td>01</td>
-</tr>
-<tr class="odd">
-<td><code>WALK_SPEED_MPS</code></td>
+<td>Walking speed <small><code>WALK_SPEED_MPS</code></small></td>
 <td>1.3 m/s</td>
-<td>04</td>
 </tr>
 <tr class="even">
-<td><code>SCHEDULE_DELAY_FACTOR</code> / <code>SCHEDULE_DELAY_CAP</code></td>
-<td>0.5 × headway / no cap</td>
-<td>04, 06</td>
-</tr>
-<tr class="odd">
-<td><code>N_CANDIDATE_STOPS</code></td>
+<td>Candidate stops <small><code>N_CANDIDATE_STOPS</code></small></td>
 <td>3 nearest night stops</td>
-<td>04, 06</td>
 </tr>
-<tr class="even">
-<td><code>SEARCH_RADIUS_M</code> / <code>COVERAGE_RADIUS_M</code></td>
+<tr class="odd">
+<td>Search / coverage radius <small><code>SEARCH_RADIUS_M</code> / <code>COVERAGE_RADIUS_M</code></small></td>
 <td>1,600 m / 800 m walk</td>
-<td>04</td>
+</tr>
+<tr class="even">
+<td>Schedule delay <small><code>SCHEDULE_DELAY_FACTOR</code></small></td>
+<td>½ × headway, no cap</td>
 </tr>
 <tr class="odd">
-<td><code>TRANSFER_RADIUS_M</code></td>
+<td>Transfer distance <small><code>TRANSFER_RADIUS_M</code></small></td>
 <td>100 m</td>
-<td>04b</td>
 </tr>
 <tr class="even">
-<td><code>LAMP_BUFFER_M</code> / <code>POORLY_LIT_PER_100M</code></td>
-<td>20 m / 1 working lamp per 100 m</td>
-<td>05a, 05b</td>
+<td>Poorly lit <small><code>POORLY_LIT_PER_100M</code></small></td>
+<td>fewer than 1 working lamp per 100 m</td>
 </tr>
 <tr class="odd">
-<td><code>STOP_LIGHTING_RADIUS_M</code></td>
-<td>50 m</td>
-<td>05a</td>
+<td>Exposed walk <small><code>EXPOSED_MIN_POORLY_LIT_M</code></small></td>
+<td>50 m or more on poorly lit streets</td>
 </tr>
 <tr class="even">
-<td><code>OUTAGE_WINDOW</code> / <code>OUTAGE_DEDUP_M</code></td>
-<td>1 Nov 2025 – 31 Oct 2026 / 15 m</td>
-<td>05a</td>
+<td>Priority block <small><code>PRIORITY_FLOW_TOP</code></small></td>
+<td>top 10% of walking flow and poorly lit</td>
 </tr>
 <tr class="odd">
-<td><code>EXPOSED_MIN_POORLY_LIT_M</code></td>
-<td>50 m</td>
-<td>05b</td>
-</tr>
-<tr class="even">
-<td><code>PRIORITY_FLOW_TOP</code></td>
-<td>top 10% of walked blocks</td>
-<td>05b</td>
-</tr>
-<tr class="odd">
-<td><code>AFFECTED_DELTA_MIN</code> / <code>AFFECTED_RATIO</code> / <code>SAFETY_DELTA_M</code></td>
-<td>10 min / 1.5 × / 100 m</td>
-<td>06, 06b</td>
-</tr>
-<tr class="even">
-<td><code>TRIM_TARGETS</code> / <code>REALLOC_FROM</code></td>
-<td>10% and 20% of night trips / 10%</td>
-<td>06</td>
-</tr>
-<tr class="odd">
-<td><code>SENS_HOTSPOT_TOP</code> / <code>SENS_JACCARD_MIN</code></td>
-<td>top 10% of tracts / 0.6</td>
-<td>06c</td>
-</tr>
-<tr class="even">
-<td><code>CRS</code></td>
-<td>EPSG:2272 (US feet); network distances in metres</td>
-<td>all</td>
+<td>Affected <small><code>AFFECTED_DELTA_MIN</code> / <code>AFFECTED_RATIO</code></small></td>
+<td>10 min slower (route cut), 1.5 × (doubled headways), 10 min faster (improvement)</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="changes-from-the-proposal" class="level2">
 <h2 class="anchored" data-anchor-id="changes-from-the-proposal">Changes from the proposal</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show the comparison
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -509,6 +513,9 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</div>
 
 
 </section>
