@@ -1,63 +1,70 @@
-# Who Keeps Philadelphia Running After Dark?
+# How to Keep Philadelphia Running Well After Dark?
 
-Transit access and vulnerability of Philadelphia's night-shift commuters, and how cuts to Owl service affect efficiency and safety. MUSA 5500 final project.
+How well Philadelphia's night-shift commuters can reach overnight transit, how much of that walk is poorly lit, and how cuts,
+improvements or a reallocation of night service would change it. MUSA 5500 final project.
 
-**Website:** https://Daisy91222.github.io/Night-Shift-Philly/
+**Website:** https://Daisy91222.github.io/Night-Shift-Philly/ (story, interactive scenario maps, results and methods)
 
-Design details and decisions are in the project's engineering log. This README only explains how the code is organized and the order to run it in.
+## Why it matters
 
-## Run order
+About 54,000 Philadelphians, 9% of those who travel to work, commute between midnight and 5 a.m. or come home after midnight.
+Compared with daytime commuters, they earn less (median household income about \$84,000 against \$95,000), are more often Black
+(46% against 36%), and work in hospitals, warehouses, hotels and restaurants that keep the city running around the clock.
 
-| Notebook | Step | Reads | Writes (`data/processed/`) |
-| --- | --- | --- | --- |
-| `00_network` | Walk network, boundary, tract → PUMA | OSM | `00_*` |
-| `01_profile` | PUMS commuter profile and citywide parameters | PUMS | `01_*` (incl. `01_pums_params.json`) |
-| `02_place_on_network` | Place home and work ends on network nodes | ACS, block population, LODES, `00_*`, `01_pums_params.json` | `02_*` |
-| `03_night_service` | Night stop × route table | GTFS | `03_*` |
-| `04_access` | Stop and route choice, coverage, detour | `00_*`, `02_*`, `03_*` | `04_*` |
-| `04b_od_connectivity` | OD connectivity check: direct, one transfer or not connected | LODES OD, `01_*`, `02_*`, `03_*`, `04_*` | `04b_*` |
-| `05a_lighting` | Effective streetlight density | Streetlights, 311, `00_*`, `03_*` | `05a_*` |
-| `05b_corridors` | Commute corridors and safety metrics | `00_*`, `02_*`, `04_*`, `05a_*` | `05b_*` |
-| `06_scenarios` | Compare service scenarios: cuts, improvements, cost-saving cuts and reallocation | All of the above | `06_*` |
-| `06b_regression` | Who bears the change: car-free, poverty, race, income (tract models and income deciles) | `06_*`, ACS | `06b_*` |
-| `06c_sensitivity` | Sensitivity: 5 or 10 candidate stops, full-headway or capped delay (steps 4–6b re-run) | All of the above | `06c_*` |
+Their transit is fragile. SEPTA's 2025 plan to close a \$213 million deficit would have cut 45% of service and eliminated both
+overnight OWL buses, B1 OWL on Broad Street and L1 OWL on Market Street
+([SEPTA](https://www.septa.org/news/septa-budget-service-cut-fare-increase-workforce-reductions-to-fill-deficit/);
+[SEPTA](https://www.rtands.com/wp-content/uploads/2025/08/SEPTA-FundingCrisis_MethodologyReport_NoPct.pdf)). Those cuts
+were reversed, but the funding is temporary. This project asks what night service is worth to the people who use it, and which
+changes would hurt or help them most.
 
-`00`, `01` and `03` do not depend on each other and can run in parallel; `05a` only needs the network and stops, so it can run before `04`.
+## What we found
 
-## Layout
+![Change in night trips against change in mean access time for every scenario](docs/trips_vs_access.png)
 
-```
-config.py        All parameters and output paths (tune parameters here only)
-src/             Reusable computation functions
-  fetch.py       Download raw data
-  pums.py        Weighted PUMS statistics
-  network.py     Walk network; tract → block → node
-  gtfs.py        Night stop × route table
-  access.py      Step 4: stop and route choice (reused in step 6)
-  lighting.py    Step 5a: effective streetlight density
-  corridors.py   Step 5b: shortest paths and corridors (reused in step 6)
-  scenarios.py   Step 6: modify the stop × route table and re-run
-notebooks/       One notebook per step: explains what was done and makes the figures
-data/raw/        Raw downloads, read-only; files over 50 MB are not in git
-data/processed/  Outputs of each step, the only hand-off point between steps
-data/web/        Lightweight files exported for the website and dashboard
-dashboard/       Panel dashboard
-site/            Website pages, JS and styles (Quarto + MapLibre; plan in site/PLAN.md)
-```
+*Every scenario modelled: change in night trips (x) against change in the time to get onto a night bus (y). Points below the
+dashed line do better than scaling all service up or down evenly.*
 
-## Three conventions
+- **The cost of night transit is the wait, not the walk.** 93.5% of night-shift commuters live within an 800 m walk of a night
+  stop, almost as many as for daytime stops. But most night routes come every hour or less often, so getting onto a bus takes a
+  median of 23.6 minutes from home, and 87% of that is waiting.
+- **The walk is short and mostly lit.** The median walk to a night stop is under 200 m, and only 8.5% of the city's street length
+  is poorly lit. Dark walks are concentrated at the city's edges and on large work sites such as the Navy Yard.
+- **Reaching a bus is not reaching work.** Only 16.5% of night trips can ride straight through to work; about a quarter cannot get
+  there with one transfer.
+- **Cutting an OWL line is small for the city and large for its riders.** Removing B1 OWL adds half a minute on average, but 26
+  minutes for the commuters who use it, and it falls on the most car-free neighbourhoods.
+- **Which routes run matters more than how many trips.** About 10% of night trips can be cut with no loss of access. Spending those
+  trips on the slowest well-used routes saves 5.3 minutes per commuter at no extra cost, close to the 6 minutes that raising every
+  route to at least half-hourly or hourly service would save with 28% more trips.
+- **Frequency improvements help car-owning, outer neighbourhoods most**, because car-free neighbourhoods already sit on the most
+  frequent routes.
+- **The conclusions are robust.** With more candidate stops or other ways of counting the wait, the minutes change but every
+  scenario keeps its direction and its rank.
 
-1. **Each notebook reads only files in `data/processed/`** and never relies on variables in another notebook's memory. Any step can be re-run on its own.
-2. **The computations for steps 4 and 5b live in `src/`** with the signature "stop × route table in → results out", so every scenario in step 6 calls the same function.
-3. **Units:** `EPSG:2272` is in feet. Convert with `config.m_to_ft()` before geometric buffers and spatial joins; network distances are always in metres.
+## What it means
 
-## Environment
+1. **Keep the OWL lines.** The people who lose them are the ones with no car to fall back on.
+2. **If service must be cut, cut where it costs least.** Ranking routes by access lost per trip saved removes 10% of night trips
+   with almost no effect on riders.
+3. **Reinvest in frequency on the slowest routes**, and target new lighting at the last mile to large job sites rather than
+   across the whole city.
+
+## Data and method
+
+ACS and PUMS (2020–2024), LODES jobs and commuting flows, SEPTA GTFS, the OpenStreetMap walk network, city streetlight poles and
+311 outage reports. Night-shift commuters are placed on the walk network at home and at work. Each takes the night stop and route
+with the shortest walk plus wait, and each scenario changes the night timetable and re-runs the same model. Details are on the
+website's [Methods](https://Daisy91222.github.io/Night-Shift-Philly/site/methods.html) page and in the notebooks.
+
+## Reproduce
 
 ```bash
 conda env create -f environment.yml
 conda activate night-shift
-cp .env.example .env   # add your Census API key
-jupyter lab
+cp .env.example .env          # add a Census API key
+python -m src.fetch           # download the raw data
 ```
 
-Install pandana from conda-forge; pip installs often fail at compile time.
+Then run the notebooks in `notebooks/` in order, from `00_network` to `06c_sensitivity`. Each step reads only the files the
+previous steps saved in `data/processed/`.
