@@ -78,29 +78,36 @@ source("data/web/scenarios.json (notebook 06, Figure 6A). Home end weighted by a
 
 ## Cost vs. access
 
-The dashed line joins the baseline with the two across-the-board references: halving and doubling every headway. Points below the line buy more access per trip than scaling every route up or down evenly.
+The dashed line joins the baseline with the two across-the-board references: halving and doubling every headway. Points below the line buy more access per trip than scaling every route evenly. Point at the chart to see every scenario.
 
 ```{ojs}
 {
+  // highlighted by default: the most efficient cut and the most efficient improvement; the rest (class "dim") show on hover
+  const KEY = ["trim_greedy20", "improve_tiers"];
   const ref = ["headway_x2", "headway_half"].map((s) => S[s]);
   const line = d3.sort([...ref, {trips_pct: 0, d_home: 0}], (d) => d.trips_pct);
-  const cluster = ["no_b1_owl", "no_l1_owl", "trim_zero", "trim_greedy10", "trim_greedy20"];
+  const key = scen.filter((d) => KEY.includes(d.id)), rest = scen.filter((d) => !KEY.includes(d.id));
+  const cluster = ["no_b1_owl", "no_l1_owl", "trim_zero", "trim_greedy10"];
+  const tip = {fill: "#151b2e", stroke: "#2a3150"};
   return Plot.plot({
-    title: "Reallocating the cheapest 10% of cuts sits furthest below the line",
-    width: 760, height: 440, marginRight: 30, inset: 20,
+    title: "Least-loss cuts and 30/60-min tiers give the best trade-off",
+    width: 760, height: 440, marginRight: 80, inset: 20,
     x: {label: "Change in night trips (%)", grid: true},
-    y: {label: "Change in mean access time, home end (minutes)", grid: true},
+    y: {label: "Change in mean walk + wait, home end (minutes)", grid: true},
     marks: [
       Plot.ruleX([0], {stroke: C.muted, strokeOpacity: 0.4}),
       Plot.ruleY([0], {stroke: C.muted, strokeOpacity: 0.4}),
       Plot.line(line, {x: "trips_pct", y: "d_home", stroke: C.muted, strokeDasharray: "4 4"}),
       Plot.dot([{trips_pct: 0, d_home: 0}], {x: "trips_pct", y: "d_home", fill: "currentColor", r: 4}),
       Plot.text([{trips_pct: 0, d_home: 0}], {x: "trips_pct", y: "d_home", text: () => "Baseline", dx: 8, dy: 10, textAnchor: "start", fill: C.muted}),
-      Plot.dot(scen, {x: "trips_pct", y: "d_home", fill: (d) => groupColor[d.group], r: 6,
-        channels: {Scenario: "label", "Trips %": "trips_pct", "Δ minutes": "d_home"}, tip: true}),
-      Plot.text(scen.filter((d) => !cluster.includes(d.id)), {x: "trips_pct", y: "d_home", text: "label", dx: 9, textAnchor: "start", fill: "currentColor"}),
-      Plot.text([S.trim_greedy20], {x: "trips_pct", y: "d_home", dy: -26, textAnchor: "middle", fill: C.slower, lineWidth: 14,
-        text: () => "Route cuts and least-loss cuts: almost no change (hover)"})
+      Plot.dot(rest, {x: "trips_pct", y: "d_home", fill: (d) => groupColor[d.group], r: 5, className: "dim",
+        channels: {Scenario: "label", "Trips %": "trips_pct", "Δ minutes": "d_home"}, tip}),
+      Plot.text(rest.filter((d) => !cluster.includes(d.id)), {x: "trips_pct", y: "d_home", text: "label", dx: 9, textAnchor: "start",
+        fill: "currentColor", className: "dim"}),
+      Plot.dot(key, {x: "trips_pct", y: "d_home", fill: (d) => groupColor[d.group], r: 8, stroke: "#e6e8ef", strokeWidth: 1.5,
+        channels: {Scenario: "label", "Trips %": "trips_pct", "Δ minutes": "d_home"}, tip}),
+      Plot.text(key, {x: "trips_pct", y: "d_home", dx: 12, textAnchor: "start", fill: "currentColor", fontWeight: 700, fontSize: 12,
+        text: (d) => `${d.label}: ${sgn(d.trips_pct, 0)}% trips, ${sgn(d.d_home, 2)} min`})
     ]
   });
 }

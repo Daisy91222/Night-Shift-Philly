@@ -43,3 +43,6 @@ table.robust td.yes { color: $faster; font-weight: 700; } table.robust td.no { c
 /* Limitations: which part of the site each limitation affects */
 .affects { display: block; margin-top: .15rem; color: $text-muted; font-size: .82rem; }
 .affects::before { content: "Affects: "; }
+/* Results "Cost vs. access": non-key scenarios dimmed until the pointer is on the chart */
+.dim { opacity: .15; transition: opacity .2s ease; }
+figure:hover .dim { opacity: 1; }
