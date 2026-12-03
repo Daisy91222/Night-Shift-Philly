@@ -144,7 +144,7 @@ The census does not cross the two counts, so the map shows where they overlap, n
 :::
 
 ::: {.step data-step="owl"}
-### 3. Two OWL lines are not the night network
+### 3. Night service reaches most commuters
 
 [Map: Within an 800 m walk of a night stop, OWL lines only (left) vs all night routes (right)]{.fig-name}
 
